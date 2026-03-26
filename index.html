@@ -1393,11 +1393,334 @@ p { font-size: 1rem; color: var(--text-secondary); }
 }
 
 /* ============================================================
+   VIEW: FAMILY
+   ============================================================ */
+.family-view {
+  padding: 2rem 1.4rem;
+  max-width: 740px;
+  margin: 0 auto;
+}
+.family-header-card {
+  text-align: center;
+  padding: 2.2rem 1.4rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(253,236,210,0.5));
+  border: 1px solid rgba(240, 213, 144, 0.35);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.family-header-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--burgundy), var(--orange), var(--gold));
+}
+.family-header-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+.family-header-card .family-motto {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 0.92rem;
+  margin-bottom: 0.8rem;
+}
+.family-header-card .family-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.family-invite-box {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px dashed rgba(212, 168, 83, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  margin: 1.2rem auto;
+  max-width: 320px;
+  text-align: center;
+}
+.family-invite-code {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0;
+  user-select: all;
+}
+.family-invite-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.family-invite-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.family-members-scroll {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding: 0.8rem 0.2rem;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.5rem;
+}
+.family-member-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 70px;
+  flex-shrink: 0;
+}
+.family-member-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.12), rgba(212, 168, 83, 0.12));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  border: 2px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+.family-member-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.family-member-role {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+.family-activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.family-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.35s var(--spring);
+}
+.family-activity-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.family-activity-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(212, 168, 83, 0.1));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.family-activity-body { flex: 1; min-width: 0; }
+.family-activity-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.family-activity-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+.family-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.family-stat-card {
+  text-align: center;
+  padding: 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+.family-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.family-stat-lbl {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+.family-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Family creation form */
+.family-create-card {
+  text-align: center;
+  padding: 2.5rem 1.4rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+.family-create-card .create-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+.family-create-card h2 {
+  margin-bottom: 0.5rem;
+}
+.family-create-card p {
+  margin-bottom: 1.5rem;
+}
+
+/* Privacy selector pills */
+.privacy-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s var(--spring);
+  border: 2px solid rgba(212, 168, 83, 0.2);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary);
+}
+.privacy-pill:hover {
+  border-color: var(--orange);
+  transform: translateY(-1px);
+}
+.privacy-pill.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(124, 45, 18, 0.2);
+}
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  vertical-align: middle;
+}
+.privacy-badge.badge-private {
+  background: rgba(124, 45, 18, 0.08);
+  color: var(--burgundy);
+}
+.privacy-badge.badge-family {
+  background: rgba(234, 88, 12, 0.08);
+  color: var(--orange);
+}
+.privacy-badge.badge-public {
+  background: rgba(107, 142, 35, 0.1);
+  color: #4A7020;
+}
+
+/* Album toggle tabs */
+.album-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.5);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  border: 1px solid rgba(212, 168, 83, 0.2);
+}
+.album-toggle-btn {
+  padding: 0.55rem 1.4rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s var(--spring);
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+}
+.album-toggle-btn.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(124, 45, 18, 0.2);
+}
+
+/* Join family modal */
+.join-family-prompt {
+  text-align: center;
+  padding: 2rem;
+}
+.join-family-prompt .join-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.join-family-prompt h2 {
+  margin-bottom: 0.5rem;
+}
+.join-family-prompt p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
    PRINT STYLES -- BEAUTIFUL ALBUM PRINTING
    ============================================================ */
 @media print {
   .app-header, .bottom-nav, .album-actions, .btn, .filter-bar,
-  .nav-item, .toast, .modal-overlay, #confettiCanvas { display: none !important; }
+  .nav-item, .toast, .modal-overlay, #confettiCanvas, .album-toggle { display: none !important; }
 
   .app-main { margin-top: 0; padding-bottom: 0; }
   body { background: #fff; font-size: 12pt; color: #222; line-height: 1.6; }
@@ -1515,6 +1838,7 @@ p { font-size: 1rem; color: var(--text-secondary); }
   .features-grid { grid-template-columns: repeat(4, 1fr); }
   .category-grid { grid-template-columns: repeat(4, 1fr); }
   .relationship-grid { grid-template-columns: repeat(4, 1fr); }
+  .family-stats-row { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 1024px) {
@@ -1674,6 +1998,15 @@ p { font-size: 1rem; color: var(--text-secondary); }
             </div>
           </div>
 
+          <div class="form-group">
+            <label class="form-label" id="visibilityLabel"></label>
+            <div class="privacy-selector" id="privacySelector">
+              <span class="privacy-pill" data-vis="private" onclick="window._setVisibility('private')">&#128274; <span data-i18n-vis="private"></span></span>
+              <span class="privacy-pill active" data-vis="family" onclick="window._setVisibility('family')">&#128104;&#8205;&#128105;&#8205;&#128103;&#8205;&#128102; <span data-i18n-vis="family"></span></span>
+              <span class="privacy-pill" data-vis="public" onclick="window._setVisibility('public')">&#127757; <span data-i18n-vis="public"></span></span>
+            </div>
+          </div>
+
           <button class="btn btn-primary btn-block mt-2" onclick="saveEntry()" id="saveEntryBtn"></button>
           <button class="btn btn-secondary btn-block mt-2" onclick="cancelRecord()" id="cancelEntryBtn"></button>
         </div>
@@ -1696,12 +2029,21 @@ p { font-size: 1rem; color: var(--text-secondary); }
     </div>
   </div>
 
+  <!-- FAMILY VIEW -->
+  <div id="view-family" class="view">
+    <div class="family-view" id="familyContainer"></div>
+  </div>
+
   <!-- ALBUM VIEW -->
   <div id="view-album" class="view">
     <div class="album-view" id="albumContainer">
       <div class="album-header">
         <h2 id="albumTitle"></h2>
         <p id="albumSubtitle"></p>
+      </div>
+      <div class="album-toggle" id="albumToggle">
+        <button class="album-toggle-btn active" data-album="my" onclick="window._toggleAlbum('my')" id="albumToggleMy"></button>
+        <button class="album-toggle-btn" data-album="family" onclick="window._toggleAlbum('family')" id="albumToggleFamily"></button>
       </div>
       <div id="albumContent"></div>
       <div class="album-actions">
@@ -1754,6 +2096,10 @@ p { font-size: 1rem; color: var(--text-secondary); }
   <button class="nav-item" data-view="memories" onclick="navigateTo('memories')" aria-label="Memories">
     <span class="nav-icon" aria-hidden="true">&#128218;</span>
     <span class="nav-label" data-i18n="navMemories"></span>
+  </button>
+  <button class="nav-item" data-view="family" onclick="navigateTo('family')" aria-label="Family">
+    <span class="nav-icon" aria-hidden="true">&#128106;</span>
+    <span class="nav-label" data-i18n="navFamily"></span>
   </button>
   <button class="nav-item" data-view="album" onclick="navigateTo('album')" aria-label="Album">
     <span class="nav-icon" aria-hidden="true">&#127873;</span>
@@ -1949,7 +2295,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "Copied to clipboard!",
       greetingMorning: "Good morning",
       greetingAfternoon: "Good afternoon",
-      greetingEvening: "Good evening"
+      greetingEvening: "Good evening",
+      navFamily: "Family",
+      familyTitle: "Family",
+      createFamily: "Create Family",
+      joinFamily: "Join Family",
+      familyName: "Family Name",
+      familyNamePlaceholder: "e.g. The Liu Family",
+      familyMotto: "Family Motto (optional)",
+      familyMottoPlaceholder: "e.g. Together we grow",
+      inviteCode: "Invite Code",
+      copyInvite: "Copy Code",
+      shareInvite: "Share Invite",
+      members: "Members",
+      familyOnly: "Family Only",
+      private: "Private",
+      public: "Public",
+      visibility: "Who can see this?",
+      familyAlbum: "Family Album",
+      myAlbum: "My Album",
+      activity: "Activity",
+      familyStats: "Family Stats",
+      totalEntries: "Total Entries",
+      topContributor: "Top Contributor",
+      latestActivity: "Latest",
+      familyCreated: "Family created!",
+      familyJoined: "Joined family!",
+      inviteCopied: "Invite code copied!",
+      noFamily: "No family yet",
+      noFamilyDesc: "Create a family to share memories with your loved ones, or join one with an invite code.",
+      createFamilyBtn: "Create a Family",
+      joinFamilyBtn: "Join with Code",
+      enterInviteCode: "Enter invite code",
+      joinPromptTitle: "You\u2019ve been invited!",
+      joinPromptDesc: "Someone wants you to join their family on Legacy.",
+      joinNow: "Join Now",
+      familySettings: "Settings",
+      memberSince: "Member since",
+      activityAdded: "added",
+      activityTo: "to",
+      leaveFamily: "Leave Family",
+      confirmLeave: "Are you sure you want to leave this family?",
+      leftFamily: "You left the family",
+      sharedAlbumLink: "View Family Album"
     },
     nl: {
       heroTitle: "Bewaar de dierbare herinneringen van uw familie",
@@ -2050,7 +2438,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "Gekopieerd naar klembord!",
       greetingMorning: "Goedemorgen",
       greetingAfternoon: "Goedemiddag",
-      greetingEvening: "Goedenavond"
+      greetingEvening: "Goedenavond",
+      navFamily: "Familie",
+      familyTitle: "Familie",
+      createFamily: "Familie aanmaken",
+      joinFamily: "Familie bijtreden",
+      familyName: "Familienaam",
+      familyNamePlaceholder: "bijv. Familie De Vries",
+      familyMotto: "Familiemotto (optioneel)",
+      familyMottoPlaceholder: "bijv. Samen groeien wij",
+      inviteCode: "Uitnodigingscode",
+      copyInvite: "Code kopi\u00ebren",
+      shareInvite: "Uitnodiging delen",
+      members: "Leden",
+      familyOnly: "Alleen familie",
+      private: "Priv\u00e9",
+      public: "Openbaar",
+      visibility: "Wie kan dit zien?",
+      familyAlbum: "Familiealbum",
+      myAlbum: "Mijn album",
+      activity: "Activiteit",
+      familyStats: "Familiestatistieken",
+      totalEntries: "Totaal",
+      topContributor: "Meeste bijdragen",
+      latestActivity: "Laatst",
+      familyCreated: "Familie aangemaakt!",
+      familyJoined: "Familie bijgetreden!",
+      inviteCopied: "Uitnodigingscode gekopieerd!",
+      noFamily: "Nog geen familie",
+      noFamilyDesc: "Maak een familie aan om herinneringen te delen met uw dierbaren, of neem deel met een uitnodigingscode.",
+      createFamilyBtn: "Familie aanmaken",
+      joinFamilyBtn: "Deelnemen met code",
+      enterInviteCode: "Voer uitnodigingscode in",
+      joinPromptTitle: "U bent uitgenodigd!",
+      joinPromptDesc: "Iemand wil dat u zich bij hun familie aansluit op Legacy.",
+      joinNow: "Nu deelnemen",
+      familySettings: "Instellingen",
+      memberSince: "Lid sinds",
+      activityAdded: "heeft toegevoegd",
+      activityTo: "aan",
+      leaveFamily: "Familie verlaten",
+      confirmLeave: "Weet u zeker dat u deze familie wilt verlaten?",
+      leftFamily: "U hebt de familie verlaten",
+      sharedAlbumLink: "Familiealbum bekijken"
     },
     de: {
       heroTitle: "Bewahren Sie die kostbaren Erinnerungen Ihrer Familie",
@@ -2151,7 +2581,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "In die Zwischenablage kopiert!",
       greetingMorning: "Guten Morgen",
       greetingAfternoon: "Guten Tag",
-      greetingEvening: "Guten Abend"
+      greetingEvening: "Guten Abend",
+      navFamily: "Familie",
+      familyTitle: "Familie",
+      createFamily: "Familie erstellen",
+      joinFamily: "Familie beitreten",
+      familyName: "Familienname",
+      familyNamePlaceholder: "z.\u202fB. Familie M\u00fcller",
+      familyMotto: "Familienmotto (optional)",
+      familyMottoPlaceholder: "z.\u202fB. Gemeinsam wachsen wir",
+      inviteCode: "Einladungscode",
+      copyInvite: "Code kopieren",
+      shareInvite: "Einladung teilen",
+      members: "Mitglieder",
+      familyOnly: "Nur Familie",
+      private: "Privat",
+      public: "\u00d6ffentlich",
+      visibility: "Wer kann das sehen?",
+      familyAlbum: "Familienalbum",
+      myAlbum: "Mein Album",
+      activity: "Aktivit\u00e4t",
+      familyStats: "Familienstatistiken",
+      totalEntries: "Gesamt",
+      topContributor: "Meiste Beitr\u00e4ge",
+      latestActivity: "Zuletzt",
+      familyCreated: "Familie erstellt!",
+      familyJoined: "Familie beigetreten!",
+      inviteCopied: "Einladungscode kopiert!",
+      noFamily: "Noch keine Familie",
+      noFamilyDesc: "Erstellen Sie eine Familie, um Erinnerungen mit Ihren Lieben zu teilen, oder treten Sie mit einem Einladungscode bei.",
+      createFamilyBtn: "Familie erstellen",
+      joinFamilyBtn: "Mit Code beitreten",
+      enterInviteCode: "Einladungscode eingeben",
+      joinPromptTitle: "Sie wurden eingeladen!",
+      joinPromptDesc: "Jemand m\u00f6chte, dass Sie ihrer Familie auf Legacy beitreten.",
+      joinNow: "Jetzt beitreten",
+      familySettings: "Einstellungen",
+      memberSince: "Mitglied seit",
+      activityAdded: "hat hinzugef\u00fcgt",
+      activityTo: "zu",
+      leaveFamily: "Familie verlassen",
+      confirmLeave: "M\u00f6chten Sie diese Familie wirklich verlassen?",
+      leftFamily: "Sie haben die Familie verlassen",
+      sharedAlbumLink: "Familienalbum ansehen"
     },
     fr: {
       heroTitle: "Pr\u00e9servez les souvenirs pr\u00e9cieux de votre famille",
@@ -2252,7 +2724,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "Copi\u00e9 dans le presse-papiers\u202f!",
       greetingMorning: "Bonjour",
       greetingAfternoon: "Bon apr\u00e8s-midi",
-      greetingEvening: "Bonsoir"
+      greetingEvening: "Bonsoir",
+      navFamily: "Famille",
+      familyTitle: "Famille",
+      createFamily: "Cr\u00e9er une famille",
+      joinFamily: "Rejoindre une famille",
+      familyName: "Nom de famille",
+      familyNamePlaceholder: "ex. Famille Dupont",
+      familyMotto: "Devise familiale (facultatif)",
+      familyMottoPlaceholder: "ex. Ensemble nous grandissons",
+      inviteCode: "Code d\u2019invitation",
+      copyInvite: "Copier le code",
+      shareInvite: "Partager l\u2019invitation",
+      members: "Membres",
+      familyOnly: "Famille uniquement",
+      private: "Priv\u00e9",
+      public: "Public",
+      visibility: "Qui peut voir ceci\u202f?",
+      familyAlbum: "Album familial",
+      myAlbum: "Mon album",
+      activity: "Activit\u00e9",
+      familyStats: "Statistiques familiales",
+      totalEntries: "Total",
+      topContributor: "Plus actif",
+      latestActivity: "R\u00e9cent",
+      familyCreated: "Famille cr\u00e9\u00e9e\u202f!",
+      familyJoined: "Famille rejointe\u202f!",
+      inviteCopied: "Code d\u2019invitation copi\u00e9\u202f!",
+      noFamily: "Pas encore de famille",
+      noFamilyDesc: "Cr\u00e9ez une famille pour partager des souvenirs avec vos proches, ou rejoignez-en une avec un code d\u2019invitation.",
+      createFamilyBtn: "Cr\u00e9er une famille",
+      joinFamilyBtn: "Rejoindre avec un code",
+      enterInviteCode: "Entrez le code d\u2019invitation",
+      joinPromptTitle: "Vous \u00eates invit\u00e9(e)\u202f!",
+      joinPromptDesc: "Quelqu\u2019un souhaite que vous rejoigniez sa famille sur Legacy.",
+      joinNow: "Rejoindre maintenant",
+      familySettings: "Param\u00e8tres",
+      memberSince: "Membre depuis",
+      activityAdded: "a ajout\u00e9",
+      activityTo: "\u00e0",
+      leaveFamily: "Quitter la famille",
+      confirmLeave: "Voulez-vous vraiment quitter cette famille\u202f?",
+      leftFamily: "Vous avez quitt\u00e9 la famille",
+      sharedAlbumLink: "Voir l\u2019album familial"
     },
     es: {
       heroTitle: "Preserva los recuerdos preciosos de tu familia",
@@ -2353,7 +2867,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "\u00a1Copiado al portapapeles!",
       greetingMorning: "Buenos d\u00edas",
       greetingAfternoon: "Buenas tardes",
-      greetingEvening: "Buenas noches"
+      greetingEvening: "Buenas noches",
+      navFamily: "Familia",
+      familyTitle: "Familia",
+      createFamily: "Crear familia",
+      joinFamily: "Unirse a familia",
+      familyName: "Nombre de familia",
+      familyNamePlaceholder: "ej. Familia Garc\u00eda",
+      familyMotto: "Lema familiar (opcional)",
+      familyMottoPlaceholder: "ej. Juntos crecemos",
+      inviteCode: "C\u00f3digo de invitaci\u00f3n",
+      copyInvite: "Copiar c\u00f3digo",
+      shareInvite: "Compartir invitaci\u00f3n",
+      members: "Miembros",
+      familyOnly: "Solo familia",
+      private: "Privado",
+      public: "P\u00fablico",
+      visibility: "\u00bfQui\u00e9n puede ver esto?",
+      familyAlbum: "\u00c1lbum familiar",
+      myAlbum: "Mi \u00e1lbum",
+      activity: "Actividad",
+      familyStats: "Estad\u00edsticas familiares",
+      totalEntries: "Total",
+      topContributor: "M\u00e1s activo",
+      latestActivity: "Reciente",
+      familyCreated: "\u00a1Familia creada!",
+      familyJoined: "\u00a1Te uniste a la familia!",
+      inviteCopied: "\u00a1C\u00f3digo de invitaci\u00f3n copiado!",
+      noFamily: "A\u00fan no hay familia",
+      noFamilyDesc: "Crea una familia para compartir recuerdos con tus seres queridos, o \u00fanete con un c\u00f3digo de invitaci\u00f3n.",
+      createFamilyBtn: "Crear una familia",
+      joinFamilyBtn: "Unirse con c\u00f3digo",
+      enterInviteCode: "Introduce el c\u00f3digo de invitaci\u00f3n",
+      joinPromptTitle: "\u00a1Te han invitado!",
+      joinPromptDesc: "Alguien quiere que te unas a su familia en Legacy.",
+      joinNow: "Unirse ahora",
+      familySettings: "Ajustes",
+      memberSince: "Miembro desde",
+      activityAdded: "a\u00f1adi\u00f3",
+      activityTo: "a",
+      leaveFamily: "Abandonar familia",
+      confirmLeave: "\u00bfSeguro que quieres abandonar esta familia?",
+      leftFamily: "Has abandonado la familia",
+      sharedAlbumLink: "Ver \u00e1lbum familiar"
     },
     it: {
       heroTitle: "Custodisci i ricordi preziosi della tua famiglia",
@@ -2454,7 +3010,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "Copiato negli appunti!",
       greetingMorning: "Buongiorno",
       greetingAfternoon: "Buon pomeriggio",
-      greetingEvening: "Buonasera"
+      greetingEvening: "Buonasera",
+      navFamily: "Famiglia",
+      familyTitle: "Famiglia",
+      createFamily: "Crea famiglia",
+      joinFamily: "Unisciti a famiglia",
+      familyName: "Nome della famiglia",
+      familyNamePlaceholder: "es. Famiglia Rossi",
+      familyMotto: "Motto familiare (facoltativo)",
+      familyMottoPlaceholder: "es. Insieme cresciamo",
+      inviteCode: "Codice invito",
+      copyInvite: "Copia codice",
+      shareInvite: "Condividi invito",
+      members: "Membri",
+      familyOnly: "Solo famiglia",
+      private: "Privato",
+      public: "Pubblico",
+      visibility: "Chi pu\u00f2 vedere questo?",
+      familyAlbum: "Album di famiglia",
+      myAlbum: "Il mio album",
+      activity: "Attivit\u00e0",
+      familyStats: "Statistiche familiari",
+      totalEntries: "Totale",
+      topContributor: "Pi\u00f9 attivo",
+      latestActivity: "Recente",
+      familyCreated: "Famiglia creata!",
+      familyJoined: "Ti sei unito alla famiglia!",
+      inviteCopied: "Codice invito copiato!",
+      noFamily: "Nessuna famiglia ancora",
+      noFamilyDesc: "Crea una famiglia per condividere ricordi con i tuoi cari, oppure unisciti con un codice invito.",
+      createFamilyBtn: "Crea una famiglia",
+      joinFamilyBtn: "Unisciti con codice",
+      enterInviteCode: "Inserisci il codice invito",
+      joinPromptTitle: "Sei stato invitato!",
+      joinPromptDesc: "Qualcuno vuole che tu ti unisca alla sua famiglia su Legacy.",
+      joinNow: "Unisciti ora",
+      familySettings: "Impostazioni",
+      memberSince: "Membro dal",
+      activityAdded: "ha aggiunto",
+      activityTo: "a",
+      leaveFamily: "Lascia la famiglia",
+      confirmLeave: "Vuoi davvero lasciare questa famiglia?",
+      leftFamily: "Hai lasciato la famiglia",
+      sharedAlbumLink: "Vedi album di famiglia"
     },
     zh: {
       heroTitle: "\u4fdd\u5b58\u5bb6\u65cf\u7684\u73cd\u8d35\u8bb0\u5fc6",
@@ -2555,7 +3153,49 @@ p { font-size: 1rem; color: var(--text-secondary); }
       copiedClipboard: "\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\uff01",
       greetingMorning: "\u65e9\u4e0a\u597d",
       greetingAfternoon: "\u4e0b\u5348\u597d",
-      greetingEvening: "\u665a\u4e0a\u597d"
+      greetingEvening: "\u665a\u4e0a\u597d",
+      navFamily: "\u5bb6\u65cf",
+      familyTitle: "\u5bb6\u65cf",
+      createFamily: "\u521b\u5efa\u5bb6\u65cf",
+      joinFamily: "\u52a0\u5165\u5bb6\u65cf",
+      familyName: "\u5bb6\u65cf\u540d\u79f0",
+      familyNamePlaceholder: "\u4f8b\u5982\uff1a\u5218\u6c0f\u5bb6\u65cf",
+      familyMotto: "\u5bb6\u65cf\u683c\u8a00\uff08\u53ef\u9009\uff09",
+      familyMottoPlaceholder: "\u4f8b\u5982\uff1a\u5408\u529b\u540c\u5fc3\uff0c\u5176\u5229\u65ad\u91d1",
+      inviteCode: "\u9080\u8bf7\u7801",
+      copyInvite: "\u590d\u5236\u9080\u8bf7\u7801",
+      shareInvite: "\u5206\u4eab\u9080\u8bf7",
+      members: "\u6210\u5458",
+      familyOnly: "\u4ec5\u5bb6\u65cf",
+      private: "\u79c1\u5bc6",
+      public: "\u516c\u5f00",
+      visibility: "\u8c01\u53ef\u4ee5\u770b\u5230\uff1f",
+      familyAlbum: "\u5bb6\u65cf\u76f8\u518c",
+      myAlbum: "\u6211\u7684\u76f8\u518c",
+      activity: "\u52a8\u6001",
+      familyStats: "\u5bb6\u65cf\u7edf\u8ba1",
+      totalEntries: "\u603b\u8ba1",
+      topContributor: "\u6700\u6d3b\u8dc3",
+      latestActivity: "\u6700\u8fd1",
+      familyCreated: "\u5bb6\u65cf\u5df2\u521b\u5efa\uff01",
+      familyJoined: "\u5df2\u52a0\u5165\u5bb6\u65cf\uff01",
+      inviteCopied: "\u9080\u8bf7\u7801\u5df2\u590d\u5236\uff01",
+      noFamily: "\u8fd8\u6ca1\u6709\u5bb6\u65cf",
+      noFamilyDesc: "\u521b\u5efa\u4e00\u4e2a\u5bb6\u65cf\u6765\u4e0e\u4eb2\u4eba\u5206\u4eab\u8bb0\u5fc6\uff0c\u6216\u4f7f\u7528\u9080\u8bf7\u7801\u52a0\u5165\u3002",
+      createFamilyBtn: "\u521b\u5efa\u5bb6\u65cf",
+      joinFamilyBtn: "\u4f7f\u7528\u9080\u8bf7\u7801\u52a0\u5165",
+      enterInviteCode: "\u8f93\u5165\u9080\u8bf7\u7801",
+      joinPromptTitle: "\u60a8\u88ab\u9080\u8bf7\u4e86\uff01",
+      joinPromptDesc: "\u6709\u4eba\u5e0c\u671b\u60a8\u52a0\u5165\u4ed6\u4eec\u5728 Legacy \u4e0a\u7684\u5bb6\u65cf\u3002",
+      joinNow: "\u7acb\u5373\u52a0\u5165",
+      familySettings: "\u8bbe\u7f6e",
+      memberSince: "\u52a0\u5165\u4e8e",
+      activityAdded: "\u6dfb\u52a0\u4e86",
+      activityTo: "\u5230",
+      leaveFamily: "\u79bb\u5f00\u5bb6\u65cf",
+      confirmLeave: "\u786e\u5b9a\u8981\u79bb\u5f00\u8fd9\u4e2a\u5bb6\u65cf\u5417\uff1f",
+      leftFamily: "\u60a8\u5df2\u79bb\u5f00\u5bb6\u65cf",
+      sharedAlbumLink: "\u67e5\u770b\u5bb6\u65cf\u76f8\u518c"
     }
   };
 
@@ -2572,7 +3212,9 @@ p { font-size: 1rem; color: var(--text-secondary); }
     editingId: null,
     profilePhoto: null,
     entryPhoto: null,
-    previousEntryCount: 0
+    previousEntryCount: 0,
+    entryVisibility: "family",
+    albumMode: "my"
   };
 
   var CATEGORIES = ["recipes", "stories", "wisdom", "memories"];
@@ -2719,6 +3361,7 @@ p { font-size: 1rem; color: var(--text-secondary); }
     initSpeechRecognition();
     initScrollReveal();
     initHeaderScroll();
+    checkJoinParam();
 
     // Close lang dropdown on outside click
     document.addEventListener("click", function(e) {
@@ -2845,11 +3488,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
     document.getElementById("emptySubtitle").textContent = t("emptySubtitle");
     document.getElementById("emptyBtn").textContent = t("emptyBtn");
 
+    // Visibility
+    var visLabel = document.getElementById("visibilityLabel");
+    if (visLabel) visLabel.textContent = t("visibility");
+    var visPills = document.querySelectorAll("[data-i18n-vis]");
+    for (i = 0; i < visPills.length; i++) {
+      var vk = visPills[i].getAttribute("data-i18n-vis");
+      if (vk === "private") visPills[i].textContent = t("private");
+      else if (vk === "family") visPills[i].textContent = t("familyOnly");
+      else if (vk === "public") visPills[i].textContent = t("public");
+    }
+
     // Album
     document.getElementById("albumTitle").textContent = t("albumTitle");
     document.getElementById("albumSubtitle").textContent = t("albumSubtitle");
     document.getElementById("printBtn").textContent = t("printBtn");
     document.getElementById("shareBtn").textContent = t("shareBtn");
+    document.getElementById("albumToggleMy").textContent = t("myAlbum");
+    document.getElementById("albumToggleFamily").textContent = t("familyAlbum");
 
     // Garden
     document.getElementById("gardenTitle").textContent = t("gardenTitle");
@@ -2939,6 +3595,7 @@ p { font-size: 1rem; color: var(--text-secondary); }
       case "setup": renderSetup(); break;
       case "record": renderRecord(); break;
       case "memories": renderMemories(); break;
+      case "family": renderFamily(); break;
       case "album": renderAlbum(); break;
       case "garden": renderGarden(); break;
     }
@@ -3185,7 +3842,8 @@ p { font-size: 1rem; color: var(--text-secondary); }
       content: content,
       photo: state.entryPhoto,
       date: new Date().toISOString(),
-      lang: state.lang
+      lang: state.lang,
+      visibility: state.entryVisibility || "family"
     };
 
     if (state.editingId) {
@@ -3212,6 +3870,8 @@ p { font-size: 1rem; color: var(--text-secondary); }
     document.getElementById("entryContent").value = "";
     state.entryPhoto = null;
     state.selectedCategory = null;
+    state.entryVisibility = "family";
+    updatePrivacyPills();
     var photoUpload = document.getElementById("entryPhotoUpload");
     photoUpload.innerHTML = '<span class="upload-icon" style="font-size:1.5rem;" aria-hidden="true">&#128247;</span><span class="upload-text" id="addPhotoText">' + t("addPhotoText") + '</span><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
     document.getElementById("recordFormContainer").classList.add("hidden");
@@ -3302,7 +3962,12 @@ p { font-size: 1rem; color: var(--text-secondary); }
       html += '<div class="memory-card-body">';
       html += '<div class="memory-card-title">' + escapeHtml(e.title) + '</div>';
       html += '<div class="memory-card-text">' + escapeHtml(e.content) + '</div>';
-      html += '<div class="memory-card-meta">' + t("dateSaved") + ' ' + date + '</div>';
+      var visBadge = "";
+      var vis = e.visibility || "family";
+      if (vis === "private") visBadge = '<span class="privacy-badge badge-private">&#128274; ' + t("private") + '</span>';
+      else if (vis === "family") visBadge = '<span class="privacy-badge badge-family">&#128106; ' + t("familyOnly") + '</span>';
+      else visBadge = '<span class="privacy-badge badge-public">&#127757; ' + t("public") + '</span>';
+      html += '<div class="memory-card-meta">' + visBadge + ' &middot; ' + t("dateSaved") + ' ' + date + '</div>';
       html += '<div class="memory-card-actions">';
       html += '<button onclick="window._editEntry(\'' + e.id + '\')" aria-label="' + t("editEntry") + ' ' + escapeHtml(e.title) + '">' + t("editEntry") + '</button>';
       html += '<button onclick="window._shareEntry(\'' + e.id + '\')" aria-label="' + t("shareEntry") + ' ' + escapeHtml(e.title) + '">' + t("shareEntry") + '</button>';
@@ -3361,8 +4026,25 @@ p { font-size: 1rem; color: var(--text-secondary); }
      ALBUM VIEW
      ========================================================== */
   function renderAlbum() {
+    // Update toggle state
+    var toggleBtns = document.querySelectorAll(".album-toggle-btn");
+    for (var tb = 0; tb < toggleBtns.length; tb++) {
+      if (toggleBtns[tb].getAttribute("data-album") === state.albumMode) {
+        toggleBtns[tb].classList.add("active");
+      } else {
+        toggleBtns[tb].classList.remove("active");
+      }
+    }
+
     var container = document.getElementById("albumContent");
     var entries = state.entries;
+
+    // Filter based on album mode
+    if (state.albumMode === "family") {
+      entries = entries.filter(function(e) {
+        return e.visibility === "family" || e.visibility === "public" || !e.visibility;
+      });
+    }
 
     if (entries.length === 0) {
       container.innerHTML = '<div class="empty-state"><div class="empty-state-icon" aria-hidden="true">&#128214;</div><p>' + t("albumEmpty") + '</p></div>';
@@ -3675,6 +4357,356 @@ p { font-size: 1rem; color: var(--text-secondary); }
       return isoStr ? isoStr.slice(0, 10) : "";
     }
   }
+
+  /* ==========================================================
+     PRIVACY / VISIBILITY SELECTOR
+     ========================================================== */
+  window._setVisibility = function(vis) {
+    state.entryVisibility = vis;
+    updatePrivacyPills();
+  };
+
+  function updatePrivacyPills() {
+    var pills = document.querySelectorAll(".privacy-pill");
+    for (var i = 0; i < pills.length; i++) {
+      if (pills[i].getAttribute("data-vis") === state.entryVisibility) {
+        pills[i].classList.add("active");
+      } else {
+        pills[i].classList.remove("active");
+      }
+    }
+  }
+
+  /* ==========================================================
+     FAMILY SYSTEM
+     // TODO: Replace localStorage with Firebase for real-time sync
+     ========================================================== */
+  function getFamilyData() {
+    try {
+      var raw = localStorage.getItem("legacy_family");
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  function saveFamilyData(data) {
+    // TODO: Replace localStorage with Firebase for real-time sync
+    try {
+      localStorage.setItem("legacy_family", JSON.stringify(data));
+    } catch (e) { /* storage full */ }
+  }
+
+  function generateInviteCode() {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var code = "";
+    for (var i = 0; i < 6; i++) {
+      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return code;
+  }
+
+  function getProfileName() {
+    return (state.profile && state.profile.name) ? state.profile.name : "You";
+  }
+
+  function getProfileAvatar() {
+    if (state.profile && state.profile.relation) {
+      return REL_ICONS[state.profile.relation] || "\ud83d\udc64";
+    }
+    return "\ud83d\udc64";
+  }
+
+  /* --- RENDER FAMILY VIEW --- */
+  function renderFamily() {
+    var container = document.getElementById("familyContainer");
+    var family = getFamilyData();
+
+    if (!family) {
+      // Show create / join UI
+      renderFamilyEmpty(container);
+      return;
+    }
+
+    renderFamilyDashboard(container, family);
+  }
+
+  function renderFamilyEmpty(container) {
+    var html = '';
+    html += '<div class="family-create-card">';
+    html += '<div class="create-icon">&#128106;</div>';
+    html += '<h2>' + t("noFamily") + '</h2>';
+    html += '<p>' + t("noFamilyDesc") + '</p>';
+    html += '<button class="btn btn-primary btn-block mb-3" onclick="window._showCreateFamily()">' + t("createFamilyBtn") + '</button>';
+    html += '<button class="btn btn-secondary btn-block" onclick="window._showJoinFamily()">' + t("joinFamilyBtn") + '</button>';
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function renderFamilyDashboard(container, family) {
+    var html = '';
+
+    // Header card
+    html += '<div class="family-header-card">';
+    html += '<h2>&#128106; ' + escapeHtml(family.familyName) + '</h2>';
+    if (family.familyMotto) {
+      html += '<p class="family-motto">\u201c' + escapeHtml(family.familyMotto) + '\u201d</p>';
+    }
+    html += '<div class="family-meta">';
+    html += '<span>' + family.members.length + ' ' + t("members") + '</span>';
+    html += '</div>';
+
+    // Invite box
+    html += '<div class="family-invite-box">';
+    html += '<div class="family-invite-label">' + t("inviteCode") + '</div>';
+    html += '<div class="family-invite-code">' + family.inviteCode + '</div>';
+    html += '<div class="family-invite-actions">';
+    html += '<button class="btn btn-sm btn-secondary" onclick="window._copyInviteCode()">&#128203; ' + t("copyInvite") + '</button>';
+    html += '<button class="btn btn-sm btn-primary" onclick="window._shareInvite()">&#128228; ' + t("shareInvite") + '</button>';
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+
+    // Members horizontal scroll
+    html += '<div class="family-section-title">&#128101; ' + t("members") + '</div>';
+    html += '<div class="family-members-scroll">';
+    for (var i = 0; i < family.members.length; i++) {
+      var m = family.members[i];
+      html += '<div class="family-member-chip">';
+      html += '<div class="family-member-avatar">' + (m.avatar || "\ud83d\udc64") + '</div>';
+      html += '<div class="family-member-name">' + escapeHtml(m.name) + '</div>';
+      html += '<div class="family-member-role">' + escapeHtml(m.role || "") + '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+
+    // Family stats
+    var totalEntries = state.entries.length;
+    var familyEntries = state.entries.filter(function(e) { return e.visibility !== "private"; });
+    html += '<div class="family-section-title">&#128202; ' + t("familyStats") + '</div>';
+    html += '<div class="family-stats-row">';
+    html += '<div class="family-stat-card"><div class="family-stat-val">' + totalEntries + '</div><div class="family-stat-lbl">' + t("totalEntries") + '</div></div>';
+    html += '<div class="family-stat-card"><div class="family-stat-val">' + getProfileName() + '</div><div class="family-stat-lbl">' + t("topContributor") + '</div></div>';
+    var latestDate = state.entries.length > 0 ? formatDate(state.entries[state.entries.length - 1].date) : "-";
+    html += '<div class="family-stat-card"><div class="family-stat-val" style="font-size:0.9rem;">' + latestDate + '</div><div class="family-stat-lbl">' + t("latestActivity") + '</div></div>';
+    html += '</div>';
+
+    // Activity feed
+    html += '<div class="family-section-title">&#128196; ' + t("activity") + '</div>';
+    html += '<div class="family-activity-feed">';
+    var recent = state.entries.slice().reverse().slice(0, 8);
+    if (recent.length === 0) {
+      html += '<p class="text-center small" style="color:var(--text-muted);padding:1rem;">No activity yet.</p>';
+    }
+    for (var j = 0; j < recent.length; j++) {
+      var re = recent[j];
+      var catLabel = t("cat" + re.category.charAt(0).toUpperCase() + re.category.slice(1));
+      var catIcon = CAT_ICONS[re.category] || "\ud83d\udcdd";
+      html += '<div class="family-activity-item">';
+      html += '<div class="family-activity-icon">' + catIcon + '</div>';
+      html += '<div class="family-activity-body">';
+      html += '<div class="family-activity-text">' + getProfileAvatar() + ' <strong>' + escapeHtml(getProfileName()) + '</strong> ' + t("activityAdded") + ' \u201c' + escapeHtml(re.title) + '\u201d ' + t("activityTo") + ' ' + catLabel + '</div>';
+      html += '<div class="family-activity-time">' + formatDate(re.date) + '</div>';
+      html += '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+
+    // View Family Album + Leave
+    html += '<div style="display:flex;gap:0.8rem;justify-content:center;margin-top:1rem;">';
+    html += '<button class="btn btn-secondary btn-sm" onclick="window._goFamilyAlbum()">&#128214; ' + t("sharedAlbumLink") + '</button>';
+    html += '<button class="btn btn-sm" style="color:var(--text-muted);border:1px solid rgba(212,168,83,0.2);border-radius:var(--radius-full);padding:0.55rem 1.3rem;cursor:pointer;" onclick="window._leaveFamily()">&#128682; ' + t("leaveFamily") + '</button>';
+    html += '</div>';
+
+    container.innerHTML = html;
+  }
+
+  /* --- CREATE FAMILY --- */
+  window._showCreateFamily = function() {
+    var html = '';
+    html += '<button class="modal-close" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'open\')" aria-label="Close">&times;</button>';
+    html += '<h2 style="margin-bottom:1rem;">' + t("createFamily") + '</h2>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">' + t("familyName") + '</label>';
+    html += '<input type="text" class="form-input" id="createFamilyName" placeholder="' + t("familyNamePlaceholder") + '">';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">' + t("familyMotto") + '</label>';
+    html += '<input type="text" class="form-input" id="createFamilyMotto" placeholder="' + t("familyMottoPlaceholder") + '">';
+    html += '</div>';
+    html += '<button class="btn btn-primary btn-block mt-2" onclick="window._createFamily()">' + t("createFamily") + '</button>';
+    document.getElementById("modalContent").innerHTML = html;
+    document.getElementById("modalOverlay").classList.add("open");
+  };
+
+  window._createFamily = function() {
+    var name = document.getElementById("createFamilyName").value.trim();
+    if (!name) {
+      document.getElementById("createFamilyName").focus();
+      return;
+    }
+    var code = generateInviteCode();
+    var family = {
+      familyId: code,
+      familyName: name,
+      familyMotto: document.getElementById("createFamilyMotto").value.trim(),
+      members: [{
+        name: getProfileName(),
+        role: (state.profile && state.profile.relation) ? t("rel" + state.profile.relation.charAt(0).toUpperCase() + state.profile.relation.slice(1)) : "",
+        avatar: getProfileAvatar(),
+        joinDate: new Date().toISOString()
+      }],
+      inviteCode: code,
+      createdBy: getProfileName()
+    };
+    saveFamilyData(family);
+    document.getElementById("modalOverlay").classList.remove("open");
+    showToast(t("familyCreated"));
+    launchConfetti();
+    renderFamily();
+  };
+
+  /* --- JOIN FAMILY --- */
+  window._showJoinFamily = function() {
+    var html = '';
+    html += '<button class="modal-close" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'open\')" aria-label="Close">&times;</button>';
+    html += '<div class="join-family-prompt">';
+    html += '<div class="join-icon">&#128106;</div>';
+    html += '<h2>' + t("joinFamily") + '</h2>';
+    html += '<p>' + t("noFamilyDesc") + '</p>';
+    html += '<div class="form-group">';
+    html += '<input type="text" class="form-input" id="joinFamilyCode" placeholder="' + t("enterInviteCode") + '" maxlength="6" style="text-align:center;font-size:1.3rem;letter-spacing:0.15em;text-transform:uppercase;">';
+    html += '</div>';
+    html += '<button class="btn btn-primary btn-block mt-2" onclick="window._joinFamily()">' + t("joinNow") + '</button>';
+    html += '</div>';
+    document.getElementById("modalContent").innerHTML = html;
+    document.getElementById("modalOverlay").classList.add("open");
+  };
+
+  window._joinFamily = function() {
+    var code = (document.getElementById("joinFamilyCode").value || "").trim().toUpperCase();
+    if (code.length < 4) {
+      document.getElementById("joinFamilyCode").focus();
+      return;
+    }
+    // TODO: Replace localStorage with Firebase for real-time sync
+    // For now, create a family entry with the join code as if joining
+    var family = {
+      familyId: code,
+      familyName: t("familyTitle") + " " + code,
+      familyMotto: "",
+      members: [{
+        name: getProfileName(),
+        role: (state.profile && state.profile.relation) ? t("rel" + state.profile.relation.charAt(0).toUpperCase() + state.profile.relation.slice(1)) : "",
+        avatar: getProfileAvatar(),
+        joinDate: new Date().toISOString()
+      }],
+      inviteCode: code,
+      createdBy: "Invited"
+    };
+    saveFamilyData(family);
+    document.getElementById("modalOverlay").classList.remove("open");
+    showToast(t("familyJoined"));
+    launchConfetti();
+    renderFamily();
+  };
+
+  /* --- INVITE --- */
+  window._copyInviteCode = function() {
+    var family = getFamilyData();
+    if (!family) return;
+    var code = family.inviteCode;
+    var link = "https://xinaliu2134.github.io/legacy-family-app/?join=" + code;
+    var text = code + "\n" + link;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast(t("inviteCopied"));
+      }).catch(function() { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  };
+
+  window._shareInvite = function() {
+    var family = getFamilyData();
+    if (!family) return;
+    var link = "https://xinaliu2134.github.io/legacy-family-app/?join=" + family.inviteCode;
+    shareContent(family.familyName + " - Legacy", t("joinFamily") + ": " + family.inviteCode + "\n" + link);
+  };
+
+  window._goFamilyAlbum = function() {
+    state.albumMode = "family";
+    navigateTo("album");
+  };
+
+  window._leaveFamily = function() {
+    if (!confirm(t("confirmLeave"))) return;
+    localStorage.removeItem("legacy_family");
+    showToast(t("leftFamily"));
+    renderFamily();
+  };
+
+  /* --- ALBUM TOGGLE --- */
+  window._toggleAlbum = function(mode) {
+    state.albumMode = mode;
+    var btns = document.querySelectorAll(".album-toggle-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-album") === mode) {
+        btns[i].classList.add("active");
+      } else {
+        btns[i].classList.remove("active");
+      }
+    }
+    renderAlbum();
+  };
+
+  /* --- CHECK FOR JOIN URL PARAM --- */
+  function checkJoinParam() {
+    var params = new URLSearchParams(window.location.search);
+    var joinCode = params.get("join");
+    if (joinCode && !getFamilyData()) {
+      setTimeout(function() {
+        var html = '';
+        html += '<button class="modal-close" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'open\')" aria-label="Close">&times;</button>';
+        html += '<div class="join-family-prompt">';
+        html += '<div class="join-icon">&#127881;</div>';
+        html += '<h2>' + t("joinPromptTitle") + '</h2>';
+        html += '<p>' + t("joinPromptDesc") + '</p>';
+        html += '<div class="family-invite-box" style="margin:1rem auto;">';
+        html += '<div class="family-invite-label">' + t("inviteCode") + '</div>';
+        html += '<div class="family-invite-code">' + escapeHtml(joinCode.toUpperCase()) + '</div>';
+        html += '</div>';
+        html += '<button class="btn btn-primary btn-block mt-2" onclick="document.getElementById(\'joinFamilyCode\')|| true; window._autoJoin(\'' + escapeHtml(joinCode.toUpperCase()) + '\')">' + t("joinNow") + '</button>';
+        html += '</div>';
+        document.getElementById("modalContent").innerHTML = html;
+        document.getElementById("modalOverlay").classList.add("open");
+      }, 800);
+    }
+  }
+
+  window._autoJoin = function(code) {
+    var family = {
+      familyId: code,
+      familyName: t("familyTitle") + " " + code,
+      familyMotto: "",
+      members: [{
+        name: getProfileName(),
+        role: (state.profile && state.profile.relation) ? t("rel" + state.profile.relation.charAt(0).toUpperCase() + state.profile.relation.slice(1)) : "",
+        avatar: getProfileAvatar(),
+        joinDate: new Date().toISOString()
+      }],
+      inviteCode: code,
+      createdBy: "Invited"
+    };
+    saveFamilyData(family);
+    document.getElementById("modalOverlay").classList.remove("open");
+    showToast(t("familyJoined"));
+    launchConfetti();
+    navigateTo("family");
+    // Clean URL
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  };
 
   /* ==========================================================
      BOOT
