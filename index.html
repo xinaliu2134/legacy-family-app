@@ -4,22 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="description" content="Legacy - Preserve Your Family's Recipes, Stories & Wisdom. A digital family memoir app.">
-<meta name="theme-color" content="#8B1A1A">
-<title>Legacy — Preserve Your Family's Stories</title>
+<meta name="theme-color" content="#7C2D12">
+<title>Legacy -- Preserve Your Family's Stories</title>
 <style>
+/* ============================================================
+   FONT IMPORTS (System fonts with web-safe fallbacks)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 /* ============================================================
    RESET & BASE
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 18px; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
 body {
-  font-family: 'Georgia', 'Times New Roman', 'Palatino Linotype', serif;
-  background: #FFF8F0;
-  color: #3A2A1A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(160deg, #FFF8F0 0%, #FDECD2 30%, #FDE0C4 60%, #FCEBD4 100%);
+  background-attachment: fixed;
+  color: #3A2518;
   line-height: 1.7;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 img { max-width: 100%; display: block; }
 button, input, textarea, select {
@@ -37,39 +49,82 @@ ul, ol { list-style: none; }
    ============================================================ */
 :root {
   --cream: #FFF8F0;
-  --cream-dark: #F5EDE0;
-  --burgundy: #8B1A1A;
-  --burgundy-light: #A63030;
-  --burgundy-dark: #6B1010;
-  --gold: #C8A951;
-  --gold-light: #E8D490;
-  --gold-dark: #9A7B30;
-  --text-primary: #3A2A1A;
-  --text-secondary: #6B5A4A;
-  --text-light: #9A8A7A;
-  --border: #E0D5C8;
-  --shadow-sm: 0 2px 8px rgba(58,42,26,0.08);
-  --shadow-md: 0 4px 20px rgba(58,42,26,0.12);
-  --shadow-lg: 0 8px 40px rgba(58,42,26,0.16);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --header-h: 64px;
+  --cream-dark: #F5EBD8;
+  --peach: #FDECD2;
+  --amber-soft: #FDE0C4;
+  --burgundy: #7C2D12;
+  --burgundy-light: #9A3412;
+  --burgundy-dark: #5C1D0E;
+  --orange: #EA580C;
+  --orange-light: #FB923C;
+  --orange-glow: rgba(234, 88, 12, 0.15);
+  --gold: #D4A853;
+  --gold-light: #F0D590;
+  --gold-dark: #A37D2C;
+  --text-primary: #3A2518;
+  --text-secondary: #6B4F3A;
+  --text-light: #9A7D68;
+  --text-muted: #BCA28E;
+  --glass-bg: rgba(255, 252, 247, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 8px 32px rgba(124, 45, 18, 0.08);
+  --border: rgba(212, 168, 83, 0.25);
+  --shadow-sm: 0 2px 12px rgba(124, 45, 18, 0.06);
+  --shadow-md: 0 8px 30px rgba(124, 45, 18, 0.1);
+  --shadow-lg: 0 16px 50px rgba(124, 45, 18, 0.14);
+  --shadow-glow: 0 0 40px rgba(234, 88, 12, 0.12);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --header-h: 68px;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ============================================================
+   AMBIENT BACKGROUND DECORATION
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  top: -120px;
+  right: -80px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px;
+  left: -60px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ============================================================
    FOCUS & ACCESSIBILITY
    ============================================================ */
 :focus-visible {
-  outline: 3px solid var(--burgundy);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 button:focus-visible, .btn:focus-visible {
-  outline: 3px solid var(--burgundy);
-  outline-offset: 2px;
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
 }
 .sr-only {
   position: absolute;
@@ -91,10 +146,30 @@ button:focus-visible, .btn:focus-visible {
 /* ============================================================
    TYPOGRAPHY
    ============================================================ */
-h1 { font-size: 2.2rem; line-height: 1.25; font-weight: 700; color: var(--burgundy); }
-h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 700; color: var(--burgundy); }
-h3 { font-size: 1.2rem; line-height: 1.4; font-weight: 600; color: var(--text-primary); }
-p  { font-size: 1rem; color: var(--text-secondary); }
+h1 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--burgundy);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--burgundy);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+p { font-size: 1rem; color: var(--text-secondary); }
 .small { font-size: 0.85rem; }
 
 /* ============================================================
@@ -114,16 +189,20 @@ p  { font-size: 1rem; color: var(--text-secondary); }
    ANIMATIONS
    ============================================================ */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 @keyframes confettiFall {
   0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
@@ -136,9 +215,42 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 @keyframes celebrateBounce {
   0%, 100% { transform: scale(1); }
-  25% { transform: scale(1.2); }
-  50% { transform: scale(0.95); }
-  75% { transform: scale(1.1); }
+  25% { transform: scale(1.25); }
+  50% { transform: scale(0.92); }
+  75% { transform: scale(1.12); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.5); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(234, 88, 12, 0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes heroGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Skeleton loading */
+.skeleton-block {
+  background: linear-gradient(90deg, rgba(212,168,83,0.1) 25%, rgba(212,168,83,0.2) 50%, rgba(212,168,83,0.1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite, skeletonPulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
 }
 
 /* Confetti canvas */
@@ -151,42 +263,70 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 
 /* ============================================================
+   GLASSMORPHISM CARD BASE
+   ============================================================ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ============================================================
    HEADER / NAV
    ============================================================ */
 .app-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--header-h);
-  background: rgba(255,248,240,0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 252, 247, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.15);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.2rem;
+  padding: 0 1.4rem;
+  transition: var(--transition);
+}
+.app-header.scrolled {
+  box-shadow: 0 4px 20px rgba(124, 45, 18, 0.06);
 }
 .app-logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   cursor: pointer;
+  transition: var(--transition);
 }
+.app-logo:hover { transform: scale(1.03); }
 .app-logo-icon {
-  width: 36px; height: 36px;
-  background: var(--burgundy);
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: var(--gold-light);
+  color: #fff;
   font-size: 1.1rem;
-  font-weight: bold;
+  font-weight: 800;
+  font-family: var(--font-display);
+  box-shadow: 0 4px 12px rgba(124, 45, 18, 0.25);
+  transition: var(--transition);
+}
+.app-logo:hover .app-logo-icon {
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.35);
+  transform: rotate(-5deg);
 }
 .app-logo-text {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--burgundy);
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
 }
 .header-right {
   display: flex;
@@ -199,115 +339,119 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 .lang-btn {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.7rem;
-  background: var(--cream-dark);
-  border-radius: var(--radius-sm);
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--text-primary);
   transition: var(--transition);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(212, 168, 83, 0.2);
 }
-.lang-btn:hover { background: #EDE3D5; }
+.lang-btn:hover { background: rgba(255,255,255,0.85); border-color: var(--orange-light); }
 .lang-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   right: 0;
-  background: #fff;
-  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border);
-  min-width: 180px;
+  border: 1px solid var(--glass-border);
+  min-width: 190px;
   overflow: hidden;
   z-index: 1100;
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translateY(-10px) scale(0.97);
   pointer-events: none;
   transition: var(--transition);
 }
 .lang-dropdown.open {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 .lang-option {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 1rem;
+  gap: 0.7rem;
+  padding: 0.75rem 1.1rem;
   cursor: pointer;
   transition: var(--transition);
   font-size: 0.95rem;
+  font-weight: 450;
 }
-.lang-option:hover { background: var(--cream-dark); }
-.lang-option.active { background: var(--cream-dark); color: var(--burgundy); font-weight: 600; }
-.nav-hamburger {
-  display: none;
-  width: 40px; height: 40px;
-  align-items: center; justify-content: center;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-}
-.nav-hamburger:hover { background: var(--cream-dark); }
-.nav-hamburger span {
-  display: block; width: 22px; height: 2px;
-  background: var(--text-primary);
-  position: relative;
-  transition: var(--transition);
-}
-.nav-hamburger span::before, .nav-hamburger span::after {
-  content: ''; position: absolute; width: 100%; height: 100%;
-  background: inherit; left: 0; transition: var(--transition);
-}
-.nav-hamburger span::before { top: -7px; }
-.nav-hamburger span::after { top: 7px; }
+.lang-option:hover { background: rgba(234, 88, 12, 0.06); }
+.lang-option.active { background: rgba(234, 88, 12, 0.1); color: var(--burgundy); font-weight: 600; }
 
 /* Bottom Navigation (mobile-first) */
 .bottom-nav {
   position: fixed;
   bottom: 0; left: 0; right: 0;
-  background: rgba(255,248,240,0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
+  background: rgba(255, 252, 247, 0.8);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(212, 168, 83, 0.15);
   z-index: 1000;
   display: flex;
   align-items: stretch;
   justify-content: space-around;
-  padding: 0.3rem 0;
-  padding-bottom: max(0.3rem, env(safe-area-inset-bottom));
+  padding: 0.35rem 0;
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
 }
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.4rem 0.5rem;
+  padding: 0.45rem 0.6rem;
   cursor: pointer;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   transition: var(--transition);
-  min-width: 56px;
-  color: var(--text-light);
-  font-size: 0.65rem;
+  min-width: 58px;
+  min-height: 48px;
+  color: var(--text-muted);
+  font-size: 0.62rem;
   border: none;
   background: none;
+  position: relative;
+}
+.nav-item::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 28px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--burgundy), var(--orange));
+  border-radius: 0 0 3px 3px;
+  transition: var(--transition);
 }
 .nav-item:hover { color: var(--burgundy); }
 .nav-item.active { color: var(--burgundy); }
-.nav-item .nav-icon { font-size: 1.3rem; line-height: 1; }
-.nav-item .nav-label { font-weight: 500; }
+.nav-item.active::after { transform: translateX(-50%) scaleX(1); }
+.nav-item .nav-icon { font-size: 1.35rem; line-height: 1; transition: var(--transition); }
+.nav-item.active .nav-icon { transform: scale(1.12); }
+.nav-item .nav-label { font-weight: 500; letter-spacing: 0.01em; }
 
 /* ============================================================
    MAIN CONTENT
    ============================================================ */
 .app-main {
   margin-top: var(--header-h);
-  padding-bottom: 80px;
+  padding-bottom: 85px;
   min-height: calc(100vh - var(--header-h));
+  position: relative;
+  z-index: 1;
 }
 .view { display: none; }
-.view.active { display: block; animation: fadeUp 0.4s ease both; }
+.view.active { display: block; animation: fadeUp 0.5s var(--smooth) both; }
 
 /* ============================================================
    BUTTONS
@@ -316,36 +460,60 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 2rem;
-  border-radius: var(--radius-xl);
+  gap: 0.55rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.35s var(--spring);
   min-height: 52px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
 }
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn:active { transform: scale(0.97); }
 .btn-primary {
-  background: var(--burgundy);
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-light) 50%, var(--orange) 100%);
+  background-size: 200% 200%;
   color: #fff;
-  box-shadow: 0 4px 16px rgba(139,26,26,0.3);
+  box-shadow: 0 6px 24px rgba(124, 45, 18, 0.3);
 }
-.btn-primary:hover { background: var(--burgundy-light); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(139,26,26,0.35); }
-.btn-primary:active { transform: translateY(0); }
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 36px rgba(234, 88, 12, 0.35);
+  background-position: 100% 100%;
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
 .btn-secondary {
-  background: transparent;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--burgundy);
-  border: 2px solid var(--burgundy);
+  border: 2px solid rgba(124, 45, 18, 0.2);
 }
-.btn-secondary:hover { background: rgba(139,26,26,0.06); }
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.85);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
 .btn-gold {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
   color: #fff;
-  box-shadow: 0 4px 16px rgba(200,169,81,0.35);
+  box-shadow: 0 6px 20px rgba(212, 168, 83, 0.35);
 }
-.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(200,169,81,0.4); }
-.btn-sm { padding: 0.55rem 1.2rem; font-size: 0.9rem; min-height: 40px; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(212, 168, 83, 0.4); }
+.btn-sm { padding: 0.55rem 1.3rem; font-size: 0.88rem; min-height: 42px; }
 .btn-block { width: 100%; }
 .btn-icon {
   width: 48px; height: 48px;
@@ -355,52 +523,75 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 
 /* ============================================================
-   CARDS
+   CARDS (Glassmorphism)
    ============================================================ */
 .card {
-  background: #fff;
-  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  padding: 1.2rem;
-  transition: var(--transition);
+  border: 1px solid var(--glass-border);
+  padding: 1.4rem;
+  transition: all 0.35s var(--spring);
 }
-.card:hover { box-shadow: var(--shadow-md); }
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
 .card-elevated {
   box-shadow: var(--shadow-md);
 }
-.card-elevated:hover { box-shadow: var(--shadow-lg); }
+.card-elevated:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* Intersection Observer animation classes */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s var(--spring);
+}
+.reveal-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ============================================================
    FORMS
    ============================================================ */
-.form-group { margin-bottom: 1.2rem; }
+.form-group { margin-bottom: 1.3rem; }
 .form-label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
 }
 .form-input, .form-textarea, .form-select {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: #fff;
+  padding: 0.85rem 1.1rem;
+  border: 2px solid rgba(212, 168, 83, 0.25);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--text-primary);
   font-size: 1rem;
   transition: var(--transition);
 }
 .form-input:focus, .form-textarea:focus, .form-select:focus {
-  border-color: var(--burgundy);
-  box-shadow: 0 0 0 3px rgba(139,26,26,0.1);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.1);
+  background: rgba(255, 255, 255, 0.9);
 }
-.form-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+.form-textarea { resize: vertical; min-height: 130px; line-height: 1.7; }
 .form-select { appearance: auto; cursor: pointer; }
 .input-with-mic {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   align-items: flex-start;
 }
 .input-with-mic .form-input,
@@ -412,85 +603,99 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 .mic-btn {
   width: 52px; height: 52px;
   border-radius: 50%;
-  background: var(--burgundy);
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.35s var(--spring);
   flex-shrink: 0;
   font-size: 1.3rem;
   position: relative;
   border: none;
+  box-shadow: 0 4px 16px rgba(124, 45, 18, 0.25);
 }
-.mic-btn:hover { background: var(--burgundy-light); transform: scale(1.05); }
+.mic-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(234, 88, 12, 0.35);
+}
 .mic-btn.recording {
-  background: #D32F2F;
-  animation: micPulse 1.2s infinite;
-}
-@keyframes micPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(211,47,47,0.5); }
-  50% { box-shadow: 0 0 0 14px rgba(211,47,47,0); }
+  background: linear-gradient(135deg, #DC2626, #EF4444);
+  animation: breathe 1.8s ease-in-out infinite;
 }
 .mic-btn .mic-wave {
   position: absolute;
   width: 100%; height: 100%;
   border-radius: 50%;
-  border: 2px solid rgba(211,47,47,0.4);
+  border: 2px solid rgba(220, 38, 38, 0.4);
   animation: micWave 1.5s infinite;
   display: none;
 }
 .mic-btn.recording .mic-wave { display: block; }
 @keyframes micWave {
   0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
 .mic-status {
   font-size: 0.8rem;
-  color: #D32F2F;
-  margin-top: 0.3rem;
+  color: #DC2626;
+  margin-top: 0.35rem;
   min-height: 1.2em;
+  font-weight: 500;
 }
 
 /* Photo Upload */
 .photo-upload {
-  width: 120px; height: 120px;
+  width: 130px; height: 130px;
   border-radius: 50%;
-  border: 3px dashed var(--border);
+  border: 3px dashed rgba(212, 168, 83, 0.4);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.35s var(--spring);
   overflow: hidden;
   position: relative;
   margin: 0 auto;
-  background: var(--cream-dark);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-.photo-upload:hover { border-color: var(--burgundy); background: #F0E8DA; }
+.photo-upload:hover {
+  border-color: var(--orange);
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.15);
+}
 .photo-upload img {
   width: 100%; height: 100%;
   object-fit: cover;
   position: absolute;
 }
-.photo-upload .upload-icon { font-size: 2rem; color: var(--text-light); }
-.photo-upload .upload-text { font-size: 0.7rem; color: var(--text-light); margin-top: 0.2rem; }
+.photo-upload .upload-icon { font-size: 2.2rem; color: var(--text-light); }
+.photo-upload .upload-text { font-size: 0.7rem; color: var(--text-light); margin-top: 0.2rem; font-weight: 500; }
 .photo-upload input { display: none; }
 
 /* Entry photo upload (rectangular) */
 .entry-photo-upload {
   width: 100%;
-  min-height: 100px;
-  border-radius: var(--radius-sm);
-  border: 2px dashed var(--border);
+  min-height: 110px;
+  border-radius: var(--radius-md);
+  border: 2px dashed rgba(212, 168, 83, 0.35);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.35s var(--spring);
   overflow: hidden;
   position: relative;
-  background: var(--cream-dark);
-  padding: 1rem;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.2rem;
 }
-.entry-photo-upload:hover { border-color: var(--burgundy); }
+.entry-photo-upload:hover {
+  border-color: var(--orange);
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.01);
+}
 .entry-photo-upload img {
   max-height: 200px;
   border-radius: var(--radius-sm);
@@ -502,53 +707,78 @@ p  { font-size: 1rem; color: var(--text-secondary); }
    VIEW: LANDING / HOME
    ============================================================ */
 .hero {
-  padding: 3rem 1.2rem 2rem;
+  padding: 3.5rem 1.4rem 2.5rem;
   text-align: center;
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto;
+  position: relative;
 }
 .hero-visual {
-  width: 140px; height: 140px;
-  margin: 0 auto 1.5rem;
+  width: 150px; height: 150px;
+  margin: 0 auto 2rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 32px rgba(139,26,26,0.25);
+  box-shadow: 0 12px 48px rgba(124, 45, 18, 0.3);
   position: relative;
+  animation: floatSoft 4s ease-in-out infinite;
+}
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.15) 0%, transparent 70%);
+  animation: heroGlow 3s ease-in-out infinite;
 }
 .hero-visual::after {
   content: '';
   position: absolute;
-  width: 160px; height: 160px;
+  width: 175px; height: 175px;
   border-radius: 50%;
-  border: 2px solid var(--gold-light);
-  opacity: 0.5;
-  animation: heroRing 3s ease-in-out infinite;
+  border: 2px solid rgba(240, 213, 144, 0.4);
+  animation: heroRing 3.5s ease-in-out infinite;
 }
 @keyframes heroRing {
   0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.08); opacity: 0.25; }
+  50% { transform: scale(1.1); opacity: 0.2; }
 }
 .hero-visual-icon {
-  font-size: 3.5rem;
+  font-size: 3.8rem;
   filter: grayscale(0);
+  position: relative;
+  z-index: 1;
 }
 .hero h1 {
-  margin-bottom: 0.8rem;
-  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  line-height: 1.1;
 }
 .hero-subtitle {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
-  margin-bottom: 2rem;
-  line-height: 1.6;
+  margin-bottom: 2.2rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
 }
-.hero-cta { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; }
+.hero-cta { display: flex; flex-direction: column; gap: 0.9rem; align-items: center; }
+
+/* Warm greeting */
+.hero-greeting {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--orange);
+  margin-bottom: 0.6rem;
+  font-style: italic;
+}
 
 /* Feature Cards */
 .features {
-  padding: 1rem 1.2rem 2rem;
-  max-width: 800px;
+  padding: 1.2rem 1.4rem 2.5rem;
+  max-width: 840px;
   margin: 0 auto;
 }
 .features-grid {
@@ -558,99 +788,149 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 .feature-card {
   text-align: center;
-  padding: 1.5rem 1rem;
+  padding: 1.8rem 1rem;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
 }
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--burgundy), var(--orange));
+  opacity: 0;
+  transition: var(--transition);
+}
+.feature-card:hover::before { opacity: 1; }
 .feature-icon {
-  font-size: 2.2rem;
-  margin-bottom: 0.6rem;
+  font-size: 2.5rem;
+  margin-bottom: 0.7rem;
+  display: inline-block;
+  transition: all 0.35s var(--spring);
 }
-.feature-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
-.feature-card p { font-size: 0.85rem; }
+.feature-card:hover .feature-icon { transform: scale(1.15) rotate(-5deg); }
+.feature-card h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+.feature-card p { font-size: 0.82rem; line-height: 1.5; }
 
 /* Testimonial section */
 .testimonial-section {
-  padding: 2rem 1.2rem;
-  max-width: 640px;
+  padding: 2rem 1.4rem;
+  max-width: 680px;
   margin: 0 auto;
 }
 .testimonial-card {
   text-align: center;
-  padding: 2rem;
-  background: linear-gradient(135deg, #fff, var(--cream-dark));
-  border: 1px solid var(--gold-light);
+  padding: 2.2rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(253, 236, 210, 0.5));
+  border: 1px solid rgba(240, 213, 144, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-size: 4rem;
+  font-family: var(--font-display);
+  color: rgba(124, 45, 18, 0.08);
+  line-height: 1;
 }
 .testimonial-quote {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-style: italic;
   color: var(--text-primary);
   margin-bottom: 1rem;
-  line-height: 1.7;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
 }
 .testimonial-author {
-  font-size: 0.9rem;
-  color: var(--gold-dark);
+  font-size: 0.88rem;
+  color: var(--orange);
   font-weight: 600;
+  position: relative;
+  z-index: 1;
 }
 
 /* Stats */
 .stats-row {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  padding: 1.5rem 1.2rem;
+  gap: 2.5rem;
+  padding: 1.8rem 1.4rem;
   max-width: 500px;
   margin: 0 auto;
 }
 .stat { text-align: center; }
 .stat-number {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--burgundy);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .stat-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-light);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* ============================================================
    VIEW: SETUP
    ============================================================ */
 .setup-view {
-  padding: 1.5rem 1.2rem;
-  max-width: 500px;
+  padding: 2rem 1.4rem;
+  max-width: 520px;
   margin: 0 auto;
 }
 .setup-view h2 { text-align: center; margin-bottom: 0.5rem; }
-.setup-subtitle { text-align: center; margin-bottom: 1.5rem; }
+.setup-subtitle { text-align: center; margin-bottom: 1.8rem; }
 .relationship-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 .rel-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding: 1rem 0.5rem;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-md);
+  gap: 0.35rem;
+  padding: 1.1rem 0.5rem;
+  border: 2px solid rgba(212, 168, 83, 0.2);
+  border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: var(--transition);
-  background: #fff;
+  transition: all 0.35s var(--spring);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-.rel-btn:hover { border-color: var(--burgundy); background: var(--cream-dark); }
-.rel-btn.selected { border-color: var(--burgundy); background: rgba(139,26,26,0.06); }
-.rel-btn .rel-emoji { font-size: 1.8rem; }
-.rel-btn .rel-label { font-size: 0.85rem; font-weight: 500; }
+.rel-btn:hover {
+  border-color: var(--orange);
+  background: rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+}
+.rel-btn.selected {
+  border-color: var(--orange);
+  background: rgba(234, 88, 12, 0.08);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.12);
+}
+.rel-btn .rel-emoji { font-size: 1.9rem; }
+.rel-btn .rel-label { font-size: 0.82rem; font-weight: 600; }
 
 /* ============================================================
    VIEW: RECORD
    ============================================================ */
 .record-view {
-  padding: 1.5rem 1.2rem;
-  max-width: 600px;
+  padding: 2rem 1.4rem;
+  max-width: 640px;
   margin: 0 auto;
 }
 .category-grid {
@@ -660,47 +940,74 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   margin-bottom: 1.5rem;
 }
 .cat-card {
-  padding: 1.5rem 1rem;
+  padding: 1.6rem 1rem;
   text-align: center;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: var(--transition);
+  transition: all 0.35s var(--spring);
+  position: relative;
+  overflow: hidden;
 }
-.cat-card:hover { border-color: var(--burgundy); }
-.cat-card.selected { border-color: var(--burgundy); background: rgba(139,26,26,0.04); }
-.cat-icon { font-size: 2.4rem; margin-bottom: 0.5rem; }
-.cat-card h3 { font-size: 1rem; }
-.cat-card p { font-size: 0.8rem; margin-top: 0.2rem; }
+.cat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--burgundy), var(--orange));
+  transform: scaleX(0);
+  transition: transform 0.35s var(--spring);
+}
+.cat-card:hover { border-color: rgba(234, 88, 12, 0.3); transform: translateY(-3px); }
+.cat-card:hover::after { transform: scaleX(1); }
+.cat-card.selected {
+  border-color: var(--orange);
+  background: rgba(234, 88, 12, 0.06);
+  box-shadow: 0 4px 20px rgba(234, 88, 12, 0.12);
+}
+.cat-card.selected::after { transform: scaleX(1); }
+.cat-icon { font-size: 2.6rem; margin-bottom: 0.6rem; display: inline-block; transition: all 0.35s var(--spring); }
+.cat-card:hover .cat-icon { transform: scale(1.15); }
+.cat-card h3 { font-size: 0.95rem; }
+.cat-card p { font-size: 0.78rem; margin-top: 0.25rem; }
 
 /* Prompts */
 .prompt-section { margin-bottom: 1.5rem; }
 .prompt-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
 }
 .prompt-chip {
-  padding: 0.5rem 1rem;
-  background: var(--cream-dark);
-  border-radius: var(--radius-xl);
-  font-size: 0.85rem;
+  padding: 0.55rem 1.1rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
   cursor: pointer;
-  transition: var(--transition);
-  border: 1px solid var(--border);
+  transition: all 0.35s var(--spring);
+  border: 1px solid rgba(212, 168, 83, 0.2);
   color: var(--text-secondary);
+  line-height: 1.4;
 }
-.prompt-chip:hover { background: #EDE3D5; border-color: var(--burgundy); color: var(--text-primary); }
+.prompt-chip:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--orange);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
 
 /* Record form */
-.record-form { margin-top: 1rem; }
+.record-form { margin-top: 1.2rem; }
 
 /* ============================================================
    VIEW: MY MEMORIES
    ============================================================ */
 .memories-view {
-  padding: 1.5rem 1.2rem;
-  max-width: 700px;
+  padding: 2rem 1.4rem;
+  max-width: 740px;
   margin: 0 auto;
 }
 .filter-bar {
@@ -712,177 +1019,255 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   -webkit-overflow-scrolling: touch;
 }
 .filter-chip {
-  padding: 0.5rem 1rem;
-  background: var(--cream-dark);
-  border-radius: var(--radius-xl);
+  padding: 0.55rem 1.1rem;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
   font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: var(--transition);
-  border: 1px solid var(--border);
+  transition: all 0.35s var(--spring);
+  border: 1px solid rgba(212, 168, 83, 0.2);
 }
-.filter-chip:hover { border-color: var(--burgundy); }
-.filter-chip.active { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+.filter-chip:hover { border-color: var(--orange); transform: translateY(-1px); }
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(124, 45, 18, 0.25);
+}
 .memory-list { display: flex; flex-direction: column; gap: 1rem; }
 .memory-card {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  padding: 1rem;
-  animation: fadeUp 0.35s ease both;
+  padding: 1.2rem;
+  animation: fadeUp 0.4s var(--smooth) both;
+  cursor: default;
 }
 .memory-card-icon {
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: var(--cream-dark);
+  width: 50px; height: 50px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(212, 168, 83, 0.1));
   display: flex; align-items: center; justify-content: center;
   font-size: 1.4rem;
   flex-shrink: 0;
 }
 .memory-card-body { flex: 1; min-width: 0; }
-.memory-card-title { font-weight: 600; font-size: 1rem; color: var(--text-primary); margin-bottom: 0.2rem; }
-.memory-card-text { font-size: 0.9rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.memory-card-meta { font-size: 0.75rem; color: var(--text-light); margin-top: 0.4rem; }
-.memory-card-photo { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
-.memory-card-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
-.memory-card-actions button {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: var(--transition);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  background: var(--cream-dark);
+.memory-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
 }
-.memory-card-actions button:hover { border-color: var(--burgundy); color: var(--burgundy); }
-.memory-card-actions .delete-btn:hover { border-color: #D32F2F; color: #D32F2F; }
+.memory-card-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+}
+.memory-card-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.45rem; font-weight: 500; }
+.memory-card-photo {
+  width: 68px; height: 68px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.memory-card-actions { display: flex; gap: 0.5rem; margin-top: 0.55rem; }
+.memory-card-actions button {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.3s var(--spring);
+  border: 1px solid rgba(212, 168, 83, 0.25);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.5);
+}
+.memory-card-actions button:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: rgba(234, 88, 12, 0.05);
+  transform: translateY(-1px);
+}
+.memory-card-actions .delete-btn:hover { border-color: #DC2626; color: #DC2626; background: rgba(220, 38, 38, 0.05); }
 .empty-state {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 4rem 1.2rem;
 }
-.empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state-icon { font-size: 3.5rem; margin-bottom: 1.2rem; }
 .empty-state h3 { margin-bottom: 0.5rem; color: var(--text-secondary); }
 
 /* ============================================================
-   VIEW: FAMILY ALBUM
+   VIEW: FAMILY ALBUM (Leather Book Style)
    ============================================================ */
 .album-view {
-  padding: 1.5rem 1.2rem;
-  max-width: 700px;
+  padding: 2rem 1.4rem;
+  max-width: 740px;
   margin: 0 auto;
 }
 .album-header {
   text-align: center;
-  padding: 2rem 0;
-  border-bottom: 2px solid var(--gold-light);
-  margin-bottom: 2rem;
-}
-.album-header h2 { font-size: 1.8rem; }
-.album-header p { color: var(--gold-dark); margin-top: 0.3rem; }
-.album-chapter {
+  padding: 2.5rem 1rem;
+  border-bottom: 3px double var(--gold);
   margin-bottom: 2.5rem;
+  position: relative;
+}
+.album-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.album-header h2 {
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+.album-header p { color: var(--gold-dark); margin-top: 0.4rem; font-style: italic; }
+.album-chapter {
+  margin-bottom: 2.8rem;
 }
 .album-chapter-title {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 1.3rem;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   color: var(--burgundy);
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid rgba(212, 168, 83, 0.3);
 }
 .album-entry {
   margin-bottom: 1.5rem;
-  padding: 1.2rem;
-  background: #fff;
-  border-radius: var(--radius-md);
-  border-left: 4px solid var(--gold);
+  padding: 1.4rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  border-left: 5px solid var(--gold);
   box-shadow: var(--shadow-sm);
-  animation: fadeUp 0.4s ease both;
+  border-top: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  animation: fadeUp 0.4s var(--smooth) both;
+  transition: all 0.35s var(--spring);
 }
-.album-entry-title { font-weight: 600; margin-bottom: 0.5rem; }
-.album-entry-content { font-size: 0.95rem; line-height: 1.8; color: var(--text-secondary); white-space: pre-wrap; }
-.album-entry-photo { margin-top: 0.8rem; border-radius: var(--radius-sm); max-height: 250px; object-fit: cover; }
-.album-entry-meta { font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic; }
+.album-entry:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.album-entry-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+.album-entry-content {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+.album-entry-photo { margin-top: 1rem; border-radius: var(--radius-md); max-height: 260px; object-fit: cover; box-shadow: var(--shadow-sm); }
+.album-entry-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+  font-style: italic;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(212, 168, 83, 0.15);
+}
 .album-actions {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.9rem;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 /* ============================================================
-   VIEW: GROWTH GARDEN
+   VIEW: GROWTH GARDEN (Animated SVG Plant)
    ============================================================ */
 .garden-view {
-  padding: 1.5rem 1.2rem;
-  max-width: 500px;
+  padding: 2rem 1.4rem;
+  max-width: 540px;
   margin: 0 auto;
   text-align: center;
 }
 .garden-visual {
   position: relative;
-  width: 260px;
-  height: 320px;
-  margin: 1.5rem auto;
+  width: 280px;
+  height: 340px;
+  margin: 2rem auto;
 }
 .garden-pot {
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 120px;
-  height: 80px;
+  width: 130px;
+  height: 85px;
   background: linear-gradient(180deg, #C4956A, #A0704C);
-  border-radius: 0 0 20px 20px;
+  border-radius: 0 0 22px 22px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(124, 45, 18, 0.15);
 }
 .garden-pot::before {
   content: '';
   position: absolute;
-  top: -8px; left: -10px;
-  width: 140px; height: 16px;
-  background: #B0845A;
-  border-radius: 8px;
+  top: -9px; left: -12px;
+  width: 154px; height: 18px;
+  background: linear-gradient(180deg, #C4956A, #B0845A);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(124, 45, 18, 0.1);
 }
 .garden-soil {
-  width: 100px; height: 20px;
+  width: 106px; height: 22px;
   background: #5D3A1A;
   border-radius: 50%;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .garden-plant {
   position: absolute;
-  bottom: 70px;
+  bottom: 75px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.8s var(--spring);
 }
 .garden-stem {
-  width: 6px;
+  width: 7px;
   background: linear-gradient(180deg, #6B8E23, #4A7020);
-  border-radius: 3px;
-  transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 4px;
+  transition: height 0.8s var(--spring);
 }
 .garden-leaf {
   position: absolute;
-  width: 30px;
-  height: 15px;
+  width: 32px;
+  height: 16px;
   background: #6B8E23;
   border-radius: 50% 0;
   transition: var(--transition);
 }
 .garden-flower {
-  font-size: 2.5rem;
-  margin-bottom: -4px;
-  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-size: 2.8rem;
+  margin-bottom: -5px;
+  transition: all 0.5s var(--spring);
 }
 .garden-flower.celebrate {
   animation: celebrateBounce 0.6s ease;
@@ -891,35 +1276,47 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 2.2rem;
 }
 .garden-stat-card {
-  padding: 1rem;
+  padding: 1.1rem;
   text-align: center;
 }
-.garden-stat-card .stat-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
-.garden-stat-card .stat-val { font-size: 1.6rem; font-weight: 700; color: var(--burgundy); }
-.garden-stat-card .stat-lbl { font-size: 0.8rem; color: var(--text-light); }
+.garden-stat-card .stat-icon { font-size: 1.6rem; margin-bottom: 0.35rem; }
+.garden-stat-card .stat-val {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--burgundy), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.garden-stat-card .stat-lbl { font-size: 0.78rem; color: var(--text-light); font-weight: 500; }
 .garden-milestone {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background: linear-gradient(135deg, #fff, var(--cream-dark));
-  border: 1px solid var(--gold-light);
-  border-radius: var(--radius-md);
+  margin-top: 1.8rem;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(253,236,210,0.4));
+  border: 1px solid rgba(240, 213, 144, 0.3);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .garden-progress {
   width: 100%;
-  height: 12px;
-  background: var(--cream-dark);
-  border-radius: 6px;
+  height: 14px;
+  background: rgba(212, 168, 83, 0.15);
+  border-radius: 7px;
   overflow: hidden;
-  margin: 0.8rem 0;
+  margin: 0.9rem 0;
 }
 .garden-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--burgundy), var(--gold));
-  border-radius: 6px;
-  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(90deg, var(--burgundy), var(--orange), var(--gold));
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+  border-radius: 7px;
+  transition: width 0.8s var(--spring);
 }
 
 /* ============================================================
@@ -928,7 +1325,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(58,42,26,0.5);
+  background: rgba(58,37,24,0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -940,23 +1339,26 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 .modal-overlay.open { opacity: 1; pointer-events: auto; }
 .modal {
-  background: #fff;
-  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  max-width: 500px;
+  border: 1px solid var(--glass-border);
+  max-width: 520px;
   width: 100%;
   max-height: 85vh;
   overflow-y: auto;
-  padding: 2rem;
-  transform: scale(0.95);
-  transition: var(--transition);
+  padding: 2.2rem;
+  transform: scale(0.92) translateY(20px);
+  transition: all 0.4s var(--spring);
 }
-.modal-overlay.open .modal { transform: scale(1); }
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
 .modal-close {
   float: right;
-  width: 36px; height: 36px;
+  width: 38px; height: 38px;
   border-radius: 50%;
-  background: var(--cream-dark);
+  background: rgba(212, 168, 83, 0.15);
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   font-size: 1.2rem;
@@ -964,7 +1366,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   transition: var(--transition);
   border: none;
 }
-.modal-close:hover { background: #E0D5C8; }
+.modal-close:hover { background: rgba(234, 88, 12, 0.1); color: var(--burgundy); }
 
 /* Toast notification */
 .toast {
@@ -972,16 +1374,18 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   bottom: 100px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: var(--text-primary);
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
   color: #fff;
-  padding: 0.8rem 1.5rem;
-  border-radius: var(--radius-xl);
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
+  font-weight: 500;
   z-index: 3000;
   opacity: 0;
-  transition: var(--transition);
+  transition: all 0.4s var(--spring);
   pointer-events: none;
   white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(124, 45, 18, 0.3);
 }
 .toast.show {
   opacity: 1;
@@ -989,43 +1393,38 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 
 /* ============================================================
-   PRINT STYLES — BEAUTIFUL ALBUM PRINTING
+   PRINT STYLES -- BEAUTIFUL ALBUM PRINTING
    ============================================================ */
 @media print {
-  /* Hide UI chrome */
   .app-header, .bottom-nav, .album-actions, .btn, .filter-bar,
   .nav-item, .toast, .modal-overlay, #confettiCanvas { display: none !important; }
 
-  /* Reset layout */
   .app-main { margin-top: 0; padding-bottom: 0; }
   body { background: #fff; font-size: 12pt; color: #222; line-height: 1.6; }
   .view { display: none !important; }
   #view-album { display: block !important; }
 
-  /* Album layout */
   .album-view { max-width: 100%; padding: 0; margin: 0; }
 
-  /* Album header — decorative title page */
   .album-header {
     text-align: center;
     padding: 3cm 1cm;
-    border-bottom: 3px double #8B1A1A;
+    border-bottom: 3px double #7C2D12;
     margin-bottom: 1cm;
     page-break-after: always;
   }
   .album-header h2 {
     font-size: 28pt;
-    color: #8B1A1A;
+    color: #7C2D12;
     margin-bottom: 0.5cm;
     letter-spacing: 0.05em;
   }
   .album-header p {
     font-size: 14pt;
-    color: #9A7B30;
+    color: #A37D2C;
     font-style: italic;
   }
 
-  /* Profile section in album */
   .album-view .album-profile-print {
     text-align: center;
     margin-bottom: 1cm;
@@ -1035,10 +1434,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     border-radius: 50%;
     object-fit: cover;
     margin: 0 auto 0.5cm;
-    border: 2pt solid #E8D490;
+    border: 2pt solid #F0D590;
   }
 
-  /* Chapter headings */
   .album-chapter {
     page-break-before: always;
     margin-bottom: 1cm;
@@ -1048,28 +1446,29 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   }
   .album-chapter-title {
     font-size: 18pt;
-    color: #8B1A1A;
-    border-bottom: 2px solid #E8D490;
+    color: #7C2D12;
+    border-bottom: 2px solid #F0D590;
     padding-bottom: 0.3cm;
     margin-bottom: 0.8cm;
   }
 
-  /* Album entries */
   .album-entry {
     break-inside: avoid;
     page-break-inside: avoid;
     box-shadow: none;
     border: 1px solid #ddd;
-    border-left: 4pt solid #C8A951;
+    border-left: 4pt solid #D4A853;
     padding: 0.8cm;
     margin-bottom: 0.6cm;
     border-radius: 4pt;
     background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .album-entry-title {
     font-size: 14pt;
     font-weight: 700;
-    color: #3A2A1A;
+    color: #3A2518;
     margin-bottom: 0.3cm;
   }
   .album-entry-content {
@@ -1092,7 +1491,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     border-top: 1px dotted #ddd;
   }
 
-  /* Page margins & footer */
   @page {
     size: A4;
     margin: 2cm 2.5cm;
@@ -1100,34 +1498,34 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   @page :first {
     margin-top: 3cm;
   }
-
-  /* Decorative page border via box-shadow (print-safe) */
-  .album-view::before {
-    content: '';
-    display: block;
-  }
 }
 
 /* ============================================================
-   RESPONSIVE — TABLET / DESKTOP
+   RESPONSIVE -- TABLET / DESKTOP
    ============================================================ */
 @media (min-width: 768px) {
-  html { font-size: 19px; }
-  .hero { padding: 4rem 2rem 3rem; }
-  .hero h1 { font-size: 2.5rem; }
+  html { font-size: 18px; }
+  .hero { padding: 5rem 2rem 3rem; }
+  .hero h1 { font-size: clamp(2.4rem, 4.5vw, 3.5rem); }
   .hero-visual { width: 180px; height: 180px; }
-  .hero-visual::after { width: 200px; height: 200px; }
-  .hero-visual-icon { font-size: 4.5rem; }
+  .hero-visual::after { width: 210px; height: 210px; }
+  .hero-visual::before { width: 230px; height: 230px; }
+  .hero-visual-icon { font-size: 4.8rem; }
   .hero-cta { flex-direction: row; justify-content: center; }
   .features-grid { grid-template-columns: repeat(4, 1fr); }
   .category-grid { grid-template-columns: repeat(4, 1fr); }
-  .relationship-grid { grid-template-columns: repeat(3, 1fr); }
+  .relationship-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (min-width: 1024px) {
-  html { font-size: 20px; }
-  .app-header { padding: 0 2rem; }
-  .hero { padding: 5rem 2rem 3rem; }
+  html { font-size: 19px; }
+  .app-header { padding: 0 2.5rem; }
+  .hero { padding: 6rem 2rem 3.5rem; }
+  .hero h1 { font-size: 3.5rem; }
+}
+
+@media (min-width: 1280px) {
+  .hero h1 { font-size: 4rem; }
 }
 </style>
 </head>
@@ -1136,7 +1534,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 <!-- ============================================================
      HEADER
      ============================================================ -->
-<header class="app-header" role="banner">
+<header class="app-header" role="banner" id="appHeader">
   <div class="app-logo" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Legacy Home">
     <div class="app-logo-icon" aria-hidden="true">L</div>
     <span class="app-logo-text">Legacy</span>
@@ -1146,7 +1544,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       <button class="lang-btn" onclick="toggleLangDropdown()" id="langBtn" aria-label="Change language" aria-expanded="false" aria-haspopup="listbox">
         <span id="langFlag">&#127468;&#127463;</span>
         <span id="langCode">EN</span>
-        <span style="font-size:0.7rem;" aria-hidden="true">&#9662;</span>
+        <span style="font-size:0.65rem;opacity:0.6;" aria-hidden="true">&#9662;</span>
       </button>
       <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Select language"></div>
     </div>
@@ -1161,6 +1559,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   <!-- HOME VIEW -->
   <div id="view-home" class="view active">
     <div class="hero">
+      <p class="hero-greeting" id="heroGreeting"></p>
       <div class="hero-visual" aria-hidden="true">
         <span class="hero-visual-icon">&#128214;</span>
       </div>
@@ -1385,7 +1784,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   "use strict";
 
   /* ==========================================================
-     I18N — FULL TRANSLATIONS FOR ALL 7 LANGUAGES
+     I18N -- FULL TRANSLATIONS FOR ALL 7 LANGUAGES
      10+ prompts per category, natural & culturally relevant
      ========================================================== */
   var LANGUAGES = [
@@ -1547,7 +1946,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Edit",
       deleteEntry: "Delete",
       shareEntry: "Share",
-      copiedClipboard: "Copied to clipboard!"
+      copiedClipboard: "Copied to clipboard!",
+      greetingMorning: "Good morning",
+      greetingAfternoon: "Good afternoon",
+      greetingEvening: "Good evening"
     },
     nl: {
       heroTitle: "Bewaar de dierbare herinneringen van uw familie",
@@ -1598,62 +2000,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "Familieherinneringen",
       catMemoriesDesc: "Tradities & feestdagen",
       promptTitle: "Inspiratie nodig? Probeer een van deze:",
-      promptsRecipes: [
-        "Van wie hebt u dit recept geleerd, en wat herinnert u zich van dat moment?",
-        "Wat is het geheime ingredi\u00ebnt dat dit gerecht zo bijzonder maakt?",
-        "Wanneer maakt u dit gerecht meestal \u2014 is er een speciale gelegenheid?",
-        "Aan welke jeugdherinnering doet dit recept u denken?",
-        "Is het recept in de loop der jaren veranderd, of is het precies hetzelfde gebleven?",
-        "Hoe ruikt de keuken als u dit gerecht aan het koken bent?",
-        "Kent u een grappig verhaal van iemand die dit gerecht een keer liet mislukken?",
-        "Wat zou u een beginner meegeven die dit voor het eerst wil maken?",
-        "Komt dit recept oorspronkelijk uit een ander land of een andere streek?",
-        "Welk drankje of bijgerecht hoort er altijd bij?",
-        "Hoe weet u wanneer het gerecht precies goed is?",
-        "Welk keukengerei is onmisbaar bij dit recept?"
-      ],
-      promptsStories: [
-        "Wat is uw vroegste jeugdherinnering?",
-        "Hoe hebt u uw partner voor het eerst ontmoet?",
-        "Hoe was uw allereerste baan?",
-        "Wat is het dapperste dat u ooit hebt gedaan?",
-        "Vertel over een keer dat u zo hard moest lachen dat u huilde.",
-        "Hoe zag uw school eruit? Wie was uw favoriete leraar?",
-        "Wat is het meest onverwachte dat u ooit is overkomen?",
-        "Beschrijf het huis waarin u bent opgegroeid \u2014 hoe zag het eruit?",
-        "Wat was de gelukkigste dag van uw leven, en waarom?",
-        "Bent u ooit ergens geweest dat uw kijk op de wereld veranderde?",
-        "Hoe zag de buurt eruit waar u opgroeide?",
-        "Vertel over een vriend uit uw jeugd \u2014 hebt u nog contact?"
-      ],
-      promptsWisdom: [
-        "Welk advies zou u uw kleinkinderen willen meegeven?",
-        "Wat is de belangrijkste les die het leven u heeft geleerd?",
-        "Wat had u graag geweten toen u jong was?",
-        "Wat maakt volgens u een goed leven?",
-        "Wat is het beste advies dat iemand u ooit heeft gegeven?",
-        "Hoe houdt u vol als het leven tegenzit?",
-        "Wat betekent familie voor u \u2014 in \u00e9\u00e9n zin?",
-        "Welke fout heeft u het meeste geleerd?",
-        "Als u iets tegen uw twintigjarige zelf zou kunnen zeggen, wat zou dat zijn?",
-        "Welke waarde mag onze familie nooit verliezen?",
-        "Wat leert ouder worden u dat jong zijn niet kan?",
-        "Welke kleine dagelijkse gewoonte heeft het grootste verschil gemaakt in uw leven?"
-      ],
-      promptsMemories: [
-        "Welke familietraditie is u het dierbaarst?",
-        "Beschrijf uw mooiste feestdagherinnering.",
-        "Welk liedje doet u meteen aan thuis denken?",
-        "Welk voorwerp in huis heeft het mooiste verhaal?",
-        "Vertel over een familiebijeenkomst waar iedereen het nog steeds over heeft.",
-        "Hoe zagen de zondagmiddagen eruit toen u opgroeide?",
-        "Heeft onze familie een gezegde of grap die alleen wij begrijpen?",
-        "Beschrijf de geur of smaak die u meteen terug brengt naar uw kindertijd.",
-        "Welk spelletje speelde uw familie altijd samen?",
-        "Vertel over een familiefoto die veel voor u betekent.",
-        "Wat was de mooiste familievakantie die u zich herinnert?",
-        "Hoe vierde uw familie verjaardagen toen u klein was?"
-      ],
+      promptsRecipes: ["Van wie hebt u dit recept geleerd, en wat herinnert u zich van dat moment?","Wat is het geheime ingredi\u00ebnt dat dit gerecht zo bijzonder maakt?","Wanneer maakt u dit gerecht meestal \u2014 is er een speciale gelegenheid?","Aan welke jeugdherinnering doet dit recept u denken?","Is het recept in de loop der jaren veranderd, of is het precies hetzelfde gebleven?","Hoe ruikt de keuken als u dit gerecht aan het koken bent?","Kent u een grappig verhaal van iemand die dit gerecht een keer liet mislukken?","Wat zou u een beginner meegeven die dit voor het eerst wil maken?","Komt dit recept oorspronkelijk uit een ander land of een andere streek?","Welk drankje of bijgerecht hoort er altijd bij?","Hoe weet u wanneer het gerecht precies goed is?","Welk keukengerei is onmisbaar bij dit recept?"],
+      promptsStories: ["Wat is uw vroegste jeugdherinnering?","Hoe hebt u uw partner voor het eerst ontmoet?","Hoe was uw allereerste baan?","Wat is het dapperste dat u ooit hebt gedaan?","Vertel over een keer dat u zo hard moest lachen dat u huilde.","Hoe zag uw school eruit? Wie was uw favoriete leraar?","Wat is het meest onverwachte dat u ooit is overkomen?","Beschrijf het huis waarin u bent opgegroeid \u2014 hoe zag het eruit?","Wat was de gelukkigste dag van uw leven, en waarom?","Bent u ooit ergens geweest dat uw kijk op de wereld veranderde?","Hoe zag de buurt eruit waar u opgroeide?","Vertel over een vriend uit uw jeugd \u2014 hebt u nog contact?"],
+      promptsWisdom: ["Welk advies zou u uw kleinkinderen willen meegeven?","Wat is de belangrijkste les die het leven u heeft geleerd?","Wat had u graag geweten toen u jong was?","Wat maakt volgens u een goed leven?","Wat is het beste advies dat iemand u ooit heeft gegeven?","Hoe houdt u vol als het leven tegenzit?","Wat betekent familie voor u \u2014 in \u00e9\u00e9n zin?","Welke fout heeft u het meeste geleerd?","Als u iets tegen uw twintigjarige zelf zou kunnen zeggen, wat zou dat zijn?","Welke waarde mag onze familie nooit verliezen?","Wat leert ouder worden u dat jong zijn niet kan?","Welke kleine dagelijkse gewoonte heeft het grootste verschil gemaakt in uw leven?"],
+      promptsMemories: ["Welke familietraditie is u het dierbaarst?","Beschrijf uw mooiste feestdagherinnering.","Welk liedje doet u meteen aan thuis denken?","Welk voorwerp in huis heeft het mooiste verhaal?","Vertel over een familiebijeenkomst waar iedereen het nog steeds over heeft.","Hoe zagen de zondagmiddagen eruit toen u opgroeide?","Heeft onze familie een gezegde of grap die alleen wij begrijpen?","Beschrijf de geur of smaak die u meteen terug brengt naar uw kindertijd.","Welk spelletje speelde uw familie altijd samen?","Vertel over een familiefoto die veel voor u betekent.","Wat was de mooiste familievakantie die u zich herinnert?","Hoe vierde uw familie verjaardagen toen u klein was?"],
       entryTitleLabel: "Titel",
       entryTitlePlaceholder: "Geef deze herinnering een naam",
       entryContentLabel: "Verhaal / Inhoud",
@@ -1697,7 +2047,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Bewerken",
       deleteEntry: "Verwijderen",
       shareEntry: "Delen",
-      copiedClipboard: "Gekopieerd naar klembord!"
+      copiedClipboard: "Gekopieerd naar klembord!",
+      greetingMorning: "Goedemorgen",
+      greetingAfternoon: "Goedemiddag",
+      greetingEvening: "Goedenavond"
     },
     de: {
       heroTitle: "Bewahren Sie die kostbaren Erinnerungen Ihrer Familie",
@@ -1748,62 +2101,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "Familienerinnerungen",
       catMemoriesDesc: "Traditionen & Feste",
       promptTitle: "Brauchen Sie Inspiration? Probieren Sie eine dieser Fragen:",
-      promptsRecipes: [
-        "Von wem haben Sie dieses Rezept gelernt, und was erinnern Sie dabei?",
-        "Was ist die geheime Zutat, die dieses Gericht so besonders macht?",
-        "Wann bereiten Sie dieses Gericht meistens zu \u2014 gibt es einen besonderen Anlass?",
-        "An welche Kindheitserinnerung denken Sie bei diesem Rezept?",
-        "Hat sich das Rezept \u00fcber die Jahre ver\u00e4ndert, oder ist es noch genau wie fr\u00fcher?",
-        "Wie riecht die K\u00fcche, wenn Sie dieses Gericht zubereiten?",
-        "Gibt es eine lustige Geschichte, als jemand dieses Gericht einmal verpatzt hat?",
-        "Was w\u00fcrden Sie einem Anf\u00e4nger raten, der es zum ersten Mal kochen m\u00f6chte?",
-        "Stammt dieses Rezept aus einer anderen Region oder einem anderen Land?",
-        "Welches Getr\u00e4nk oder welche Beilage geh\u00f6rt immer dazu?",
-        "Woran erkennen Sie, dass das Gericht genau richtig ist?",
-        "Welches K\u00fcchenger\u00e4t ist bei diesem Rezept unverzichtbar?"
-      ],
-      promptsStories: [
-        "Was ist Ihre fr\u00fcheste Kindheitserinnerung?",
-        "Wie haben Sie Ihren Partner zum ersten Mal kennengelernt?",
-        "Wie war Ihre allererste Arbeitsstelle?",
-        "Was ist das Mutigste, das Sie je getan haben?",
-        "Erz\u00e4hlen Sie von einem Moment, in dem Sie vor Lachen weinen mussten.",
-        "Wie war Ihre Schule? Wer war Ihr Lieblingslehrer?",
-        "Was ist das \u00dcberraschendste, das Ihnen je passiert ist?",
-        "Beschreiben Sie das Haus, in dem Sie aufgewachsen sind.",
-        "Was war der gl\u00fccklichste Tag Ihres Lebens, und warum?",
-        "Waren Sie jemals an einem Ort, der Ihre Sicht auf die Welt ver\u00e4ndert hat?",
-        "Wie sah das Viertel aus, in dem Sie aufgewachsen sind?",
-        "Erz\u00e4hlen Sie von einem Freund aus Ihrer Jugend \u2014 haben Sie noch Kontakt?"
-      ],
-      promptsWisdom: [
-        "Welchen Lebensrat w\u00fcrden Sie Ihren Enkeln mitgeben?",
-        "Was ist die wichtigste Lektion, die das Leben Sie gelehrt hat?",
-        "Was h\u00e4tten Sie gerne gewusst, als Sie jung waren?",
-        "Was macht Ihrer Meinung nach ein gutes Leben aus?",
-        "Was ist der beste Ratschlag, den Ihnen jemals jemand gegeben hat?",
-        "Wie bleiben Sie stark, wenn es schwierig wird?",
-        "Was bedeutet Familie f\u00fcr Sie \u2014 in einem Satz?",
-        "Welcher Fehler hat Sie am meisten gelehrt?",
-        "Wenn Sie Ihrem 20-j\u00e4hrigen Ich etwas sagen k\u00f6nnten, was w\u00e4re es?",
-        "Welchen Wert soll unsere Familie niemals verlieren?",
-        "Was lehrt das \u00c4lterwerden, das jung sein nicht kann?",
-        "Welche kleine t\u00e4gliche Gewohnheit hat den gr\u00f6\u00dften Unterschied in Ihrem Leben gemacht?"
-      ],
-      promptsMemories: [
-        "Welche Familientradition liegt Ihnen am meisten am Herzen?",
-        "Beschreiben Sie Ihr sch\u00f6nstes Fest im Kreis der Familie.",
-        "Welches Lied erinnert Sie sofort an Zuhause?",
-        "Welcher Gegenstand im Haus hat die sch\u00f6nste Geschichte?",
-        "Erz\u00e4hlen Sie von einem Familientreffen, \u00fcber das alle noch heute sprechen.",
-        "Wie sahen die Sonntagnachmittage aus, als Sie aufwuchsen?",
-        "Gibt es einen Familienspruch oder Witz, den nur wir verstehen?",
-        "Beschreiben Sie den Geruch oder Geschmack, der Sie sofort in die Kindheit zur\u00fcckversetzt.",
-        "Welches Spiel hat Ihre Familie immer zusammen gespielt?",
-        "Erz\u00e4hlen Sie von einem Familienfoto, das Ihnen viel bedeutet.",
-        "Was war der sch\u00f6nste Familienurlaub, an den Sie sich erinnern?",
-        "Wie hat Ihre Familie fr\u00fcher Geburtstage gefeiert?"
-      ],
+      promptsRecipes: ["Von wem haben Sie dieses Rezept gelernt, und was erinnern Sie dabei?","Was ist die geheime Zutat, die dieses Gericht so besonders macht?","Wann bereiten Sie dieses Gericht meistens zu \u2014 gibt es einen besonderen Anlass?","An welche Kindheitserinnerung denken Sie bei diesem Rezept?","Hat sich das Rezept \u00fcber die Jahre ver\u00e4ndert, oder ist es noch genau wie fr\u00fcher?","Wie riecht die K\u00fcche, wenn Sie dieses Gericht zubereiten?","Gibt es eine lustige Geschichte, als jemand dieses Gericht einmal verpatzt hat?","Was w\u00fcrden Sie einem Anf\u00e4nger raten, der es zum ersten Mal kochen m\u00f6chte?","Stammt dieses Rezept aus einer anderen Region oder einem anderen Land?","Welches Getr\u00e4nk oder welche Beilage geh\u00f6rt immer dazu?","Woran erkennen Sie, dass das Gericht genau richtig ist?","Welches K\u00fcchenger\u00e4t ist bei diesem Rezept unverzichtbar?"],
+      promptsStories: ["Was ist Ihre fr\u00fcheste Kindheitserinnerung?","Wie haben Sie Ihren Partner zum ersten Mal kennengelernt?","Wie war Ihre allererste Arbeitsstelle?","Was ist das Mutigste, das Sie je getan haben?","Erz\u00e4hlen Sie von einem Moment, in dem Sie vor Lachen weinen mussten.","Wie war Ihre Schule? Wer war Ihr Lieblingslehrer?","Was ist das \u00dcberraschendste, das Ihnen je passiert ist?","Beschreiben Sie das Haus, in dem Sie aufgewachsen sind.","Was war der gl\u00fccklichste Tag Ihres Lebens, und warum?","Waren Sie jemals an einem Ort, der Ihre Sicht auf die Welt ver\u00e4ndert hat?","Wie sah das Viertel aus, in dem Sie aufgewachsen sind?","Erz\u00e4hlen Sie von einem Freund aus Ihrer Jugend \u2014 haben Sie noch Kontakt?"],
+      promptsWisdom: ["Welchen Lebensrat w\u00fcrden Sie Ihren Enkeln mitgeben?","Was ist die wichtigste Lektion, die das Leben Sie gelehrt hat?","Was h\u00e4tten Sie gerne gewusst, als Sie jung waren?","Was macht Ihrer Meinung nach ein gutes Leben aus?","Was ist der beste Ratschlag, den Ihnen jemals jemand gegeben hat?","Wie bleiben Sie stark, wenn es schwierig wird?","Was bedeutet Familie f\u00fcr Sie \u2014 in einem Satz?","Welcher Fehler hat Sie am meisten gelehrt?","Wenn Sie Ihrem 20-j\u00e4hrigen Ich etwas sagen k\u00f6nnten, was w\u00e4re es?","Welchen Wert soll unsere Familie niemals verlieren?","Was lehrt das \u00c4lterwerden, das jung sein nicht kann?","Welche kleine t\u00e4gliche Gewohnheit hat den gr\u00f6\u00dften Unterschied in Ihrem Leben gemacht?"],
+      promptsMemories: ["Welche Familientradition liegt Ihnen am meisten am Herzen?","Beschreiben Sie Ihr sch\u00f6nstes Fest im Kreis der Familie.","Welches Lied erinnert Sie sofort an Zuhause?","Welcher Gegenstand im Haus hat die sch\u00f6nste Geschichte?","Erz\u00e4hlen Sie von einem Familientreffen, \u00fcber das alle noch heute sprechen.","Wie sahen die Sonntagnachmittage aus, als Sie aufwuchsen?","Gibt es einen Familienspruch oder Witz, den nur wir verstehen?","Beschreiben Sie den Geruch oder Geschmack, der Sie sofort in die Kindheit zur\u00fcckversetzt.","Welches Spiel hat Ihre Familie immer zusammen gespielt?","Erz\u00e4hlen Sie von einem Familienfoto, das Ihnen viel bedeutet.","Was war der sch\u00f6nste Familienurlaub, an den Sie sich erinnern?","Wie hat Ihre Familie fr\u00fcher Geburtstage gefeiert?"],
       entryTitleLabel: "Titel",
       entryTitlePlaceholder: "Geben Sie dieser Erinnerung einen Namen",
       entryContentLabel: "Geschichte / Inhalt",
@@ -1847,7 +2148,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Bearbeiten",
       deleteEntry: "L\u00f6schen",
       shareEntry: "Teilen",
-      copiedClipboard: "In die Zwischenablage kopiert!"
+      copiedClipboard: "In die Zwischenablage kopiert!",
+      greetingMorning: "Guten Morgen",
+      greetingAfternoon: "Guten Tag",
+      greetingEvening: "Guten Abend"
     },
     fr: {
       heroTitle: "Pr\u00e9servez les souvenirs pr\u00e9cieux de votre famille",
@@ -1898,62 +2202,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "Souvenirs de famille",
       catMemoriesDesc: "Traditions et f\u00eates",
       promptTitle: "Besoin d\u2019inspiration\u202f? Essayez l\u2019une de ces questions\u202f:",
-      promptsRecipes: [
-        "Qui vous a appris cette recette, et que gardez-vous comme souvenir de cet apprentissage\u202f?",
-        "Quel est l\u2019ingr\u00e9dient secret qui rend ce plat si sp\u00e9cial\u202f?",
-        "Quand pr\u00e9parez-vous habituellement ce plat \u2014 y a-t-il une occasion particuli\u00e8re\u202f?",
-        "Quel souvenir d\u2019enfance ce plat fait-il remonter\u202f?",
-        "Cette recette a-t-elle \u00e9volu\u00e9 au fil des ans, ou est-elle rest\u00e9e identique\u202f?",
-        "Comment sent la cuisine quand vous pr\u00e9parez ce plat\u202f?",
-        "Y a-t-il une anecdote amusante sur quelqu\u2019un qui a rat\u00e9 ce plat un jour\u202f?",
-        "Quel conseil donneriez-vous \u00e0 quelqu\u2019un qui le pr\u00e9pare pour la premi\u00e8re fois\u202f?",
-        "D\u2019o\u00f9 vient cette recette \u00e0 l\u2019origine\u202f? Quelle est son histoire\u202f?",
-        "Quelle boisson ou quel accompagnement va toujours avec ce plat\u202f?",
-        "Comment savez-vous que c\u2019est pr\u00eat \u2014 quel est le truc\u202f?",
-        "Quel ustensile est indispensable pour r\u00e9ussir cette recette\u202f?"
-      ],
-      promptsStories: [
-        "Quel est votre tout premier souvenir d\u2019enfance\u202f?",
-        "Comment avez-vous rencontr\u00e9 votre compagnon ou compagne pour la premi\u00e8re fois\u202f?",
-        "Comment \u00e9tait votre tout premier emploi\u202f?",
-        "Quelle est la chose la plus courageuse que vous ayez jamais faite\u202f?",
-        "Racontez un moment o\u00f9 vous avez ri aux larmes.",
-        "Comment \u00e9tait votre \u00e9cole\u202f? Qui \u00e9tait votre professeur pr\u00e9f\u00e9r\u00e9\u202f?",
-        "Quelle est la chose la plus inattendue qui vous soit arriv\u00e9e\u202f?",
-        "D\u00e9crivez la maison dans laquelle vous avez grandi.",
-        "Quel a \u00e9t\u00e9 le plus beau jour de votre vie, et pourquoi\u202f?",
-        "Avez-vous voyag\u00e9 dans un endroit qui a chang\u00e9 votre regard sur le monde\u202f?",
-        "Comment \u00e9tait le quartier o\u00f9 vous avez grandi\u202f?",
-        "Parlez-nous d\u2019un ami d\u2019enfance \u2014 \u00eates-vous encore en contact\u202f?"
-      ],
-      promptsWisdom: [
-        "Quel conseil de vie donneriez-vous \u00e0 vos petits-enfants\u202f?",
-        "Quelle est la le\u00e7on la plus importante que la vie vous ait apprise\u202f?",
-        "Qu\u2019auriez-vous aim\u00e9 savoir quand vous \u00e9tiez jeune\u202f?",
-        "Pour vous, qu\u2019est-ce qui fait une belle vie\u202f?",
-        "Quel est le meilleur conseil qu\u2019on vous ait jamais donn\u00e9\u202f?",
-        "Comment trouvez-vous la force de tenir quand les temps sont durs\u202f?",
-        "Que signifie la famille pour vous \u2014 en une phrase\u202f?",
-        "Quelle erreur vous a le plus appris\u202f?",
-        "Si vous pouviez dire une chose \u00e0 votre \u00abmoi\u00bb de 20 ans, ce serait quoi\u202f?",
-        "Quelle valeur notre famille ne devrait-elle jamais perdre\u202f?",
-        "Qu\u2019est-ce que vieillir enseigne, que la jeunesse ne peut pas\u202f?",
-        "Quelle petite habitude quotidienne a le plus chang\u00e9 votre vie\u202f?"
-      ],
-      promptsMemories: [
-        "Quelle tradition familiale ch\u00e9rissez-vous le plus\u202f?",
-        "D\u00e9crivez votre plus beau souvenir de f\u00eate en famille.",
-        "Quelle chanson vous rappelle imm\u00e9diatement la maison\u202f?",
-        "Quel objet de la maison a la plus belle histoire\u202f?",
-        "Racontez une r\u00e9union de famille dont tout le monde parle encore.",
-        "Comment se passaient les dimanches apr\u00e8s-midi quand vous \u00e9tiez petit(e)\u202f?",
-        "Y a-t-il une expression ou une blague que seule notre famille comprend\u202f?",
-        "D\u00e9crivez l\u2019odeur ou le go\u00fbt qui vous ram\u00e8ne instantan\u00e9ment en enfance.",
-        "Quel jeu votre famille jouait-elle toujours ensemble\u202f?",
-        "Parlez-nous d\u2019une photo de famille qui compte beaucoup pour vous.",
-        "Quelles sont les vacances en famille les plus m\u00e9morables\u202f?",
-        "Comment f\u00eatiez-vous les anniversaires quand vous \u00e9tiez enfant\u202f?"
-      ],
+      promptsRecipes: ["Qui vous a appris cette recette, et que gardez-vous comme souvenir de cet apprentissage\u202f?","Quel est l\u2019ingr\u00e9dient secret qui rend ce plat si sp\u00e9cial\u202f?","Quand pr\u00e9parez-vous habituellement ce plat \u2014 y a-t-il une occasion particuli\u00e8re\u202f?","Quel souvenir d\u2019enfance ce plat fait-il remonter\u202f?","Cette recette a-t-elle \u00e9volu\u00e9 au fil des ans, ou est-elle rest\u00e9e identique\u202f?","Comment sent la cuisine quand vous pr\u00e9parez ce plat\u202f?","Y a-t-il une anecdote amusante sur quelqu\u2019un qui a rat\u00e9 ce plat un jour\u202f?","Quel conseil donneriez-vous \u00e0 quelqu\u2019un qui le pr\u00e9pare pour la premi\u00e8re fois\u202f?","D\u2019o\u00f9 vient cette recette \u00e0 l\u2019origine\u202f? Quelle est son histoire\u202f?","Quelle boisson ou quel accompagnement va toujours avec ce plat\u202f?","Comment savez-vous que c\u2019est pr\u00eat \u2014 quel est le truc\u202f?","Quel ustensile est indispensable pour r\u00e9ussir cette recette\u202f?"],
+      promptsStories: ["Quel est votre tout premier souvenir d\u2019enfance\u202f?","Comment avez-vous rencontr\u00e9 votre compagnon ou compagne pour la premi\u00e8re fois\u202f?","Comment \u00e9tait votre tout premier emploi\u202f?","Quelle est la chose la plus courageuse que vous ayez jamais faite\u202f?","Racontez un moment o\u00f9 vous avez ri aux larmes.","Comment \u00e9tait votre \u00e9cole\u202f? Qui \u00e9tait votre professeur pr\u00e9f\u00e9r\u00e9\u202f?","Quelle est la chose la plus inattendue qui vous soit arriv\u00e9e\u202f?","D\u00e9crivez la maison dans laquelle vous avez grandi.","Quel a \u00e9t\u00e9 le plus beau jour de votre vie, et pourquoi\u202f?","Avez-vous voyag\u00e9 dans un endroit qui a chang\u00e9 votre regard sur le monde\u202f?","Comment \u00e9tait le quartier o\u00f9 vous avez grandi\u202f?","Parlez-nous d\u2019un ami d\u2019enfance \u2014 \u00eates-vous encore en contact\u202f?"],
+      promptsWisdom: ["Quel conseil de vie donneriez-vous \u00e0 vos petits-enfants\u202f?","Quelle est la le\u00e7on la plus importante que la vie vous ait apprise\u202f?","Qu\u2019auriez-vous aim\u00e9 savoir quand vous \u00e9tiez jeune\u202f?","Pour vous, qu\u2019est-ce qui fait une belle vie\u202f?","Quel est le meilleur conseil qu\u2019on vous ait jamais donn\u00e9\u202f?","Comment trouvez-vous la force de tenir quand les temps sont durs\u202f?","Que signifie la famille pour vous \u2014 en une phrase\u202f?","Quelle erreur vous a le plus appris\u202f?","Si vous pouviez dire une chose \u00e0 votre \u00abmoi\u00bb de 20 ans, ce serait quoi\u202f?","Quelle valeur notre famille ne devrait-elle jamais perdre\u202f?","Qu\u2019est-ce que vieillir enseigne, que la jeunesse ne peut pas\u202f?","Quelle petite habitude quotidienne a le plus chang\u00e9 votre vie\u202f?"],
+      promptsMemories: ["Quelle tradition familiale ch\u00e9rissez-vous le plus\u202f?","D\u00e9crivez votre plus beau souvenir de f\u00eate en famille.","Quelle chanson vous rappelle imm\u00e9diatement la maison\u202f?","Quel objet de la maison a la plus belle histoire\u202f?","Racontez une r\u00e9union de famille dont tout le monde parle encore.","Comment se passaient les dimanches apr\u00e8s-midi quand vous \u00e9tiez petit(e)\u202f?","Y a-t-il une expression ou une blague que seule notre famille comprend\u202f?","D\u00e9crivez l\u2019odeur ou le go\u00fbt qui vous ram\u00e8ne instantan\u00e9ment en enfance.","Quel jeu votre famille jouait-elle toujours ensemble\u202f?","Parlez-nous d\u2019une photo de famille qui compte beaucoup pour vous.","Quelles sont les vacances en famille les plus m\u00e9morables\u202f?","Comment f\u00eatiez-vous les anniversaires quand vous \u00e9tiez enfant\u202f?"],
       entryTitleLabel: "Titre",
       entryTitlePlaceholder: "Donnez un nom \u00e0 ce souvenir",
       entryContentLabel: "R\u00e9cit / Contenu",
@@ -1997,7 +2249,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Modifier",
       deleteEntry: "Supprimer",
       shareEntry: "Partager",
-      copiedClipboard: "Copi\u00e9 dans le presse-papiers\u202f!"
+      copiedClipboard: "Copi\u00e9 dans le presse-papiers\u202f!",
+      greetingMorning: "Bonjour",
+      greetingAfternoon: "Bon apr\u00e8s-midi",
+      greetingEvening: "Bonsoir"
     },
     es: {
       heroTitle: "Preserva los recuerdos preciosos de tu familia",
@@ -2048,62 +2303,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "Recuerdos familiares",
       catMemoriesDesc: "Tradiciones y celebraciones",
       promptTitle: "\u00bfNecesitas inspiraci\u00f3n? Prueba con alguna de estas preguntas:",
-      promptsRecipes: [
-        "\u00bfQui\u00e9n te ense\u00f1\u00f3 esta receta y qu\u00e9 recuerdas de aquel momento?",
-        "\u00bfCu\u00e1l es el ingrediente secreto que hace este plato tan especial?",
-        "\u00bfCu\u00e1ndo sueles preparar este plato \u2014 hay alguna ocasi\u00f3n especial?",
-        "\u00bfQu\u00e9 recuerdo de infancia te trae esta receta?",
-        "\u00bfHa cambiado la receta con los a\u00f1os o sigue siendo exactamente igual?",
-        "\u00bfC\u00f3mo huele la cocina cuando preparas este plato?",
-        "\u00bfHay alguna an\u00e9cdota graciosa de alguien que intent\u00f3 hacerlo y le sali\u00f3 mal?",
-        "\u00bfQu\u00e9 le dir\u00edas a alguien que quiere prepararlo por primera vez?",
-        "\u00bfDe d\u00f3nde viene esta receta originalmente?",
-        "\u00bfQu\u00e9 bebida o acompa\u00f1amiento va siempre con este plato?",
-        "\u00bfC\u00f3mo sabes cu\u00e1ndo est\u00e1 en su punto \u2014 cu\u00e1l es el truco?",
-        "\u00bfQu\u00e9 utensilio de cocina es imprescindible para esta receta?"
-      ],
-      promptsStories: [
-        "\u00bfCu\u00e1l es tu primer recuerdo de infancia?",
-        "\u00bfC\u00f3mo conociste a tu pareja por primera vez?",
-        "\u00bfC\u00f3mo fue tu primer trabajo?",
-        "\u00bfQu\u00e9 es lo m\u00e1s valiente que has hecho en tu vida?",
-        "Cu\u00e9ntanos una vez que te re\u00edste tanto que lloraste.",
-        "\u00bfC\u00f3mo era tu escuela? \u00bfQui\u00e9n era tu profesor favorito?",
-        "\u00bfQu\u00e9 es lo m\u00e1s inesperado que te ha pasado?",
-        "Describe la casa en la que creciste \u2014 \u00bfc\u00f3mo era?",
-        "\u00bfCu\u00e1l fue el d\u00eda m\u00e1s feliz de tu vida y por qu\u00e9?",
-        "\u00bfViajaste alguna vez a un lugar que cambi\u00f3 tu forma de ver el mundo?",
-        "\u00bfC\u00f3mo era el barrio donde creciste?",
-        "H\u00e1blanos de un amigo de juventud \u2014 \u00bfsegu\u00eds en contacto?"
-      ],
-      promptsWisdom: [
-        "\u00bfQu\u00e9 consejo de vida le dar\u00edas a tus nietos?",
-        "\u00bfCu\u00e1l es la lecci\u00f3n m\u00e1s importante que te ha ense\u00f1ado la vida?",
-        "\u00bfQu\u00e9 te habr\u00eda gustado saber cuando eras joven?",
-        "\u00bfQu\u00e9 es para ti una buena vida?",
-        "\u00bfCu\u00e1l es el mejor consejo que alguien te dio?",
-        "\u00bfC\u00f3mo encuentras fuerzas cuando las cosas se ponen dif\u00edciles?",
-        "\u00bfQu\u00e9 significa la familia para ti \u2014 en una frase?",
-        "\u00bfQu\u00e9 error te ha ense\u00f1ado m\u00e1s?",
-        "Si pudieras decirle algo a tu yo de 20 a\u00f1os, \u00bfqu\u00e9 ser\u00eda?",
-        "\u00bfQu\u00e9 valor esperas que nuestra familia no pierda nunca?",
-        "\u00bfQu\u00e9 ense\u00f1a hacerse mayor que ser joven no puede?",
-        "\u00bfQu\u00e9 peque\u00f1o h\u00e1bito diario ha marcado m\u00e1s diferencia en tu vida?"
-      ],
-      promptsMemories: [
-        "\u00bfQu\u00e9 tradici\u00f3n familiar valoras m\u00e1s?",
-        "Describe tu celebraci\u00f3n festiva favorita en familia.",
-        "\u00bfQu\u00e9 canci\u00f3n te recuerda a casa al instante?",
-        "\u00bfQu\u00e9 objeto de la casa tiene la mejor historia?",
-        "Cu\u00e9ntanos una reuni\u00f3n familiar que todos a\u00fan recuerdan.",
-        "\u00bfC\u00f3mo eran las tardes de domingo cuando eras peque\u00f1o/a?",
-        "\u00bfHay alg\u00fan dicho o broma que solo nuestra familia entiende?",
-        "Describe el olor o sabor que te transporta de golpe a la infancia.",
-        "\u00bfA qu\u00e9 jugaba siempre tu familia junta?",
-        "H\u00e1blanos de una foto familiar que significa mucho para ti.",
-        "\u00bfCu\u00e1les fueron las vacaciones familiares m\u00e1s memorables?",
-        "\u00bfC\u00f3mo celebraban los cumplea\u00f1os en tu familia cuando eras peque\u00f1o/a?"
-      ],
+      promptsRecipes: ["\u00bfQui\u00e9n te ense\u00f1\u00f3 esta receta y qu\u00e9 recuerdas de aquel momento?","\u00bfCu\u00e1l es el ingrediente secreto que hace este plato tan especial?","\u00bfCu\u00e1ndo sueles preparar este plato \u2014 hay alguna ocasi\u00f3n especial?","\u00bfQu\u00e9 recuerdo de infancia te trae esta receta?","\u00bfHa cambiado la receta con los a\u00f1os o sigue siendo exactamente igual?","\u00bfC\u00f3mo huele la cocina cuando preparas este plato?","\u00bfHay alguna an\u00e9cdota graciosa de alguien que intent\u00f3 hacerlo y le sali\u00f3 mal?","\u00bfQu\u00e9 le dir\u00edas a alguien que quiere prepararlo por primera vez?","\u00bfDe d\u00f3nde viene esta receta originalmente?","\u00bfQu\u00e9 bebida o acompa\u00f1amiento va siempre con este plato?","\u00bfC\u00f3mo sabes cu\u00e1ndo est\u00e1 en su punto \u2014 cu\u00e1l es el truco?","\u00bfQu\u00e9 utensilio de cocina es imprescindible para esta receta?"],
+      promptsStories: ["\u00bfCu\u00e1l es tu primer recuerdo de infancia?","\u00bfC\u00f3mo conociste a tu pareja por primera vez?","\u00bfC\u00f3mo fue tu primer trabajo?","\u00bfQu\u00e9 es lo m\u00e1s valiente que has hecho en tu vida?","Cu\u00e9ntanos una vez que te re\u00edste tanto que lloraste.","\u00bfC\u00f3mo era tu escuela? \u00bfQui\u00e9n era tu profesor favorito?","\u00bfQu\u00e9 es lo m\u00e1s inesperado que te ha pasado?","Describe la casa en la que creciste \u2014 \u00bfc\u00f3mo era?","\u00bfCu\u00e1l fue el d\u00eda m\u00e1s feliz de tu vida y por qu\u00e9?","\u00bfViajaste alguna vez a un lugar que cambi\u00f3 tu forma de ver el mundo?","\u00bfC\u00f3mo era el barrio donde creciste?","H\u00e1blanos de un amigo de juventud \u2014 \u00bfsegu\u00eds en contacto?"],
+      promptsWisdom: ["\u00bfQu\u00e9 consejo de vida le dar\u00edas a tus nietos?","\u00bfCu\u00e1l es la lecci\u00f3n m\u00e1s importante que te ha ense\u00f1ado la vida?","\u00bfQu\u00e9 te habr\u00eda gustado saber cuando eras joven?","\u00bfQu\u00e9 es para ti una buena vida?","\u00bfCu\u00e1l es el mejor consejo que alguien te dio?","\u00bfC\u00f3mo encuentras fuerzas cuando las cosas se ponen dif\u00edciles?","\u00bfQu\u00e9 significa la familia para ti \u2014 en una frase?","\u00bfQu\u00e9 error te ha ense\u00f1ado m\u00e1s?","Si pudieras decirle algo a tu yo de 20 a\u00f1os, \u00bfqu\u00e9 ser\u00eda?","\u00bfQu\u00e9 valor esperas que nuestra familia no pierda nunca?","\u00bfQu\u00e9 ense\u00f1a hacerse mayor que ser joven no puede?","\u00bfQu\u00e9 peque\u00f1o h\u00e1bito diario ha marcado m\u00e1s diferencia en tu vida?"],
+      promptsMemories: ["\u00bfQu\u00e9 tradici\u00f3n familiar valoras m\u00e1s?","Describe tu celebraci\u00f3n festiva favorita en familia.","\u00bfQu\u00e9 canci\u00f3n te recuerda a casa al instante?","\u00bfQu\u00e9 objeto de la casa tiene la mejor historia?","Cu\u00e9ntanos una reuni\u00f3n familiar que todos a\u00fan recuerdan.","\u00bfC\u00f3mo eran las tardes de domingo cuando eras peque\u00f1o/a?","\u00bfHay alg\u00fan dicho o broma que solo nuestra familia entiende?","Describe el olor o sabor que te transporta de golpe a la infancia.","\u00bfA qu\u00e9 jugaba siempre tu familia junta?","H\u00e1blanos de una foto familiar que significa mucho para ti.","\u00bfCu\u00e1les fueron las vacaciones familiares m\u00e1s memorables?","\u00bfC\u00f3mo celebraban los cumplea\u00f1os en tu familia cuando eras peque\u00f1o/a?"],
       entryTitleLabel: "T\u00edtulo",
       entryTitlePlaceholder: "Dale un nombre a este recuerdo",
       entryContentLabel: "Historia / Contenido",
@@ -2147,7 +2350,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Editar",
       deleteEntry: "Eliminar",
       shareEntry: "Compartir",
-      copiedClipboard: "\u00a1Copiado al portapapeles!"
+      copiedClipboard: "\u00a1Copiado al portapapeles!",
+      greetingMorning: "Buenos d\u00edas",
+      greetingAfternoon: "Buenas tardes",
+      greetingEvening: "Buenas noches"
     },
     it: {
       heroTitle: "Custodisci i ricordi preziosi della tua famiglia",
@@ -2198,62 +2404,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "Ricordi di famiglia",
       catMemoriesDesc: "Tradizioni e feste",
       promptTitle: "Hai bisogno di ispirazione? Prova con una di queste domande:",
-      promptsRecipes: [
-        "Chi ti ha insegnato questa ricetta e cosa ricordi di quel momento?",
-        "Qual \u00e8 l\u2019ingrediente segreto che rende questo piatto cos\u00ec speciale?",
-        "Quando prepari di solito questo piatto \u2014 c\u2019\u00e8 un\u2019occasione particolare?",
-        "Quale ricordo d\u2019infanzia ti riporta questa ricetta?",
-        "La ricetta \u00e8 cambiata nel tempo, oppure \u00e8 rimasta esattamente com\u2019era?",
-        "Com\u2019\u00e8 il profumo della cucina quando prepari questo piatto?",
-        "C\u2019\u00e8 un aneddoto divertente di quando qualcuno ha provato a farlo e ha sbagliato?",
-        "Che consiglio daresti a chi vuole prepararlo per la prima volta?",
-        "Da dove viene questa ricetta? Qual \u00e8 la sua storia?",
-        "Quale bevanda o contorno va sempre insieme a questo piatto?",
-        "Come fai a capire che \u00e8 pronto \u2014 qual \u00e8 il trucco?",
-        "Quale utensile \u00e8 indispensabile per questa ricetta?"
-      ],
-      promptsStories: [
-        "Qual \u00e8 il tuo primissimo ricordo d\u2019infanzia?",
-        "Come hai conosciuto il tuo compagno o la tua compagna?",
-        "Com\u2019era il tuo primissimo lavoro?",
-        "Qual \u00e8 la cosa pi\u00f9 coraggiosa che hai mai fatto?",
-        "Racconta di una volta in cui hai riso fino alle lacrime.",
-        "Com\u2019era la tua scuola? Chi era il tuo insegnante preferito?",
-        "Qual \u00e8 la cosa pi\u00f9 inaspettata che ti sia mai capitata?",
-        "Descrivi la casa in cui sei cresciuto/a \u2014 com\u2019era fatta?",
-        "Qual \u00e8 stato il giorno pi\u00f9 felice della tua vita e perch\u00e9?",
-        "Hai mai visitato un posto che ha cambiato il tuo modo di vedere il mondo?",
-        "Com\u2019era il quartiere in cui sei cresciuto/a?",
-        "Parlaci di un amico della giovent\u00f9 \u2014 siete ancora in contatto?"
-      ],
-      promptsWisdom: [
-        "Quale consiglio di vita daresti ai tuoi nipoti?",
-        "Qual \u00e8 la lezione pi\u00f9 importante che la vita ti ha insegnato?",
-        "Cosa avresti voluto sapere quando eri giovane?",
-        "Per te, cosa rende la vita davvero bella?",
-        "Qual \u00e8 il miglior consiglio che qualcuno ti abbia mai dato?",
-        "Come trovi la forza di andare avanti nei momenti difficili?",
-        "Cosa significa famiglia per te \u2014 in una frase?",
-        "Quale errore ti ha insegnato di pi\u00f9?",
-        "Se potessi dire una cosa al te stesso ventenne, cosa sarebbe?",
-        "Quale valore speri che la nostra famiglia non perda mai?",
-        "Cosa insegna invecchiare che essere giovani non pu\u00f2?",
-        "Quale piccola abitudine quotidiana ha fatto la pi\u00f9 grande differenza nella tua vita?"
-      ],
-      promptsMemories: [
-        "Quale tradizione di famiglia ami di pi\u00f9?",
-        "Descrivi la tua festa di famiglia preferita.",
-        "Quale canzone ti fa pensare subito a casa?",
-        "Quale oggetto in casa ha la storia pi\u00f9 bella?",
-        "Racconta di un ritrovo di famiglia di cui tutti parlano ancora.",
-        "Come si passavano le domeniche pomeriggio quando eri piccolo/a?",
-        "C\u2019\u00e8 un detto o una battuta che solo la nostra famiglia capisce?",
-        "Descrivi il profumo o il sapore che ti riporta all\u2019istante all\u2019infanzia.",
-        "A quale gioco giocava sempre la tua famiglia insieme?",
-        "Parlaci di una foto di famiglia che per te ha un grande significato.",
-        "Qual \u00e8 stata la vacanza di famiglia pi\u00f9 memorabile?",
-        "Come si festeggiavano i compleanni nella tua famiglia quando eri piccolo/a?"
-      ],
+      promptsRecipes: ["Chi ti ha insegnato questa ricetta e cosa ricordi di quel momento?","Qual \u00e8 l\u2019ingrediente segreto che rende questo piatto cos\u00ec speciale?","Quando prepari di solito questo piatto \u2014 c\u2019\u00e8 un\u2019occasione particolare?","Quale ricordo d\u2019infanzia ti riporta questa ricetta?","La ricetta \u00e8 cambiata nel tempo, oppure \u00e8 rimasta esattamente com\u2019era?","Com\u2019\u00e8 il profumo della cucina quando prepari questo piatto?","C\u2019\u00e8 un aneddoto divertente di quando qualcuno ha provato a farlo e ha sbagliato?","Che consiglio daresti a chi vuole prepararlo per la prima volta?","Da dove viene questa ricetta? Qual \u00e8 la sua storia?","Quale bevanda o contorno va sempre insieme a questo piatto?","Come fai a capire che \u00e8 pronto \u2014 qual \u00e8 il trucco?","Quale utensile \u00e8 indispensabile per questa ricetta?"],
+      promptsStories: ["Qual \u00e8 il tuo primissimo ricordo d\u2019infanzia?","Come hai conosciuto il tuo compagno o la tua compagna?","Com\u2019era il tuo primissimo lavoro?","Qual \u00e8 la cosa pi\u00f9 coraggiosa che hai mai fatto?","Racconta di una volta in cui hai riso fino alle lacrime.","Com\u2019era la tua scuola? Chi era il tuo insegnante preferito?","Qual \u00e8 la cosa pi\u00f9 inaspettata che ti sia mai capitata?","Descrivi la casa in cui sei cresciuto/a \u2014 com\u2019era fatta?","Qual \u00e8 stato il giorno pi\u00f9 felice della tua vita e perch\u00e9?","Hai mai visitato un posto che ha cambiato il tuo modo di vedere il mondo?","Com\u2019era il quartiere in cui sei cresciuto/a?","Parlaci di un amico della giovent\u00f9 \u2014 siete ancora in contatto?"],
+      promptsWisdom: ["Quale consiglio di vita daresti ai tuoi nipoti?","Qual \u00e8 la lezione pi\u00f9 importante che la vita ti ha insegnato?","Cosa avresti voluto sapere quando eri giovane?","Per te, cosa rende la vita davvero bella?","Qual \u00e8 il miglior consiglio che qualcuno ti abbia mai dato?","Come trovi la forza di andare avanti nei momenti difficili?","Cosa significa famiglia per te \u2014 in una frase?","Quale errore ti ha insegnato di pi\u00f9?","Se potessi dire una cosa al te stesso ventenne, cosa sarebbe?","Quale valore speri che la nostra famiglia non perda mai?","Cosa insegna invecchiare che essere giovani non pu\u00f2?","Quale piccola abitudine quotidiana ha fatto la pi\u00f9 grande differenza nella tua vita?"],
+      promptsMemories: ["Quale tradizione di famiglia ami di pi\u00f9?","Descrivi la tua festa di famiglia preferita.","Quale canzone ti fa pensare subito a casa?","Quale oggetto in casa ha la storia pi\u00f9 bella?","Racconta di un ritrovo di famiglia di cui tutti parlano ancora.","Come si passavano le domeniche pomeriggio quando eri piccolo/a?","C\u2019\u00e8 un detto o una battuta che solo la nostra famiglia capisce?","Descrivi il profumo o il sapore che ti riporta all\u2019istante all\u2019infanzia.","A quale gioco giocava sempre la tua famiglia insieme?","Parlaci di una foto di famiglia che per te ha un grande significato.","Qual \u00e8 stata la vacanza di famiglia pi\u00f9 memorabile?","Come si festeggiavano i compleanni nella tua famiglia quando eri piccolo/a?"],
       entryTitleLabel: "Titolo",
       entryTitlePlaceholder: "Dai un nome a questo ricordo",
       entryContentLabel: "Racconto / Contenuto",
@@ -2297,7 +2451,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "Modifica",
       deleteEntry: "Elimina",
       shareEntry: "Condividi",
-      copiedClipboard: "Copiato negli appunti!"
+      copiedClipboard: "Copiato negli appunti!",
+      greetingMorning: "Buongiorno",
+      greetingAfternoon: "Buon pomeriggio",
+      greetingEvening: "Buonasera"
     },
     zh: {
       heroTitle: "\u4fdd\u5b58\u5bb6\u65cf\u7684\u73cd\u8d35\u8bb0\u5fc6",
@@ -2348,62 +2505,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemories: "\u5bb6\u65cf\u8bb0\u5fc6",
       catMemoriesDesc: "\u4f20\u7edf\u4e0e\u8282\u65e5",
       promptTitle: "\u9700\u8981\u7075\u611f\uff1f\u8bd5\u8bd5\u8fd9\u4e9b\u95ee\u9898\uff1a",
-      promptsRecipes: [
-        "\u8c01\u6559\u4f60\u505a\u7684\u8fd9\u9053\u83dc\uff0c\u4f60\u8fd8\u8bb0\u5f97\u5f53\u65f6\u7684\u60c5\u666f\u5417\uff1f",
-        "\u8fd9\u9053\u83dc\u7684\u79d8\u5bc6\u98df\u6750\u662f\u4ec0\u4e48\uff1f",
-        "\u4f60\u901a\u5e38\u4ec0\u4e48\u65f6\u5019\u505a\u8fd9\u9053\u83dc\u2014\u2014\u6709\u7279\u522b\u7684\u65e5\u5b50\u5417\uff1f",
-        "\u8fd9\u9053\u83dc\u8ba9\u4f60\u60f3\u8d77\u4ec0\u4e48\u7ae5\u5e74\u8bb0\u5fc6\uff1f",
-        "\u8fd9\u4e2a\u98df\u8c31\u8fd9\u4e9b\u5e74\u6709\u6ca1\u6709\u53d8\u5316\uff0c\u8fd8\u662f\u548c\u4ece\u524d\u4e00\u6a21\u4e00\u6837\uff1f",
-        "\u505a\u8fd9\u9053\u83dc\u7684\u65f6\u5019\u53a8\u623f\u91cc\u662f\u4ec0\u4e48\u5473\u9053\uff1f",
-        "\u6709\u6ca1\u6709\u8c01\u5c1d\u8bd5\u505a\u8fd9\u9053\u83dc\u5374\u5931\u8d25\u4e86\u7684\u6709\u8da3\u6545\u4e8b\uff1f",
-        "\u5982\u679c\u65b0\u624b\u7b2c\u4e00\u6b21\u505a\u8fd9\u9053\u83dc\uff0c\u4f60\u4f1a\u7ed9\u4ec0\u4e48\u5efa\u8bae\uff1f",
-        "\u8fd9\u9053\u83dc\u6700\u521d\u662f\u4ece\u54ea\u91cc\u4f20\u6765\u7684\uff1f\u5b83\u6709\u4ec0\u4e48\u6765\u5386\uff1f",
-        "\u901a\u5e38\u914d\u4ec0\u4e48\u996e\u54c1\u6216\u914d\u83dc\u4e00\u8d77\u5403\uff1f",
-        "\u600e\u4e48\u5224\u65ad\u8fd9\u9053\u83dc\u719f\u4e86\u2014\u2014\u6709\u4ec0\u4e48\u8bc0\u7a8d\uff1f",
-        "\u505a\u8fd9\u9053\u83dc\u5fc5\u4e0d\u53ef\u5c11\u7684\u53a8\u5177\u662f\u4ec0\u4e48\uff1f"
-      ],
-      promptsStories: [
-        "\u4f60\u6700\u65e9\u7684\u7ae5\u5e74\u8bb0\u5fc6\u662f\u4ec0\u4e48\uff1f",
-        "\u4f60\u662f\u600e\u4e48\u8ba4\u8bc6\u4f60\u7684\u4f34\u4fa3\u7684\uff1f",
-        "\u4f60\u7684\u7b2c\u4e00\u4efd\u5de5\u4f5c\u662f\u600e\u6837\u7684\uff1f",
-        "\u4f60\u505a\u8fc7\u6700\u52c7\u6562\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f",
-        "\u8bb2\u8bb2\u4f60\u7b11\u5f97\u6700\u5384\u7684\u4e00\u6b21\u3002",
-        "\u4f60\u7684\u5b66\u6821\u662f\u4ec0\u4e48\u6837\u7684\uff1f\u4f60\u6700\u559c\u6b22\u7684\u8001\u5e08\u662f\u8c01\uff1f",
-        "\u4f60\u9047\u5230\u8fc7\u6700\u610f\u60f3\u4e0d\u5230\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f",
-        "\u63cf\u8ff0\u4e00\u4e0b\u4f60\u5c0f\u65f6\u5019\u4f4f\u7684\u623f\u5b50\u2014\u2014\u5b83\u662f\u4ec0\u4e48\u6837\u5b50\u7684\uff1f",
-        "\u4f60\u751f\u547d\u4e2d\u6700\u5e78\u798f\u7684\u4e00\u5929\u662f\u54ea\u5929\uff0c\u4e3a\u4ec0\u4e48\uff1f",
-        "\u4f60\u6709\u6ca1\u6709\u53bb\u8fc7\u4e00\u4e2a\u6539\u53d8\u4e86\u4f60\u4e16\u754c\u89c2\u7684\u5730\u65b9\uff1f",
-        "\u4f60\u5c0f\u65f6\u5019\u7684\u90bb\u5c45\u548c\u8857\u574a\u662f\u4ec0\u4e48\u6837\u7684\uff1f",
-        "\u8bb2\u8bb2\u4f60\u5e74\u8f7b\u65f6\u7684\u4e00\u4e2a\u670b\u53cb\u2014\u2014\u4f60\u4eec\u8fd8\u8054\u7cfb\u5417\uff1f"
-      ],
-      promptsWisdom: [
-        "\u4f60\u4f1a\u7ed9\u5b59\u5b50\u4eec\u4ec0\u4e48\u4eba\u751f\u5efa\u8bae\uff1f",
-        "\u4f60\u5b66\u5230\u7684\u6700\u91cd\u8981\u7684\u4eba\u751f\u8bfe\u662f\u4ec0\u4e48\uff1f",
-        "\u4f60\u5e0c\u671b\u5e74\u8f7b\u65f6\u5c31\u77e5\u9053\u4ec0\u4e48\uff1f",
-        "\u4f60\u89c9\u5f97\u4ec0\u4e48\u662f\u7f8e\u597d\u7684\u751f\u6d3b\uff1f",
-        "\u522b\u4eba\u7ed9\u8fc7\u4f60\u6700\u597d\u7684\u5efa\u8bae\u662f\u4ec0\u4e48\uff1f",
-        "\u5f53\u751f\u6d3b\u56f0\u96be\u7684\u65f6\u5019\uff0c\u4f60\u662f\u600e\u4e48\u575a\u6301\u4e0b\u53bb\u7684\uff1f",
-        "\u5bb6\u5bf9\u4f60\u6765\u8bf4\u610f\u5473\u7740\u4ec0\u4e48\u2014\u2014\u7528\u4e00\u53e5\u8bdd\u8bf4\uff1f",
-        "\u54ea\u4e2a\u9519\u8bef\u6559\u4f1a\u4e86\u4f60\u6700\u591a\uff1f",
-        "\u5982\u679c\u80fd\u5bf9\u4e8c\u5341\u5c81\u7684\u81ea\u5df1\u8bf4\u4e00\u53e5\u8bdd\uff0c\u4f60\u4f1a\u8bf4\u4ec0\u4e48\uff1f",
-        "\u4f60\u5e0c\u671b\u6211\u4eec\u5bb6\u6c38\u8fdc\u4e0d\u8981\u4e22\u5931\u7684\u4ef7\u503c\u89c2\u662f\u4ec0\u4e48\uff1f",
-        "\u53d8\u8001\u6559\u4f1a\u4e86\u4f60\u4ec0\u4e48\uff0c\u662f\u5e74\u8f7b\u65f6\u5b66\u4e0d\u5230\u7684\uff1f",
-        "\u54ea\u4e2a\u5c0f\u5c0f\u7684\u65e5\u5e38\u4e60\u60ef\u5bf9\u4f60\u7684\u4eba\u751f\u5f71\u54cd\u6700\u5927\uff1f"
-      ],
-      promptsMemories: [
-        "\u4f60\u6700\u73cd\u60dc\u7684\u5bb6\u65cf\u4f20\u7edf\u662f\u4ec0\u4e48\uff1f",
-        "\u63cf\u8ff0\u4f60\u6700\u559c\u6b22\u7684\u8282\u65e5\u5e86\u795d\u3002",
-        "\u54ea\u9996\u6b4c\u8ba9\u4f60\u7acb\u523b\u60f3\u5230\u5bb6\uff1f",
-        "\u5bb6\u91cc\u54ea\u4e2a\u7269\u4ef6\u80cc\u540e\u6709\u6700\u597d\u7684\u6545\u4e8b\uff1f",
-        "\u8bb2\u8bb2\u4e00\u6b21\u5927\u5bb6\u81f3\u4eca\u90fd\u5728\u8c08\u8bba\u7684\u5bb6\u65cf\u805a\u4f1a\u3002",
-        "\u4f60\u5c0f\u65f6\u5019\u7684\u5468\u672b\u4e0b\u5348\u662f\u600e\u4e48\u5ea6\u8fc7\u7684\uff1f",
-        "\u6211\u4eec\u5bb6\u6709\u6ca1\u6709\u53ea\u6709\u81ea\u5df1\u4eba\u624d\u61c2\u7684\u53e3\u5934\u7985\u6216\u7b11\u8bdd\uff1f",
-        "\u63cf\u8ff0\u4e00\u4e2a\u8ba9\u4f60\u7acb\u523b\u56de\u5230\u7ae5\u5e74\u7684\u5473\u9053\u6216\u6c14\u5473\u3002",
-        "\u4f60\u4eec\u5bb6\u4eba\u603b\u662f\u4e00\u8d77\u73a9\u4ec0\u4e48\u6e38\u620f\uff1f",
-        "\u8bb2\u8bb2\u4e00\u5f20\u5bf9\u4f60\u610f\u4e49\u91cd\u5927\u7684\u5bb6\u5ead\u7167\u7247\u3002",
-        "\u6700\u96be\u5fd8\u7684\u5bb6\u5ead\u5047\u671f\u662f\u54ea\u4e00\u6b21\uff1f",
-        "\u4f60\u5c0f\u65f6\u5019\u5bb6\u91cc\u600e\u4e48\u8fc7\u751f\u65e5\uff1f"
-      ],
+      promptsRecipes: ["\u8c01\u6559\u4f60\u505a\u7684\u8fd9\u9053\u83dc\uff0c\u4f60\u8fd8\u8bb0\u5f97\u5f53\u65f6\u7684\u60c5\u666f\u5417\uff1f","\u8fd9\u9053\u83dc\u7684\u79d8\u5bc6\u98df\u6750\u662f\u4ec0\u4e48\uff1f","\u4f60\u901a\u5e38\u4ec0\u4e48\u65f6\u5019\u505a\u8fd9\u9053\u83dc\u2014\u2014\u6709\u7279\u522b\u7684\u65e5\u5b50\u5417\uff1f","\u8fd9\u9053\u83dc\u8ba9\u4f60\u60f3\u8d77\u4ec0\u4e48\u7ae5\u5e74\u8bb0\u5fc6\uff1f","\u8fd9\u4e2a\u98df\u8c31\u8fd9\u4e9b\u5e74\u6709\u6ca1\u6709\u53d8\u5316\uff0c\u8fd8\u662f\u548c\u4ece\u524d\u4e00\u6a21\u4e00\u6837\uff1f","\u505a\u8fd9\u9053\u83dc\u7684\u65f6\u5019\u53a8\u623f\u91cc\u662f\u4ec0\u4e48\u5473\u9053\uff1f","\u6709\u6ca1\u6709\u8c01\u5c1d\u8bd5\u505a\u8fd9\u9053\u83dc\u5374\u5931\u8d25\u4e86\u7684\u6709\u8da3\u6545\u4e8b\uff1f","\u5982\u679c\u65b0\u624b\u7b2c\u4e00\u6b21\u505a\u8fd9\u9053\u83dc\uff0c\u4f60\u4f1a\u7ed9\u4ec0\u4e48\u5efa\u8bae\uff1f","\u8fd9\u9053\u83dc\u6700\u521d\u662f\u4ece\u54ea\u91cc\u4f20\u6765\u7684\uff1f\u5b83\u6709\u4ec0\u4e48\u6765\u5386\uff1f","\u901a\u5e38\u914d\u4ec0\u4e48\u996e\u54c1\u6216\u914d\u83dc\u4e00\u8d77\u5403\uff1f","\u600e\u4e48\u5224\u65ad\u8fd9\u9053\u83dc\u719f\u4e86\u2014\u2014\u6709\u4ec0\u4e48\u8bc0\u7a8d\uff1f","\u505a\u8fd9\u9053\u83dc\u5fc5\u4e0d\u53ef\u5c11\u7684\u53a8\u5177\u662f\u4ec0\u4e48\uff1f"],
+      promptsStories: ["\u4f60\u6700\u65e9\u7684\u7ae5\u5e74\u8bb0\u5fc6\u662f\u4ec0\u4e48\uff1f","\u4f60\u662f\u600e\u4e48\u8ba4\u8bc6\u4f60\u7684\u4f34\u4fa3\u7684\uff1f","\u4f60\u7684\u7b2c\u4e00\u4efd\u5de5\u4f5c\u662f\u600e\u6837\u7684\uff1f","\u4f60\u505a\u8fc7\u6700\u52c7\u6562\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f","\u8bb2\u8bb2\u4f60\u7b11\u5f97\u6700\u5384\u7684\u4e00\u6b21\u3002","\u4f60\u7684\u5b66\u6821\u662f\u4ec0\u4e48\u6837\u7684\uff1f\u4f60\u6700\u559c\u6b22\u7684\u8001\u5e08\u662f\u8c01\uff1f","\u4f60\u9047\u5230\u8fc7\u6700\u610f\u60f3\u4e0d\u5230\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f","\u63cf\u8ff0\u4e00\u4e0b\u4f60\u5c0f\u65f6\u5019\u4f4f\u7684\u623f\u5b50\u2014\u2014\u5b83\u662f\u4ec0\u4e48\u6837\u5b50\u7684\uff1f","\u4f60\u751f\u547d\u4e2d\u6700\u5e78\u798f\u7684\u4e00\u5929\u662f\u54ea\u5929\uff0c\u4e3a\u4ec0\u4e48\uff1f","\u4f60\u6709\u6ca1\u6709\u53bb\u8fc7\u4e00\u4e2a\u6539\u53d8\u4e86\u4f60\u4e16\u754c\u89c2\u7684\u5730\u65b9\uff1f","\u4f60\u5c0f\u65f6\u5019\u7684\u90bb\u5c45\u548c\u8857\u574a\u662f\u4ec0\u4e48\u6837\u7684\uff1f","\u8bb2\u8bb2\u4f60\u5e74\u8f7b\u65f6\u7684\u4e00\u4e2a\u670b\u53cb\u2014\u2014\u4f60\u4eec\u8fd8\u8054\u7cfb\u5417\uff1f"],
+      promptsWisdom: ["\u4f60\u4f1a\u7ed9\u5b59\u5b50\u4eec\u4ec0\u4e48\u4eba\u751f\u5efa\u8bae\uff1f","\u4f60\u5b66\u5230\u7684\u6700\u91cd\u8981\u7684\u4eba\u751f\u8bfe\u662f\u4ec0\u4e48\uff1f","\u4f60\u5e0c\u671b\u5e74\u8f7b\u65f6\u5c31\u77e5\u9053\u4ec0\u4e48\uff1f","\u4f60\u89c9\u5f97\u4ec0\u4e48\u662f\u7f8e\u597d\u7684\u751f\u6d3b\uff1f","\u522b\u4eba\u7ed9\u8fc7\u4f60\u6700\u597d\u7684\u5efa\u8bae\u662f\u4ec0\u4e48\uff1f","\u5f53\u751f\u6d3b\u56f0\u96be\u7684\u65f6\u5019\uff0c\u4f60\u662f\u600e\u4e48\u575a\u6301\u4e0b\u53bb\u7684\uff1f","\u5bb6\u5bf9\u4f60\u6765\u8bf4\u610f\u5473\u7740\u4ec0\u4e48\u2014\u2014\u7528\u4e00\u53e5\u8bdd\u8bf4\uff1f","\u54ea\u4e2a\u9519\u8bef\u6559\u4f1a\u4e86\u4f60\u6700\u591a\uff1f","\u5982\u679c\u80fd\u5bf9\u4e8c\u5341\u5c81\u7684\u81ea\u5df1\u8bf4\u4e00\u53e5\u8bdd\uff0c\u4f60\u4f1a\u8bf4\u4ec0\u4e48\uff1f","\u4f60\u5e0c\u671b\u6211\u4eec\u5bb6\u6c38\u8fdc\u4e0d\u8981\u4e22\u5931\u7684\u4ef7\u503c\u89c2\u662f\u4ec0\u4e48\uff1f","\u53d8\u8001\u6559\u4f1a\u4e86\u4f60\u4ec0\u4e48\uff0c\u662f\u5e74\u8f7b\u65f6\u5b66\u4e0d\u5230\u7684\uff1f","\u54ea\u4e2a\u5c0f\u5c0f\u7684\u65e5\u5e38\u4e60\u60ef\u5bf9\u4f60\u7684\u4eba\u751f\u5f71\u54cd\u6700\u5927\uff1f"],
+      promptsMemories: ["\u4f60\u6700\u73cd\u60dc\u7684\u5bb6\u65cf\u4f20\u7edf\u662f\u4ec0\u4e48\uff1f","\u63cf\u8ff0\u4f60\u6700\u559c\u6b22\u7684\u8282\u65e5\u5e86\u795d\u3002","\u54ea\u9996\u6b4c\u8ba9\u4f60\u7acb\u523b\u60f3\u5230\u5bb6\uff1f","\u5bb6\u91cc\u54ea\u4e2a\u7269\u4ef6\u80cc\u540e\u6709\u6700\u597d\u7684\u6545\u4e8b\uff1f","\u8bb2\u8bb2\u4e00\u6b21\u5927\u5bb6\u81f3\u4eca\u90fd\u5728\u8c08\u8bba\u7684\u5bb6\u65cf\u805a\u4f1a\u3002","\u4f60\u5c0f\u65f6\u5019\u7684\u5468\u672b\u4e0b\u5348\u662f\u600e\u4e48\u5ea6\u8fc7\u7684\uff1f","\u6211\u4eec\u5bb6\u6709\u6ca1\u6709\u53ea\u6709\u81ea\u5df1\u4eba\u624d\u61c2\u7684\u53e3\u5934\u7985\u6216\u7b11\u8bdd\uff1f","\u63cf\u8ff0\u4e00\u4e2a\u8ba9\u4f60\u7acb\u523b\u56de\u5230\u7ae5\u5e74\u7684\u5473\u9053\u6216\u6c14\u5473\u3002","\u4f60\u4eec\u5bb6\u4eba\u603b\u662f\u4e00\u8d77\u73a9\u4ec0\u4e48\u6e38\u620f\uff1f","\u8bb2\u8bb2\u4e00\u5f20\u5bf9\u4f60\u610f\u4e49\u91cd\u5927\u7684\u5bb6\u5ead\u7167\u7247\u3002","\u6700\u96be\u5fd8\u7684\u5bb6\u5ead\u5047\u671f\u662f\u54ea\u4e00\u6b21\uff1f","\u4f60\u5c0f\u65f6\u5019\u5bb6\u91cc\u600e\u4e48\u8fc7\u751f\u65e5\uff1f"],
       entryTitleLabel: "\u6807\u9898",
       entryTitlePlaceholder: "\u7ed9\u8fd9\u6bb5\u8bb0\u5fc6\u8d77\u4e2a\u540d\u5b57",
       entryContentLabel: "\u6545\u4e8b / \u5185\u5bb9",
@@ -2426,7 +2531,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       gardenSubtitle: "\u6bcf\u6dfb\u52a0\u4e00\u6bb5\u8bb0\u5fc6\uff0c\u82b1\u56ed\u5c31\u4f1a\u7ee7\u7eed\u6210\u957f",
       gardenSeedling: "\u79cd\u5b50",
       gardenSprout: "\u5ae9\u82bd",
-      gardenBlooming: "\u7ebd\u653e",
+      gardenBlooming: "\u7efd\u653e",
       gardenFlourishing: "\u7e41\u8363",
       gardenTree: "\u5bb6\u65cf\u6811",
       gardenMemories: "\u8bb0\u5fc6",
@@ -2447,7 +2552,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       editEntry: "\u7f16\u8f91",
       deleteEntry: "\u5220\u9664",
       shareEntry: "\u5206\u4eab",
-      copiedClipboard: "\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\uff01"
+      copiedClipboard: "\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\uff01",
+      greetingMorning: "\u65e9\u4e0a\u597d",
+      greetingAfternoon: "\u4e0b\u5348\u597d",
+      greetingEvening: "\u665a\u4e0a\u597d"
     }
   };
 
@@ -2496,9 +2604,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     canvas.height = window.innerHeight;
 
     var particles = [];
-    var colors = ["#8B1A1A", "#C8A951", "#E8D490", "#A63030", "#6B8E23", "#FFD700", "#FF6B6B"];
+    var colors = ["#7C2D12", "#EA580C", "#D4A853", "#F0D590", "#FB923C", "#6B8E23", "#FFD700", "#FF6B6B"];
     var i;
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < 100; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height * -1,
@@ -2513,7 +2621,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     }
 
     var frame = 0;
-    var maxFrames = 150;
+    var maxFrames = 170;
 
     function animate() {
       if (frame >= maxFrames) {
@@ -2542,6 +2650,64 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   }
 
   /* ==========================================================
+     INTERSECTION OBSERVER (Scroll reveal)
+     ========================================================== */
+  var revealObserver = null;
+  function initScrollReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  }
+
+  function observeRevealCards() {
+    if (!revealObserver) return;
+    var cards = document.querySelectorAll(".reveal-card:not(.revealed)");
+    for (var i = 0; i < cards.length; i++) {
+      revealObserver.observe(cards[i]);
+    }
+  }
+
+  /* ==========================================================
+     TIME-BASED GREETING
+     ========================================================== */
+  function getGreeting() {
+    var h = new Date().getHours();
+    if (h < 12) return t("greetingMorning");
+    if (h < 18) return t("greetingAfternoon");
+    return t("greetingEvening");
+  }
+
+  function getGreetingEmoji() {
+    var h = new Date().getHours();
+    if (h < 12) return "\u2600\ufe0f";
+    if (h < 18) return "\ud83c\udf24\ufe0f";
+    return "\ud83c\udf19";
+  }
+
+  /* ==========================================================
+     HEADER SCROLL EFFECT
+     ========================================================== */
+  function initHeaderScroll() {
+    var header = document.getElementById("appHeader");
+    var lastScroll = 0;
+    window.addEventListener("scroll", function() {
+      var currentScroll = window.pageYOffset;
+      if (currentScroll > 20) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  }
+
+  /* ==========================================================
      INITIALIZATION
      ========================================================== */
   function init() {
@@ -2551,6 +2717,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     applyLanguage();
     renderCurrentView();
     initSpeechRecognition();
+    initScrollReveal();
+    initHeaderScroll();
 
     // Close lang dropdown on outside click
     document.addEventListener("click", function(e) {
@@ -2643,6 +2811,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     document.getElementById("heroCtaSecondary").textContent = t("heroCtaSecondary");
     document.getElementById("statMemoriesLabel").textContent = t("statMemoriesLabel");
     document.getElementById("statCategoriesLabel").textContent = t("statCategoriesLabel");
+
+    // Greeting
+    document.getElementById("heroGreeting").textContent = getGreetingEmoji() + " " + getGreeting();
 
     // Setup
     document.getElementById("setupTitle").textContent = t("setupTitle");
@@ -2771,6 +2942,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       case "album": renderAlbum(); break;
       case "garden": renderGarden(); break;
     }
+    // Trigger scroll reveal after rendering
+    setTimeout(observeRevealCards, 50);
   }
 
   /* ==========================================================
@@ -2788,6 +2961,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
      ========================================================== */
   function renderHome() {
     updateHomeStats();
+    // Update greeting
+    document.getElementById("heroGreeting").textContent = getGreetingEmoji() + " " + getGreeting();
   }
 
   function updateHomeStats() {
@@ -2812,7 +2987,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var html = "";
     var i;
     for (i = 0; i < features.length; i++) {
-      html += '<div class="card feature-card" style="animation-delay:' + (i * 0.08) + 's;">';
+      html += '<div class="card feature-card reveal-card" style="transition-delay:' + (i * 0.1) + 's;">';
       html += '<div class="feature-icon">' + features[i].icon + '</div>';
       html += '<h3>' + features[i].title + '</h3>';
       html += '<p>' + features[i].desc + '</p>';
@@ -2937,7 +3112,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var container = document.getElementById("recordFormContainer");
     container.classList.remove("hidden");
     buildPrompts();
-    // Reset entry photo preview if no editing
     if (!state.editingId) {
       state.entryPhoto = null;
       var photoUpload = document.getElementById("entryPhotoUpload");
@@ -3019,7 +3193,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       for (i = 0; i < state.entries.length; i++) {
         if (state.entries[i].id === state.editingId) {
           entry.photo = state.entryPhoto || state.entries[i].photo;
-          entry.date = state.entries[i].date; // preserve original date
+          entry.date = state.entries[i].date;
           state.entries[i] = entry;
           break;
         }
@@ -3031,8 +3205,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 
     saveState();
     showToast(t("saved"));
-
-    // Check milestones for confetti
     checkMilestone();
 
     // Reset form
@@ -3125,7 +3297,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var e = entries[i];
       var icon = CAT_ICONS[e.category] || "\ud83d\udcdd";
       var date = formatDate(e.date);
-      html += '<div class="card memory-card" role="listitem" style="animation-delay:' + (i * 0.05) + 's;">';
+      html += '<div class="card memory-card reveal-card" role="listitem" style="transition-delay:' + (i * 0.06) + 's;">';
       html += '<div class="memory-card-icon" aria-hidden="true">' + icon + '</div>';
       html += '<div class="memory-card-body">';
       html += '<div class="memory-card-title">' + escapeHtml(e.title) + '</div>';
@@ -3197,7 +3369,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       return;
     }
 
-    // Group by category
     var groups = {};
     var i;
     for (i = 0; i < CATEGORIES.length; i++) {
@@ -3224,7 +3395,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var j;
       for (j = 0; j < items.length; j++) {
         var e = items[j];
-        html += '<div class="album-entry" style="animation-delay:' + (j * 0.1) + 's;">';
+        html += '<div class="album-entry reveal-card" style="transition-delay:' + (j * 0.1) + 's;">';
         html += '<div class="album-entry-title">' + escapeHtml(e.title) + '</div>';
         html += '<div class="album-entry-content">' + escapeHtml(e.content) + '</div>';
         if (e.photo) {
@@ -3236,16 +3407,15 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       html += '</div>';
     }
 
-    // Add profile info at the top if available
     var profileHtml = "";
     if (state.profile) {
-      profileHtml = '<div style="text-align:center;margin-bottom:2rem;">';
+      profileHtml = '<div style="text-align:center;margin-bottom:2.5rem;">';
       if (state.profile.photo) {
-        profileHtml += '<img src="' + state.profile.photo + '" alt="' + escapeHtml(state.profile.name) + '" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 0.8rem;display:block;border:3px solid var(--gold-light);">';
+        profileHtml += '<img src="' + state.profile.photo + '" alt="' + escapeHtml(state.profile.name) + '" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 0.8rem;display:block;border:3px solid var(--gold-light);box-shadow:var(--shadow-md);">';
       }
-      profileHtml += '<h3 style="color:var(--burgundy);">' + escapeHtml(state.profile.name) + '</h3>';
+      profileHtml += '<h3 style="color:var(--burgundy);font-family:var(--font-display);">' + escapeHtml(state.profile.name) + '</h3>';
       if (state.profile.hometown) {
-        profileHtml += '<p class="small" style="color:var(--text-light);">' + escapeHtml(state.profile.hometown) + '</p>';
+        profileHtml += '<p class="small" style="color:var(--text-light);font-style:italic;">' + escapeHtml(state.profile.hometown) + '</p>';
       }
       profileHtml += '</div>';
     }
@@ -3267,7 +3437,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   function renderGarden() {
     var total = state.entries.length;
 
-    // Determine current level
     var currentLevel = MILESTONES[0];
     var nextLevel = MILESTONES[1] || MILESTONES[0];
     var i;
@@ -3278,8 +3447,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       }
     }
 
-    // Plant visuals with smooth transition
-    var stemHeight = Math.min(180, 20 + total * 12);
+    var stemHeight = Math.min(190, 20 + total * 12);
     var flowerIdx = 0;
     if (total >= 50) flowerIdx = 5;
     else if (total >= 25) flowerIdx = 4;
@@ -3293,7 +3461,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     stemEl.style.height = stemHeight + "px";
     flowerEl.innerHTML = GARDEN_FLOWERS[flowerIdx];
 
-    // Stats
     var catCounts = { recipes: 0, stories: 0, wisdom: 0, memories: 0 };
     for (i = 0; i < state.entries.length; i++) {
       var cat = state.entries[i].category;
@@ -3307,7 +3474,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     statsHtml += '<div class="card garden-stat-card"><div class="stat-icon" aria-hidden="true">' + CAT_ICONS.memories + '</div><div class="stat-val">' + catCounts.memories + '</div><div class="stat-lbl">' + t("gardenMemories") + '</div></div>';
     document.getElementById("gardenStats").innerHTML = statsHtml;
 
-    // Milestone progress
     var progress = 0;
     var targetCount = nextLevel.count;
     var currentCount = total;
@@ -3353,7 +3519,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
         transcript += event.results[i][0].transcript;
       }
 
-      // For textarea, append; for input, set
       if (el.tagName === "TEXTAREA") {
         var base = el.getAttribute("data-voice-base") || "";
         el.value = base + transcript;
@@ -3363,7 +3528,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     };
 
     recognition.onerror = function(event) {
-      // Gracefully handle errors
       if (event.error !== "aborted" && event.error !== "no-speech") {
         stopAllMics();
       }
@@ -3391,14 +3555,12 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       return;
     }
 
-    // If already recording for this target, stop
     if (currentMicTarget === targetId) {
       try { recognition.stop(); } catch(e) {}
       stopAllMics();
       return;
     }
 
-    // Stop any ongoing recognition
     if (currentMicTarget) {
       try { recognition.stop(); } catch(e) {}
       stopAllMics();
@@ -3407,13 +3569,11 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     recognition.lang = getLangObj().speechCode;
     currentMicTarget = targetId;
 
-    // Save current text as base for textarea
     var el = document.getElementById(targetId);
     if (el && el.tagName === "TEXTAREA") {
       el.setAttribute("data-voice-base", el.value);
     }
 
-    // Visual feedback: find the mic button near the target
     var parent = el ? el.parentElement : null;
     if (parent) {
       var micBtn = parent.querySelector(".mic-btn");
@@ -3426,7 +3586,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     try {
       recognition.start();
     } catch (e) {
-      // May already be started — stop and restart
       try {
         recognition.stop();
         setTimeout(function() {
@@ -3447,7 +3606,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
         url: window.location.href
       }).catch(function() { /* user cancelled */ });
     } else {
-      // Fallback: copy to clipboard
       var fullText = title + "\n\n" + text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(fullText).then(function() {
@@ -3485,7 +3643,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     toast.classList.add("show");
     setTimeout(function() {
       toast.classList.remove("show");
-    }, 2500);
+    }, 2800);
   }
 
   /* ==========================================================
