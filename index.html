@@ -60,6 +60,35 @@ ul, ol { list-style: none; }
 }
 
 /* ============================================================
+   FOCUS & ACCESSIBILITY
+   ============================================================ */
+:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
    TYPOGRAPHY
    ============================================================ */
 h1 { font-size: 2.2rem; line-height: 1.25; font-weight: 700; color: var(--burgundy); }
@@ -80,6 +109,46 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 .mt-4 { margin-top: 2rem; }
 .mb-2 { margin-bottom: 1rem; }
 .mb-3 { margin-bottom: 1.5rem; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+@keyframes gardenGrow {
+  0% { transform: translateX(-50%) scaleY(0.8); }
+  50% { transform: translateX(-50%) scaleY(1.05); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+@keyframes celebrateBounce {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.1); }
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
 
 /* ============================================================
    HEADER / NAV
@@ -221,6 +290,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   min-width: 56px;
   color: var(--text-light);
   font-size: 0.65rem;
+  border: none;
+  background: none;
 }
 .nav-item:hover { color: var(--burgundy); }
 .nav-item.active { color: var(--burgundy); }
@@ -235,12 +306,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   padding-bottom: 80px;
   min-height: calc(100vh - var(--header-h));
 }
-.view { display: none; animation: fadeIn 0.35s ease; }
-.view.active { display: block; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.view { display: none; }
+.view.active { display: block; animation: fadeUp 0.4s ease both; }
 
 /* ============================================================
    BUTTONS
@@ -662,6 +729,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   gap: 1rem;
   align-items: flex-start;
   padding: 1rem;
+  animation: fadeUp 0.35s ease both;
 }
 .memory-card-icon {
   width: 48px; height: 48px;
@@ -732,6 +800,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   border-radius: var(--radius-md);
   border-left: 4px solid var(--gold);
   box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.4s ease both;
 }
 .album-entry-title { font-weight: 600; margin-bottom: 0.5rem; }
 .album-entry-content { font-size: 0.95rem; line-height: 1.8; color: var(--text-secondary); white-space: pre-wrap; }
@@ -794,13 +863,13 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.5s ease;
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .garden-stem {
   width: 6px;
   background: linear-gradient(180deg, #6B8E23, #4A7020);
   border-radius: 3px;
-  transition: height 0.5s ease;
+  transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .garden-leaf {
   position: absolute;
@@ -813,7 +882,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 .garden-flower {
   font-size: 2.5rem;
   margin-bottom: -4px;
-  transition: var(--transition);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.garden-flower.celebrate {
+  animation: celebrateBounce 0.6s ease;
 }
 .garden-stats {
   display: grid;
@@ -847,7 +919,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   height: 100%;
   background: linear-gradient(90deg, var(--burgundy), var(--gold));
   border-radius: 6px;
-  transition: width 0.5s ease;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ============================================================
@@ -917,16 +989,123 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 }
 
 /* ============================================================
-   PRINT STYLES
+   PRINT STYLES — BEAUTIFUL ALBUM PRINTING
    ============================================================ */
 @media print {
-  .app-header, .bottom-nav, .album-actions, .btn, .filter-bar, .nav-item { display: none !important; }
+  /* Hide UI chrome */
+  .app-header, .bottom-nav, .album-actions, .btn, .filter-bar,
+  .nav-item, .toast, .modal-overlay, #confettiCanvas { display: none !important; }
+
+  /* Reset layout */
   .app-main { margin-top: 0; padding-bottom: 0; }
-  .album-view { max-width: 100%; padding: 0; }
-  .album-entry { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
-  body { background: #fff; font-size: 12pt; }
-  .album-header { border-bottom-color: #999; }
-  .album-chapter-title { color: #333; border-bottom-color: #999; }
+  body { background: #fff; font-size: 12pt; color: #222; line-height: 1.6; }
+  .view { display: none !important; }
+  #view-album { display: block !important; }
+
+  /* Album layout */
+  .album-view { max-width: 100%; padding: 0; margin: 0; }
+
+  /* Album header — decorative title page */
+  .album-header {
+    text-align: center;
+    padding: 3cm 1cm;
+    border-bottom: 3px double #8B1A1A;
+    margin-bottom: 1cm;
+    page-break-after: always;
+  }
+  .album-header h2 {
+    font-size: 28pt;
+    color: #8B1A1A;
+    margin-bottom: 0.5cm;
+    letter-spacing: 0.05em;
+  }
+  .album-header p {
+    font-size: 14pt;
+    color: #9A7B30;
+    font-style: italic;
+  }
+
+  /* Profile section in album */
+  .album-view .album-profile-print {
+    text-align: center;
+    margin-bottom: 1cm;
+  }
+  .album-view .album-profile-print img {
+    width: 3cm; height: 3cm;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 0.5cm;
+    border: 2pt solid #E8D490;
+  }
+
+  /* Chapter headings */
+  .album-chapter {
+    page-break-before: always;
+    margin-bottom: 1cm;
+  }
+  .album-chapter:first-of-type {
+    page-break-before: auto;
+  }
+  .album-chapter-title {
+    font-size: 18pt;
+    color: #8B1A1A;
+    border-bottom: 2px solid #E8D490;
+    padding-bottom: 0.3cm;
+    margin-bottom: 0.8cm;
+  }
+
+  /* Album entries */
+  .album-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+    border-left: 4pt solid #C8A951;
+    padding: 0.8cm;
+    margin-bottom: 0.6cm;
+    border-radius: 4pt;
+    background: #fff;
+  }
+  .album-entry-title {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #3A2A1A;
+    margin-bottom: 0.3cm;
+  }
+  .album-entry-content {
+    font-size: 11pt;
+    line-height: 1.7;
+    color: #333;
+  }
+  .album-entry-photo {
+    max-height: 8cm;
+    max-width: 100%;
+    margin-top: 0.4cm;
+    border-radius: 3pt;
+    border: 1pt solid #E0D5C8;
+  }
+  .album-entry-meta {
+    font-size: 9pt;
+    color: #999;
+    margin-top: 0.3cm;
+    padding-top: 0.2cm;
+    border-top: 1px dotted #ddd;
+  }
+
+  /* Page margins & footer */
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+  }
+  @page :first {
+    margin-top: 3cm;
+  }
+
+  /* Decorative page border via box-shadow (print-safe) */
+  .album-view::before {
+    content: '';
+    display: block;
+  }
 }
 
 /* ============================================================
@@ -957,19 +1136,19 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 <!-- ============================================================
      HEADER
      ============================================================ -->
-<header class="app-header">
-  <div class="app-logo" onclick="navigateTo('home')">
-    <div class="app-logo-icon">L</div>
+<header class="app-header" role="banner">
+  <div class="app-logo" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Legacy Home">
+    <div class="app-logo-icon" aria-hidden="true">L</div>
     <span class="app-logo-text">Legacy</span>
   </div>
   <div class="header-right">
     <div class="lang-switcher">
-      <button class="lang-btn" onclick="toggleLangDropdown()" id="langBtn" aria-label="Language">
+      <button class="lang-btn" onclick="toggleLangDropdown()" id="langBtn" aria-label="Change language" aria-expanded="false" aria-haspopup="listbox">
         <span id="langFlag">&#127468;&#127463;</span>
         <span id="langCode">EN</span>
-        <span style="font-size:0.7rem;">&#9662;</span>
+        <span style="font-size:0.7rem;" aria-hidden="true">&#9662;</span>
       </button>
-      <div class="lang-dropdown" id="langDropdown"></div>
+      <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Select language"></div>
     </div>
   </div>
 </header>
@@ -977,12 +1156,12 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 <!-- ============================================================
      MAIN CONTENT
      ============================================================ -->
-<main class="app-main">
+<main class="app-main" role="main">
 
   <!-- HOME VIEW -->
   <div id="view-home" class="view active">
     <div class="hero">
-      <div class="hero-visual">
+      <div class="hero-visual" aria-hidden="true">
         <span class="hero-visual-icon">&#128214;</span>
       </div>
       <h1 id="heroTitle"></h1>
@@ -1023,31 +1202,31 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       <p class="setup-subtitle" id="setupSubtitle"></p>
 
       <div class="form-group text-center">
-        <div class="photo-upload" id="profilePhotoUpload" onclick="document.getElementById('profilePhotoInput').click()">
-          <span class="upload-icon">&#128247;</span>
+        <div class="photo-upload" id="profilePhotoUpload" onclick="document.getElementById('profilePhotoInput').click()" role="button" tabindex="0" aria-label="Upload profile photo">
+          <span class="upload-icon" aria-hidden="true">&#128247;</span>
           <span class="upload-text" id="uploadPhotoLabel"></span>
           <input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhoto(this)">
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" id="nameLabel"></label>
+        <label class="form-label" id="nameLabel" for="setupName"></label>
         <div class="input-with-mic">
-          <input type="text" class="form-input" id="setupName" placeholder="">
-          <button class="mic-btn" onclick="startVoice('setupName')" aria-label="Voice input">&#127908;<span class="mic-wave"></span></button>
+          <input type="text" class="form-input" id="setupName" placeholder="" autocomplete="name">
+          <button class="mic-btn" onclick="startVoice('setupName')" aria-label="Voice input for name">&#127908;<span class="mic-wave" aria-hidden="true"></span></button>
         </div>
       </div>
 
       <div class="form-group">
         <label class="form-label" id="relationLabel"></label>
-        <div class="relationship-grid" id="relationGrid"></div>
+        <div class="relationship-grid" id="relationGrid" role="radiogroup" aria-label="Select relationship"></div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" id="hometownLabel"></label>
+        <label class="form-label" id="hometownLabel" for="setupHometown"></label>
         <div class="input-with-mic">
           <input type="text" class="form-input" id="setupHometown" placeholder="">
-          <button class="mic-btn" onclick="startVoice('setupHometown')" aria-label="Voice input">&#127908;<span class="mic-wave"></span></button>
+          <button class="mic-btn" onclick="startVoice('setupHometown')" aria-label="Voice input for hometown">&#127908;<span class="mic-wave" aria-hidden="true"></span></button>
         </div>
       </div>
 
@@ -1061,36 +1240,36 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       <h2 id="recordTitle"></h2>
       <p class="mb-3" id="recordSubtitle"></p>
 
-      <div class="category-grid" id="categoryGrid"></div>
+      <div class="category-grid" id="categoryGrid" role="radiogroup" aria-label="Select category"></div>
 
       <div id="recordFormContainer" class="hidden">
         <div class="prompt-section">
           <h3 id="promptTitle"></h3>
-          <div class="prompt-chips" id="promptChips"></div>
+          <div class="prompt-chips" id="promptChips" role="list" aria-label="Writing prompts"></div>
         </div>
 
         <div class="record-form">
           <div class="form-group">
-            <label class="form-label" id="entryTitleLabel"></label>
+            <label class="form-label" id="entryTitleLabel" for="entryTitle"></label>
             <div class="input-with-mic">
               <input type="text" class="form-input" id="entryTitle" placeholder="">
-              <button class="mic-btn" onclick="startVoice('entryTitle')" aria-label="Voice input">&#127908;<span class="mic-wave"></span></button>
+              <button class="mic-btn" onclick="startVoice('entryTitle')" aria-label="Voice input for title">&#127908;<span class="mic-wave" aria-hidden="true"></span></button>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="entryContentLabel"></label>
+            <label class="form-label" id="entryContentLabel" for="entryContent"></label>
             <div class="input-with-mic">
               <textarea class="form-textarea" id="entryContent" rows="6" placeholder=""></textarea>
-              <button class="mic-btn" onclick="startVoice('entryContent')" aria-label="Voice input">&#127908;<span class="mic-wave"></span></button>
+              <button class="mic-btn" onclick="startVoice('entryContent')" aria-label="Voice input for story">&#127908;<span class="mic-wave" aria-hidden="true"></span></button>
             </div>
-            <div class="mic-status" id="micStatus"></div>
+            <div class="mic-status" id="micStatus" aria-live="polite"></div>
           </div>
 
           <div class="form-group">
             <label class="form-label" id="entryPhotoLabel"></label>
-            <div class="entry-photo-upload" id="entryPhotoUpload" onclick="document.getElementById('entryPhotoInput').click()">
-              <span class="upload-icon" style="font-size:1.5rem;">&#128247;</span>
+            <div class="entry-photo-upload" id="entryPhotoUpload" onclick="document.getElementById('entryPhotoInput').click()" role="button" tabindex="0" aria-label="Upload photo">
+              <span class="upload-icon" style="font-size:1.5rem;" aria-hidden="true">&#128247;</span>
               <span class="upload-text" id="addPhotoText"></span>
               <input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">
             </div>
@@ -1107,10 +1286,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   <div id="view-memories" class="view">
     <div class="memories-view">
       <h2 id="memoriesTitle"></h2>
-      <div class="filter-bar" id="filterBar"></div>
-      <div class="memory-list" id="memoryList"></div>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter memories"></div>
+      <div class="memory-list" id="memoryList" role="list" aria-label="Memory entries"></div>
       <div class="empty-state hidden" id="emptyState">
-        <div class="empty-state-icon">&#128220;</div>
+        <div class="empty-state-icon" aria-hidden="true">&#128220;</div>
         <h3 id="emptyTitle"></h3>
         <p id="emptySubtitle"></p>
         <button class="btn btn-primary mt-3" onclick="navigateTo('record')" id="emptyBtn"></button>
@@ -1139,7 +1318,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       <h2 id="gardenTitle"></h2>
       <p id="gardenSubtitle"></p>
 
-      <div class="garden-visual">
+      <div class="garden-visual" aria-hidden="true">
         <div class="garden-plant" id="gardenPlant">
           <div class="garden-flower" id="gardenFlower">&#127793;</div>
           <div class="garden-stem" id="gardenStem" style="height:20px;"></div>
@@ -1153,7 +1332,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 
       <div class="garden-milestone" id="gardenMilestone">
         <h3 id="milestoneTitle"></h3>
-        <div class="garden-progress">
+        <div class="garden-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gardenProgressWrap">
           <div class="garden-progress-bar" id="gardenProgressBar" style="width:0%"></div>
         </div>
         <p class="small" id="milestoneText"></p>
@@ -1164,36 +1343,39 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 </main>
 
 <!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" id="bottomNav">
-  <div class="nav-item active" data-view="home" onclick="navigateTo('home')">
-    <span class="nav-icon">&#127968;</span>
+<nav class="bottom-nav" id="bottomNav" role="navigation" aria-label="Main navigation">
+  <button class="nav-item active" data-view="home" onclick="navigateTo('home')" aria-label="Home" aria-current="page">
+    <span class="nav-icon" aria-hidden="true">&#127968;</span>
     <span class="nav-label" data-i18n="navHome"></span>
-  </div>
-  <div class="nav-item" data-view="record" onclick="navigateTo('record')">
-    <span class="nav-icon">&#127908;</span>
+  </button>
+  <button class="nav-item" data-view="record" onclick="navigateTo('record')" aria-label="Record">
+    <span class="nav-icon" aria-hidden="true">&#127908;</span>
     <span class="nav-label" data-i18n="navRecord"></span>
-  </div>
-  <div class="nav-item" data-view="memories" onclick="navigateTo('memories')">
-    <span class="nav-icon">&#128218;</span>
+  </button>
+  <button class="nav-item" data-view="memories" onclick="navigateTo('memories')" aria-label="Memories">
+    <span class="nav-icon" aria-hidden="true">&#128218;</span>
     <span class="nav-label" data-i18n="navMemories"></span>
-  </div>
-  <div class="nav-item" data-view="album" onclick="navigateTo('album')">
-    <span class="nav-icon">&#127873;</span>
+  </button>
+  <button class="nav-item" data-view="album" onclick="navigateTo('album')" aria-label="Album">
+    <span class="nav-icon" aria-hidden="true">&#127873;</span>
     <span class="nav-label" data-i18n="navAlbum"></span>
-  </div>
-  <div class="nav-item" data-view="garden" onclick="navigateTo('garden')">
-    <span class="nav-icon">&#127793;</span>
+  </button>
+  <button class="nav-item" data-view="garden" onclick="navigateTo('garden')" aria-label="Garden">
+    <span class="nav-icon" aria-hidden="true">&#127793;</span>
     <span class="nav-label" data-i18n="navGarden"></span>
-  </div>
+  </button>
 </nav>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)" role="dialog" aria-modal="true">
   <div class="modal" id="modalContent"></div>
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
 <!-- ============================================================
      JAVASCRIPT
@@ -1204,6 +1386,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 
   /* ==========================================================
      I18N — FULL TRANSLATIONS FOR ALL 7 LANGUAGES
+     10+ prompts per category, natural & culturally relevant
      ========================================================== */
   var LANGUAGES = [
     { code: "en", flag: "\ud83c\uddec\ud83c\udde7", name: "English",   speechCode: "en-US" },
@@ -1249,7 +1432,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       setupSave: "Continue",
       relGrandma: "Grandma",
       relGrandpa: "Grandpa",
-      relMom: "Mom",
+      relMom: "Mum",
       relDad: "Dad",
       relAunt: "Aunt",
       relUncle: "Uncle",
@@ -1266,28 +1449,60 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       catMemoriesDesc: "Traditions & celebrations",
       promptTitle: "Need inspiration? Try one of these:",
       promptsRecipes: [
-        "Who taught you this recipe?",
-        "What\u2019s the secret ingredient that makes it special?",
-        "When do you usually prepare this dish?",
-        "What childhood memory does this recipe bring back?"
+        "Who taught you this recipe, and what do you remember about learning it?",
+        "What\u2019s the secret ingredient that makes this dish special?",
+        "When do you usually prepare this dish \u2014 is there a special occasion?",
+        "What childhood memory does this recipe bring back?",
+        "Has the recipe changed over the years, or is it exactly as it was?",
+        "What does the kitchen smell like when you\u2019re cooking this?",
+        "Is there a funny story from the time someone tried to cook this and failed?",
+        "What would you tell a beginner who wants to make this for the first time?",
+        "Did this recipe come from another country or region? What\u2019s its origin story?",
+        "If this dish could talk, what story would it tell about our family?",
+        "What drink or side dish always goes with this recipe?",
+        "How do you know when it\u2019s done \u2014 what\u2019s the trick?"
       ],
       promptsStories: [
         "What is your earliest childhood memory?",
-        "How did you meet your partner?",
-        "What was your first job like?",
-        "What\u2019s the bravest thing you ever did?"
+        "How did you meet your partner for the first time?",
+        "What was your very first job like?",
+        "What\u2019s the bravest thing you ever did?",
+        "Tell us about a time you laughed so hard you cried.",
+        "What was your school like? Who was your favourite teacher?",
+        "What is the most unexpected thing that ever happened to you?",
+        "Describe the house you grew up in \u2014 what did it look like?",
+        "What was the happiest day of your life, and why?",
+        "Did you ever travel somewhere that changed the way you see the world?",
+        "What was the neighbourhood like where you grew up?",
+        "Tell us about a friend from your youth \u2014 are you still in touch?"
       ],
       promptsWisdom: [
         "What life advice would you give your grandchildren?",
-        "What is the most important lesson you\u2019ve learned?",
+        "What is the most important lesson life has taught you?",
         "What do you wish you\u2019d known when you were young?",
-        "What makes a good life, in your opinion?"
+        "What makes a good life, in your opinion?",
+        "What\u2019s the best piece of advice someone ever gave you?",
+        "How do you stay strong when things get difficult?",
+        "What does family mean to you \u2014 in one sentence?",
+        "What mistake taught you the most?",
+        "If you could go back and tell your 20-year-old self one thing, what would it be?",
+        "What value do you hope our family never loses?",
+        "What does growing older teach you that being young cannot?",
+        "What small daily habit has made the biggest difference in your life?"
       ],
       promptsMemories: [
         "What family tradition do you cherish most?",
         "Describe your favourite holiday celebration.",
         "What song reminds you of home?",
-        "What object in the house has the best story?"
+        "What object in the house has the best story behind it?",
+        "Tell us about a family gathering that everyone still talks about.",
+        "What did Sunday afternoons look like when you were growing up?",
+        "Is there a family saying or joke that only we understand?",
+        "Describe the smell or taste that instantly takes you back to childhood.",
+        "What game did your family always play together?",
+        "Tell us about a family photo that means a lot to you.",
+        "What was the most memorable family holiday or trip?",
+        "How did your family celebrate birthdays when you were little?"
       ],
       entryTitleLabel: "Title",
       entryTitlePlaceholder: "Give this memory a name",
@@ -1331,13 +1546,14 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       dateSaved: "Saved on",
       editEntry: "Edit",
       deleteEntry: "Delete",
-      shareEntry: "Share"
+      shareEntry: "Share",
+      copiedClipboard: "Copied to clipboard!"
     },
     nl: {
-      heroTitle: "Bewaar de Kostbare Herinneringen van uw Familie",
-      heroSubtitle: "Leg oma\u2019s geheime recepten vast, opa\u2019s levensverhalen en de wijsheid die uw familie uniek maakt. Cre\u00eber een prachtig digitaal familieboek voor generaties.",
-      heroCta: "Begin met Opnemen",
-      heroCtaSecondary: "Bekijk Herinneringen",
+      heroTitle: "Bewaar de dierbare herinneringen van uw familie",
+      heroSubtitle: "Leg oma\u2019s geheime recepten vast, opa\u2019s levensverhalen en de wijsheid die uw familie zo bijzonder maakt. Maak een prachtig digitaal familieboek voor de volgende generaties.",
+      heroCta: "Begin met opnemen",
+      heroCtaSecondary: "Bekijk herinneringen",
       navHome: "Home",
       navRecord: "Opnemen",
       navMemories: "Herinneringen",
@@ -1346,18 +1562,18 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       statMemoriesLabel: "Herinneringen",
       statCategoriesLabel: "Categorie\u00ebn",
       featureRecipes: "Familierecepten",
-      featureRecipesDesc: "Bewaar gekoesterde recepten doorgegeven door generaties",
+      featureRecipesDesc: "Bewaar recepten die al generaties lang worden doorgegeven",
       featureStories: "Levensverhalen",
-      featureStoriesDesc: "Leg onvergetelijke momenten en levensreizen vast",
-      featureWisdom: "Wijsheid & Tips",
-      featureWisdomDesc: "Bewaar het advies en de levenslessen van uw ouderen",
+      featureStoriesDesc: "Leg bijzondere momenten en levensverhalen vast",
+      featureWisdom: "Wijsheid & tips",
+      featureWisdomDesc: "Bewaar de raad en levenslessen van uw dierbaren",
       featureMemories: "Familieherinneringen",
-      featureMemoriesDesc: "Leg tradities, feesten en gedeelde momenten vast",
-      testimonialQuote: "\u201cIk heb het appeltaartrecept van mijn oma opgenomen voordat ze overleed. Nu maken mijn kinderen het elke Kerst. Deze app hielp ons haar geest levend te houden.\u201d",
+      featureMemoriesDesc: "Leg tradities, feestdagen en gedeelde momenten vast",
+      testimonialQuote: "\u201cIk heb oma\u2019s appeltaartrecept opgenomen v\u00f3\u00f3rdat ze overleed. Nu bakken mijn kinderen hem elke kerst. Dankzij deze app blijft haar geest onder ons leven.\u201d",
       testimonialAuthor: "\u2014 Maria, Amsterdam",
-      setupTitle: "Laten we Beginnen",
-      setupSubtitle: "Vertel ons over de persoon wiens verhalen u wilt bewaren",
-      uploadPhoto: "Foto Toevoegen",
+      setupTitle: "Laten we beginnen",
+      setupSubtitle: "Vertel ons over de persoon van wie u de verhalen wilt bewaren",
+      uploadPhoto: "Foto toevoegen",
       nameLabel: "Naam",
       namePlaceholder: "bijv. Oma Rosa",
       relationLabel: "Relatie",
@@ -1371,88 +1587,121 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       relAunt: "Tante",
       relUncle: "Oom",
       relOther: "Anders",
-      recordTitle: "Herinnering Opnemen",
+      recordTitle: "Een herinnering opnemen",
       recordSubtitle: "Kies een categorie om te beginnen",
       catRecipes: "Recepten",
-      catRecipesDesc: "Familiegerechten",
+      catRecipesDesc: "Familiegerechten & dranken",
       catStories: "Levensverhalen",
-      catStoriesDesc: "Herinneringen & reizen",
-      catWisdom: "Wijsheid & Tips",
-      catWisdomDesc: "Advies & levenslessen",
+      catStoriesDesc: "Herinneringen & avonturen",
+      catWisdom: "Wijsheid & tips",
+      catWisdomDesc: "Adviezen & levenslessen",
       catMemories: "Familieherinneringen",
-      catMemoriesDesc: "Tradities & feesten",
+      catMemoriesDesc: "Tradities & feestdagen",
       promptTitle: "Inspiratie nodig? Probeer een van deze:",
       promptsRecipes: [
-        "Wie heeft u dit recept geleerd?",
-        "Wat is het geheime ingredi\u00ebnt?",
-        "Wanneer bereidt u dit gerecht meestal?",
-        "Welke jeugdherinnering roept dit recept op?"
+        "Van wie hebt u dit recept geleerd, en wat herinnert u zich van dat moment?",
+        "Wat is het geheime ingredi\u00ebnt dat dit gerecht zo bijzonder maakt?",
+        "Wanneer maakt u dit gerecht meestal \u2014 is er een speciale gelegenheid?",
+        "Aan welke jeugdherinnering doet dit recept u denken?",
+        "Is het recept in de loop der jaren veranderd, of is het precies hetzelfde gebleven?",
+        "Hoe ruikt de keuken als u dit gerecht aan het koken bent?",
+        "Kent u een grappig verhaal van iemand die dit gerecht een keer liet mislukken?",
+        "Wat zou u een beginner meegeven die dit voor het eerst wil maken?",
+        "Komt dit recept oorspronkelijk uit een ander land of een andere streek?",
+        "Welk drankje of bijgerecht hoort er altijd bij?",
+        "Hoe weet u wanneer het gerecht precies goed is?",
+        "Welk keukengerei is onmisbaar bij dit recept?"
       ],
       promptsStories: [
         "Wat is uw vroegste jeugdherinnering?",
-        "Hoe heeft u uw partner ontmoet?",
-        "Hoe was uw eerste baan?",
-        "Wat is het dapperste dat u ooit heeft gedaan?"
+        "Hoe hebt u uw partner voor het eerst ontmoet?",
+        "Hoe was uw allereerste baan?",
+        "Wat is het dapperste dat u ooit hebt gedaan?",
+        "Vertel over een keer dat u zo hard moest lachen dat u huilde.",
+        "Hoe zag uw school eruit? Wie was uw favoriete leraar?",
+        "Wat is het meest onverwachte dat u ooit is overkomen?",
+        "Beschrijf het huis waarin u bent opgegroeid \u2014 hoe zag het eruit?",
+        "Wat was de gelukkigste dag van uw leven, en waarom?",
+        "Bent u ooit ergens geweest dat uw kijk op de wereld veranderde?",
+        "Hoe zag de buurt eruit waar u opgroeide?",
+        "Vertel over een vriend uit uw jeugd \u2014 hebt u nog contact?"
       ],
       promptsWisdom: [
-        "Welk levensadvies zou u uw kleinkinderen geven?",
-        "Wat is de belangrijkste les die u heeft geleerd?",
+        "Welk advies zou u uw kleinkinderen willen meegeven?",
+        "Wat is de belangrijkste les die het leven u heeft geleerd?",
         "Wat had u graag geweten toen u jong was?",
-        "Wat maakt een goed leven, volgens u?"
+        "Wat maakt volgens u een goed leven?",
+        "Wat is het beste advies dat iemand u ooit heeft gegeven?",
+        "Hoe houdt u vol als het leven tegenzit?",
+        "Wat betekent familie voor u \u2014 in \u00e9\u00e9n zin?",
+        "Welke fout heeft u het meeste geleerd?",
+        "Als u iets tegen uw twintigjarige zelf zou kunnen zeggen, wat zou dat zijn?",
+        "Welke waarde mag onze familie nooit verliezen?",
+        "Wat leert ouder worden u dat jong zijn niet kan?",
+        "Welke kleine dagelijkse gewoonte heeft het grootste verschil gemaakt in uw leven?"
       ],
       promptsMemories: [
-        "Welke familietraditie koestert u het meest?",
-        "Beschrijf uw favoriete vakantieviering.",
-        "Welk lied doet u aan thuis denken?",
-        "Welk voorwerp in huis heeft het beste verhaal?"
+        "Welke familietraditie is u het dierbaarst?",
+        "Beschrijf uw mooiste feestdagherinnering.",
+        "Welk liedje doet u meteen aan thuis denken?",
+        "Welk voorwerp in huis heeft het mooiste verhaal?",
+        "Vertel over een familiebijeenkomst waar iedereen het nog steeds over heeft.",
+        "Hoe zagen de zondagmiddagen eruit toen u opgroeide?",
+        "Heeft onze familie een gezegde of grap die alleen wij begrijpen?",
+        "Beschrijf de geur of smaak die u meteen terug brengt naar uw kindertijd.",
+        "Welk spelletje speelde uw familie altijd samen?",
+        "Vertel over een familiefoto die veel voor u betekent.",
+        "Wat was de mooiste familievakantie die u zich herinnert?",
+        "Hoe vierde uw familie verjaardagen toen u klein was?"
       ],
       entryTitleLabel: "Titel",
       entryTitlePlaceholder: "Geef deze herinnering een naam",
       entryContentLabel: "Verhaal / Inhoud",
-      entryContentPlaceholder: "Vertel het verhaal in zoveel detail als u wilt\u2026 of tik op de microfoon om te spreken.",
+      entryContentPlaceholder: "Vertel het verhaal zo uitgebreid als u wilt\u2026 of tik op de microfoon om te spreken.",
       entryPhotoLabel: "Foto (optioneel)",
       addPhotoText: "Tik om een foto toe te voegen",
-      saveEntry: "Herinnering Opslaan",
+      saveEntry: "Herinnering opslaan",
       cancelEntry: "Annuleren",
-      memoriesTitle: "Mijn Herinneringen",
+      memoriesTitle: "Mijn herinneringen",
       filterAll: "Alles",
       emptyTitle: "Nog geen herinneringen",
       emptySubtitle: "Begin met opnemen om de verhalen van uw familie te bewaren",
-      emptyBtn: "Eerste Herinnering Opnemen",
+      emptyBtn: "Eerste herinnering opnemen",
       albumTitle: "Familiealbum",
-      albumSubtitle: "Een verzameling van onze kostbaarste herinneringen",
-      albumEmpty: "Voeg herinneringen toe om ze hier als album te zien.",
-      printBtn: "Album Afdrukken",
+      albumSubtitle: "Een verzameling van onze meest dierbare herinneringen",
+      albumEmpty: "Voeg herinneringen toe om ze hier als album te bekijken.",
+      printBtn: "Album afdrukken",
       shareBtn: "Delen",
       gardenTitle: "Groeituin",
-      gardenSubtitle: "Kijk hoe uw tuin groeit met elke herinnering",
-      gardenSeedling: "Zaailing",
-      gardenSprout: "Spruit",
-      gardenBlooming: "Bloeiend",
-      gardenFlourishing: "Bloeiend",
+      gardenSubtitle: "Kijk hoe uw tuin groeit met elke herinnering die u toevoegt",
+      gardenSeedling: "Zaadje",
+      gardenSprout: "Kiemplant",
+      gardenBlooming: "In bloei",
+      gardenFlourishing: "Weelderig",
       gardenTree: "Stamboom",
       gardenMemories: "Herinneringen",
       gardenRecipes: "Recepten",
       gardenStories: "Verhalen",
       gardenWisdom: "Wijsheid",
-      milestoneTitle: "Volgende Mijlpaal",
+      milestoneTitle: "Volgende mijlpaal",
       milestoneText: "{current} van {target} herinneringen om \u201c{level}\u201d te bereiken",
-      voiceListening: "Luisteren\u2026 Spreek nu",
+      voiceListening: "Luistert\u2026 Spreek nu",
       voiceNotSupported: "Spraakinvoer wordt niet ondersteund in deze browser",
       saved: "Herinnering opgeslagen!",
       deleted: "Herinnering verwijderd",
       setupSaved: "Profiel opgeslagen!",
-      confirmDelete: "Deze herinnering verwijderen?",
-      shareTitle: "Onze Familielegacy",
-      shareText: "Bekijk ons familieboek gemaakt met Legacy",
+      confirmDelete: "Wilt u deze herinnering verwijderen?",
+      shareTitle: "Ons familieboek",
+      shareText: "Bekijk ons familieboek, gemaakt met Legacy",
       dateSaved: "Opgeslagen op",
       editEntry: "Bewerken",
       deleteEntry: "Verwijderen",
-      shareEntry: "Delen"
+      shareEntry: "Delen",
+      copiedClipboard: "Gekopieerd naar klembord!"
     },
     de: {
       heroTitle: "Bewahren Sie die kostbaren Erinnerungen Ihrer Familie",
-      heroSubtitle: "Halten Sie Omas Geheimrezepte, Opas Lebensgeschichten und die Weisheit fest, die Ihre Familie einzigartig macht. Erstellen Sie ein wundersch\u00f6nes digitales Familienbuch.",
+      heroSubtitle: "Halten Sie Omas Geheimrezepte fest, Opas Lebensgeschichten und die Weisheit, die Ihre Familie so besonders macht. Erstellen Sie ein wundersch\u00f6nes digitales Familienbuch f\u00fcr kommende Generationen.",
       heroCta: "Aufnahme starten",
       heroCtaSecondary: "Erinnerungen ansehen",
       navHome: "Start",
@@ -1463,23 +1712,23 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       statMemoriesLabel: "Erinnerungen",
       statCategoriesLabel: "Kategorien",
       featureRecipes: "Familienrezepte",
-      featureRecipesDesc: "\u00dcber Generationen weitergegebene Rezepte bewahren",
+      featureRecipesDesc: "Bewahren Sie Rezepte, die seit Generationen weitergegeben werden",
       featureStories: "Lebensgeschichten",
-      featureStoriesDesc: "Unvergessliche Momente und Lebensreisen festhalten",
+      featureStoriesDesc: "Halten Sie unvergessliche Momente und Lebenswege fest",
       featureWisdom: "Weisheit & Tipps",
-      featureWisdomDesc: "Rat und Lebenslektionen der \u00c4lteren bewahren",
+      featureWisdomDesc: "Bewahren Sie die Ratschl\u00e4ge und Lebenslektionen Ihrer \u00c4lteren",
       featureMemories: "Familienerinnerungen",
-      featureMemoriesDesc: "Traditionen, Feste und gemeinsame Momente festhalten",
-      testimonialQuote: "\u201eIch habe Omas Apfelkuchenrezept aufgenommen, bevor sie ging. Jetzt backen meine Kinder ihn jedes Weihnachten. Diese App half uns, ihren Geist lebendig zu halten.\u201c",
-      testimonialAuthor: "\u2014 Maria, Amsterdam",
+      featureMemoriesDesc: "Halten Sie Traditionen, Feste und gemeinsame Momente fest",
+      testimonialQuote: "\u201eIch habe Omas Apfelkuchenrezept aufgenommen, bevor sie von uns ging. Jetzt backen meine Kinder ihn jeden Heiligabend. Diese App hat uns geholfen, ihr Andenken lebendig zu halten.\u201c",
+      testimonialAuthor: "\u2014 Maria, M\u00fcnchen",
       setupTitle: "Los geht\u2019s",
       setupSubtitle: "Erz\u00e4hlen Sie uns von der Person, deren Geschichten Sie bewahren m\u00f6chten",
       uploadPhoto: "Foto hinzuf\u00fcgen",
       nameLabel: "Name",
-      namePlaceholder: "z.B. Oma Rosa",
+      namePlaceholder: "z.\u202fB. Oma Rosa",
       relationLabel: "Beziehung",
       hometownLabel: "Heimatort (optional)",
-      hometownPlaceholder: "z.B. M\u00fcnchen",
+      hometownPlaceholder: "z.\u202fB. M\u00fcnchen",
       setupSave: "Weiter",
       relGrandma: "Oma",
       relGrandpa: "Opa",
@@ -1488,65 +1737,97 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       relAunt: "Tante",
       relUncle: "Onkel",
       relOther: "Andere",
-      recordTitle: "Erinnerung aufnehmen",
-      recordSubtitle: "W\u00e4hlen Sie eine Kategorie",
+      recordTitle: "Eine Erinnerung aufnehmen",
+      recordSubtitle: "W\u00e4hlen Sie eine Kategorie aus",
       catRecipes: "Rezepte",
-      catRecipesDesc: "Familiengerichte",
+      catRecipesDesc: "Familiengerichte & Getr\u00e4nke",
       catStories: "Lebensgeschichten",
-      catStoriesDesc: "Erinnerungen & Reisen",
+      catStoriesDesc: "Erinnerungen & Lebenswege",
       catWisdom: "Weisheit & Tipps",
-      catWisdomDesc: "Rat & Lebenslektionen",
+      catWisdomDesc: "Ratschl\u00e4ge & Lebenslektionen",
       catMemories: "Familienerinnerungen",
       catMemoriesDesc: "Traditionen & Feste",
-      promptTitle: "Brauchen Sie Inspiration? Versuchen Sie eine davon:",
+      promptTitle: "Brauchen Sie Inspiration? Probieren Sie eine dieser Fragen:",
       promptsRecipes: [
-        "Wer hat Ihnen dieses Rezept beigebracht?",
-        "Was ist die geheime Zutat?",
-        "Wann bereiten Sie dieses Gericht normalerweise zu?",
-        "Welche Kindheitserinnerung weckt dieses Rezept?"
+        "Von wem haben Sie dieses Rezept gelernt, und was erinnern Sie dabei?",
+        "Was ist die geheime Zutat, die dieses Gericht so besonders macht?",
+        "Wann bereiten Sie dieses Gericht meistens zu \u2014 gibt es einen besonderen Anlass?",
+        "An welche Kindheitserinnerung denken Sie bei diesem Rezept?",
+        "Hat sich das Rezept \u00fcber die Jahre ver\u00e4ndert, oder ist es noch genau wie fr\u00fcher?",
+        "Wie riecht die K\u00fcche, wenn Sie dieses Gericht zubereiten?",
+        "Gibt es eine lustige Geschichte, als jemand dieses Gericht einmal verpatzt hat?",
+        "Was w\u00fcrden Sie einem Anf\u00e4nger raten, der es zum ersten Mal kochen m\u00f6chte?",
+        "Stammt dieses Rezept aus einer anderen Region oder einem anderen Land?",
+        "Welches Getr\u00e4nk oder welche Beilage geh\u00f6rt immer dazu?",
+        "Woran erkennen Sie, dass das Gericht genau richtig ist?",
+        "Welches K\u00fcchenger\u00e4t ist bei diesem Rezept unverzichtbar?"
       ],
       promptsStories: [
         "Was ist Ihre fr\u00fcheste Kindheitserinnerung?",
-        "Wie haben Sie Ihren Partner kennengelernt?",
-        "Wie war Ihr erster Job?",
-        "Was ist das Mutigste, das Sie je getan haben?"
+        "Wie haben Sie Ihren Partner zum ersten Mal kennengelernt?",
+        "Wie war Ihre allererste Arbeitsstelle?",
+        "Was ist das Mutigste, das Sie je getan haben?",
+        "Erz\u00e4hlen Sie von einem Moment, in dem Sie vor Lachen weinen mussten.",
+        "Wie war Ihre Schule? Wer war Ihr Lieblingslehrer?",
+        "Was ist das \u00dcberraschendste, das Ihnen je passiert ist?",
+        "Beschreiben Sie das Haus, in dem Sie aufgewachsen sind.",
+        "Was war der gl\u00fccklichste Tag Ihres Lebens, und warum?",
+        "Waren Sie jemals an einem Ort, der Ihre Sicht auf die Welt ver\u00e4ndert hat?",
+        "Wie sah das Viertel aus, in dem Sie aufgewachsen sind?",
+        "Erz\u00e4hlen Sie von einem Freund aus Ihrer Jugend \u2014 haben Sie noch Kontakt?"
       ],
       promptsWisdom: [
-        "Welchen Lebensrat w\u00fcrden Sie Ihren Enkeln geben?",
-        "Was ist die wichtigste Lektion, die Sie gelernt haben?",
+        "Welchen Lebensrat w\u00fcrden Sie Ihren Enkeln mitgeben?",
+        "Was ist die wichtigste Lektion, die das Leben Sie gelehrt hat?",
         "Was h\u00e4tten Sie gerne gewusst, als Sie jung waren?",
-        "Was macht ein gutes Leben aus, Ihrer Meinung nach?"
+        "Was macht Ihrer Meinung nach ein gutes Leben aus?",
+        "Was ist der beste Ratschlag, den Ihnen jemals jemand gegeben hat?",
+        "Wie bleiben Sie stark, wenn es schwierig wird?",
+        "Was bedeutet Familie f\u00fcr Sie \u2014 in einem Satz?",
+        "Welcher Fehler hat Sie am meisten gelehrt?",
+        "Wenn Sie Ihrem 20-j\u00e4hrigen Ich etwas sagen k\u00f6nnten, was w\u00e4re es?",
+        "Welchen Wert soll unsere Familie niemals verlieren?",
+        "Was lehrt das \u00c4lterwerden, das jung sein nicht kann?",
+        "Welche kleine t\u00e4gliche Gewohnheit hat den gr\u00f6\u00dften Unterschied in Ihrem Leben gemacht?"
       ],
       promptsMemories: [
-        "Welche Familientradition sch\u00e4tzen Sie am meisten?",
-        "Beschreiben Sie Ihre liebste Feiertagsfeier.",
-        "Welches Lied erinnert Sie an Zuhause?",
-        "Welcher Gegenstand im Haus hat die beste Geschichte?"
+        "Welche Familientradition liegt Ihnen am meisten am Herzen?",
+        "Beschreiben Sie Ihr sch\u00f6nstes Fest im Kreis der Familie.",
+        "Welches Lied erinnert Sie sofort an Zuhause?",
+        "Welcher Gegenstand im Haus hat die sch\u00f6nste Geschichte?",
+        "Erz\u00e4hlen Sie von einem Familientreffen, \u00fcber das alle noch heute sprechen.",
+        "Wie sahen die Sonntagnachmittage aus, als Sie aufwuchsen?",
+        "Gibt es einen Familienspruch oder Witz, den nur wir verstehen?",
+        "Beschreiben Sie den Geruch oder Geschmack, der Sie sofort in die Kindheit zur\u00fcckversetzt.",
+        "Welches Spiel hat Ihre Familie immer zusammen gespielt?",
+        "Erz\u00e4hlen Sie von einem Familienfoto, das Ihnen viel bedeutet.",
+        "Was war der sch\u00f6nste Familienurlaub, an den Sie sich erinnern?",
+        "Wie hat Ihre Familie fr\u00fcher Geburtstage gefeiert?"
       ],
       entryTitleLabel: "Titel",
       entryTitlePlaceholder: "Geben Sie dieser Erinnerung einen Namen",
       entryContentLabel: "Geschichte / Inhalt",
-      entryContentPlaceholder: "Erz\u00e4hlen Sie die Geschichte\u2026 oder tippen Sie auf das Mikrofon.",
+      entryContentPlaceholder: "Erz\u00e4hlen Sie die Geschichte so ausf\u00fchrlich, wie Sie m\u00f6chten\u2026 oder tippen Sie auf das Mikrofon, um zu sprechen.",
       entryPhotoLabel: "Foto (optional)",
-      addPhotoText: "Tippen zum Foto hinzuf\u00fcgen",
+      addPhotoText: "Tippen, um ein Foto hinzuzuf\u00fcgen",
       saveEntry: "Erinnerung speichern",
       cancelEntry: "Abbrechen",
       memoriesTitle: "Meine Erinnerungen",
       filterAll: "Alle",
       emptyTitle: "Noch keine Erinnerungen",
-      emptySubtitle: "Beginnen Sie mit der Aufnahme",
+      emptySubtitle: "Beginnen Sie mit der Aufnahme, um Ihre Familiengeschichten zu bewahren",
       emptyBtn: "Erste Erinnerung aufnehmen",
       albumTitle: "Familienalbum",
       albumSubtitle: "Eine Sammlung unserer kostbarsten Erinnerungen",
-      albumEmpty: "F\u00fcgen Sie Erinnerungen hinzu, um sie hier als Album zu sehen.",
+      albumEmpty: "F\u00fcgen Sie Erinnerungen hinzu, um sie hier als Album anzusehen.",
       printBtn: "Album drucken",
       shareBtn: "Teilen",
       gardenTitle: "Wachstumsgarten",
       gardenSubtitle: "Beobachten Sie, wie Ihr Garten mit jeder Erinnerung w\u00e4chst",
-      gardenSeedling: "S\u00e4mling",
-      gardenSprout: "Spross",
-      gardenBlooming: "Bl\u00fchend",
-      gardenFlourishing: "Gedeihend",
+      gardenSeedling: "Samen",
+      gardenSprout: "Keimling",
+      gardenBlooming: "In Bl\u00fcte",
+      gardenFlourishing: "Pr\u00e4chtig",
       gardenTree: "Stammbaum",
       gardenMemories: "Erinnerungen",
       gardenRecipes: "Rezepte",
@@ -1554,24 +1835,25 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       gardenWisdom: "Weisheit",
       milestoneTitle: "N\u00e4chster Meilenstein",
       milestoneText: "{current} von {target} Erinnerungen bis \u201e{level}\u201c",
-      voiceListening: "H\u00f6re zu\u2026 Sprechen Sie jetzt",
+      voiceListening: "Ich h\u00f6re zu\u2026 Sprechen Sie jetzt",
       voiceNotSupported: "Spracheingabe wird in diesem Browser nicht unterst\u00fctzt",
       saved: "Erinnerung gespeichert!",
       deleted: "Erinnerung gel\u00f6scht",
       setupSaved: "Profil gespeichert!",
-      confirmDelete: "Diese Erinnerung l\u00f6schen?",
+      confirmDelete: "M\u00f6chten Sie diese Erinnerung wirklich l\u00f6schen?",
       shareTitle: "Unser Familienverm\u00e4chtnis",
       shareText: "Unser Familienbuch, erstellt mit Legacy",
       dateSaved: "Gespeichert am",
       editEntry: "Bearbeiten",
       deleteEntry: "L\u00f6schen",
-      shareEntry: "Teilen"
+      shareEntry: "Teilen",
+      copiedClipboard: "In die Zwischenablage kopiert!"
     },
     fr: {
-      heroTitle: "Pr\u00e9servez les Souvenirs Pr\u00e9cieux de Votre Famille",
-      heroSubtitle: "Enregistrez les recettes secr\u00e8tes de grand-m\u00e8re, les histoires de grand-p\u00e8re et la sagesse qui rend votre famille unique. Cr\u00e9ez un beau m\u00e9moire num\u00e9rique familial.",
-      heroCta: "Commencer l\u2019Enregistrement",
-      heroCtaSecondary: "Voir les Souvenirs",
+      heroTitle: "Pr\u00e9servez les souvenirs pr\u00e9cieux de votre famille",
+      heroSubtitle: "Enregistrez les recettes secr\u00e8tes de grand-m\u00e8re, les r\u00e9cits de vie de grand-p\u00e8re et la sagesse qui rend votre famille unique. Cr\u00e9ez un beau livre de famille num\u00e9rique pour les g\u00e9n\u00e9rations \u00e0 venir.",
+      heroCta: "Commencer \u00e0 enregistrer",
+      heroCtaSecondary: "Voir les souvenirs",
       navHome: "Accueil",
       navRecord: "Enregistrer",
       navMemories: "Souvenirs",
@@ -1579,23 +1861,23 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       navGarden: "Jardin",
       statMemoriesLabel: "Souvenirs",
       statCategoriesLabel: "Cat\u00e9gories",
-      featureRecipes: "Recettes Familiales",
-      featureRecipesDesc: "Pr\u00e9servez les recettes ch\u00e9ries transmises de g\u00e9n\u00e9ration en g\u00e9n\u00e9ration",
-      featureStories: "Histoires de Vie",
+      featureRecipes: "Recettes de famille",
+      featureRecipesDesc: "Conservez les recettes ch\u00e9ries transmises de g\u00e9n\u00e9ration en g\u00e9n\u00e9ration",
+      featureStories: "R\u00e9cits de vie",
       featureStoriesDesc: "Capturez les moments inoubliables et les parcours de vie",
-      featureWisdom: "Sagesse & Conseils",
-      featureWisdomDesc: "Sauvegardez les conseils et le\u00e7ons de vie de vos a\u00een\u00e9s",
-      featureMemories: "Souvenirs de Famille",
-      featureMemoriesDesc: "Enregistrez traditions, f\u00eates et moments partag\u00e9s",
-      testimonialQuote: "\u00abJ\u2019ai enregistr\u00e9 la recette de tarte aux pommes de ma grand-m\u00e8re avant qu\u2019elle parte. Maintenant mes enfants la pr\u00e9parent chaque No\u00ebl.\u00bb",
-      testimonialAuthor: "\u2014 Marie, Paris",
-      setupTitle: "Commen\u00e7ons",
-      setupSubtitle: "Parlez-nous de la personne dont vous voulez pr\u00e9server les histoires",
-      uploadPhoto: "Ajouter Photo",
-      nameLabel: "Nom",
+      featureWisdom: "Sagesse et conseils",
+      featureWisdomDesc: "Conservez les conseils et les le\u00e7ons de vie de vos a\u00een\u00e9s",
+      featureMemories: "Souvenirs de famille",
+      featureMemoriesDesc: "Gardez trace des traditions, f\u00eates et moments partag\u00e9s",
+      testimonialQuote: "\u00ab\u202fJ\u2019ai enregistr\u00e9 la recette de tarte aux pommes de ma grand-m\u00e8re avant qu\u2019elle ne nous quitte. Aujourd\u2019hui, mes enfants la pr\u00e9parent chaque No\u00ebl. Cette appli nous a permis de garder son esprit vivant.\u202f\u00bb",
+      testimonialAuthor: "\u2014 Marie, Lyon",
+      setupTitle: "C\u2019est parti\u202f!",
+      setupSubtitle: "Parlez-nous de la personne dont vous souhaitez pr\u00e9server les histoires",
+      uploadPhoto: "Ajouter une photo",
+      nameLabel: "Son nom",
       namePlaceholder: "ex. Grand-m\u00e8re Rose",
-      relationLabel: "Relation",
-      hometownLabel: "Ville natale (optionnel)",
+      relationLabel: "Lien de parent\u00e9",
+      hometownLabel: "Ville d\u2019origine (facultatif)",
       hometownPlaceholder: "ex. Lyon",
       setupSave: "Continuer",
       relGrandma: "Grand-m\u00e8re",
@@ -1605,90 +1887,123 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       relAunt: "Tante",
       relUncle: "Oncle",
       relOther: "Autre",
-      recordTitle: "Enregistrer un Souvenir",
-      recordSubtitle: "Choisissez une cat\u00e9gorie",
+      recordTitle: "Enregistrer un souvenir",
+      recordSubtitle: "Choisissez une cat\u00e9gorie pour commencer",
       catRecipes: "Recettes",
-      catRecipesDesc: "Plats familiaux",
-      catStories: "Histoires de Vie",
-      catStoriesDesc: "Souvenirs & voyages",
-      catWisdom: "Sagesse & Conseils",
-      catWisdomDesc: "Conseils & le\u00e7ons",
-      catMemories: "Souvenirs de Famille",
-      catMemoriesDesc: "Traditions & f\u00eates",
-      promptTitle: "Besoin d\u2019inspiration ? Essayez ceci :",
+      catRecipesDesc: "Plats et boissons de famille",
+      catStories: "R\u00e9cits de vie",
+      catStoriesDesc: "Souvenirs et aventures",
+      catWisdom: "Sagesse et conseils",
+      catWisdomDesc: "Conseils et le\u00e7ons de vie",
+      catMemories: "Souvenirs de famille",
+      catMemoriesDesc: "Traditions et f\u00eates",
+      promptTitle: "Besoin d\u2019inspiration\u202f? Essayez l\u2019une de ces questions\u202f:",
       promptsRecipes: [
-        "Qui vous a appris cette recette ?",
-        "Quel est l\u2019ingr\u00e9dient secret ?",
-        "Quand pr\u00e9parez-vous habituellement ce plat ?",
-        "Quel souvenir d\u2019enfance cette recette \u00e9voque-t-elle ?"
+        "Qui vous a appris cette recette, et que gardez-vous comme souvenir de cet apprentissage\u202f?",
+        "Quel est l\u2019ingr\u00e9dient secret qui rend ce plat si sp\u00e9cial\u202f?",
+        "Quand pr\u00e9parez-vous habituellement ce plat \u2014 y a-t-il une occasion particuli\u00e8re\u202f?",
+        "Quel souvenir d\u2019enfance ce plat fait-il remonter\u202f?",
+        "Cette recette a-t-elle \u00e9volu\u00e9 au fil des ans, ou est-elle rest\u00e9e identique\u202f?",
+        "Comment sent la cuisine quand vous pr\u00e9parez ce plat\u202f?",
+        "Y a-t-il une anecdote amusante sur quelqu\u2019un qui a rat\u00e9 ce plat un jour\u202f?",
+        "Quel conseil donneriez-vous \u00e0 quelqu\u2019un qui le pr\u00e9pare pour la premi\u00e8re fois\u202f?",
+        "D\u2019o\u00f9 vient cette recette \u00e0 l\u2019origine\u202f? Quelle est son histoire\u202f?",
+        "Quelle boisson ou quel accompagnement va toujours avec ce plat\u202f?",
+        "Comment savez-vous que c\u2019est pr\u00eat \u2014 quel est le truc\u202f?",
+        "Quel ustensile est indispensable pour r\u00e9ussir cette recette\u202f?"
       ],
       promptsStories: [
-        "Quel est votre premier souvenir d\u2019enfance ?",
-        "Comment avez-vous rencontr\u00e9 votre partenaire ?",
-        "Comment \u00e9tait votre premier emploi ?",
-        "Quelle est la chose la plus courageuse que vous ayez faite ?"
+        "Quel est votre tout premier souvenir d\u2019enfance\u202f?",
+        "Comment avez-vous rencontr\u00e9 votre compagnon ou compagne pour la premi\u00e8re fois\u202f?",
+        "Comment \u00e9tait votre tout premier emploi\u202f?",
+        "Quelle est la chose la plus courageuse que vous ayez jamais faite\u202f?",
+        "Racontez un moment o\u00f9 vous avez ri aux larmes.",
+        "Comment \u00e9tait votre \u00e9cole\u202f? Qui \u00e9tait votre professeur pr\u00e9f\u00e9r\u00e9\u202f?",
+        "Quelle est la chose la plus inattendue qui vous soit arriv\u00e9e\u202f?",
+        "D\u00e9crivez la maison dans laquelle vous avez grandi.",
+        "Quel a \u00e9t\u00e9 le plus beau jour de votre vie, et pourquoi\u202f?",
+        "Avez-vous voyag\u00e9 dans un endroit qui a chang\u00e9 votre regard sur le monde\u202f?",
+        "Comment \u00e9tait le quartier o\u00f9 vous avez grandi\u202f?",
+        "Parlez-nous d\u2019un ami d\u2019enfance \u2014 \u00eates-vous encore en contact\u202f?"
       ],
       promptsWisdom: [
-        "Quel conseil de vie donneriez-vous \u00e0 vos petits-enfants ?",
-        "Quelle est la le\u00e7on la plus importante que vous avez apprise ?",
-        "Qu\u2019auriez-vous aim\u00e9 savoir quand vous \u00e9tiez jeune ?",
-        "Qu\u2019est-ce qui fait une bonne vie, selon vous ?"
+        "Quel conseil de vie donneriez-vous \u00e0 vos petits-enfants\u202f?",
+        "Quelle est la le\u00e7on la plus importante que la vie vous ait apprise\u202f?",
+        "Qu\u2019auriez-vous aim\u00e9 savoir quand vous \u00e9tiez jeune\u202f?",
+        "Pour vous, qu\u2019est-ce qui fait une belle vie\u202f?",
+        "Quel est le meilleur conseil qu\u2019on vous ait jamais donn\u00e9\u202f?",
+        "Comment trouvez-vous la force de tenir quand les temps sont durs\u202f?",
+        "Que signifie la famille pour vous \u2014 en une phrase\u202f?",
+        "Quelle erreur vous a le plus appris\u202f?",
+        "Si vous pouviez dire une chose \u00e0 votre \u00abmoi\u00bb de 20 ans, ce serait quoi\u202f?",
+        "Quelle valeur notre famille ne devrait-elle jamais perdre\u202f?",
+        "Qu\u2019est-ce que vieillir enseigne, que la jeunesse ne peut pas\u202f?",
+        "Quelle petite habitude quotidienne a le plus chang\u00e9 votre vie\u202f?"
       ],
       promptsMemories: [
-        "Quelle tradition familiale ch\u00e9rissez-vous le plus ?",
-        "D\u00e9crivez votre f\u00eate pr\u00e9f\u00e9r\u00e9e.",
-        "Quelle chanson vous rappelle la maison ?",
-        "Quel objet de la maison a la meilleure histoire ?"
+        "Quelle tradition familiale ch\u00e9rissez-vous le plus\u202f?",
+        "D\u00e9crivez votre plus beau souvenir de f\u00eate en famille.",
+        "Quelle chanson vous rappelle imm\u00e9diatement la maison\u202f?",
+        "Quel objet de la maison a la plus belle histoire\u202f?",
+        "Racontez une r\u00e9union de famille dont tout le monde parle encore.",
+        "Comment se passaient les dimanches apr\u00e8s-midi quand vous \u00e9tiez petit(e)\u202f?",
+        "Y a-t-il une expression ou une blague que seule notre famille comprend\u202f?",
+        "D\u00e9crivez l\u2019odeur ou le go\u00fbt qui vous ram\u00e8ne instantan\u00e9ment en enfance.",
+        "Quel jeu votre famille jouait-elle toujours ensemble\u202f?",
+        "Parlez-nous d\u2019une photo de famille qui compte beaucoup pour vous.",
+        "Quelles sont les vacances en famille les plus m\u00e9morables\u202f?",
+        "Comment f\u00eatiez-vous les anniversaires quand vous \u00e9tiez enfant\u202f?"
       ],
       entryTitleLabel: "Titre",
       entryTitlePlaceholder: "Donnez un nom \u00e0 ce souvenir",
-      entryContentLabel: "Histoire / Contenu",
-      entryContentPlaceholder: "Racontez l\u2019histoire\u2026 ou appuyez sur le micro pour parler.",
-      entryPhotoLabel: "Photo (optionnel)",
+      entryContentLabel: "R\u00e9cit / Contenu",
+      entryContentPlaceholder: "Racontez l\u2019histoire aussi longuement que vous le souhaitez\u2026 ou appuyez sur le micro pour dicter.",
+      entryPhotoLabel: "Photo (facultatif)",
       addPhotoText: "Appuyez pour ajouter une photo",
-      saveEntry: "Sauvegarder le Souvenir",
+      saveEntry: "Enregistrer le souvenir",
       cancelEntry: "Annuler",
-      memoriesTitle: "Mes Souvenirs",
+      memoriesTitle: "Mes souvenirs",
       filterAll: "Tous",
-      emptyTitle: "Pas encore de souvenirs",
+      emptyTitle: "Aucun souvenir pour l\u2019instant",
       emptySubtitle: "Commencez \u00e0 enregistrer pour pr\u00e9server les histoires de votre famille",
-      emptyBtn: "Enregistrer un Premier Souvenir",
-      albumTitle: "Album Familial",
-      albumSubtitle: "Une collection de nos souvenirs les plus pr\u00e9cieux",
-      albumEmpty: "Ajoutez des souvenirs pour les voir ici sous forme d\u2019album.",
-      printBtn: "Imprimer l\u2019Album",
+      emptyBtn: "Enregistrer un premier souvenir",
+      albumTitle: "Album de famille",
+      albumSubtitle: "Une collection de nos souvenirs les plus chers",
+      albumEmpty: "Ajoutez des souvenirs pour les retrouver ici sous forme d\u2019album.",
+      printBtn: "Imprimer l\u2019album",
       shareBtn: "Partager",
-      gardenTitle: "Jardin de Croissance",
-      gardenSubtitle: "Regardez votre jardin grandir avec chaque souvenir",
+      gardenTitle: "Jardin de croissance",
+      gardenSubtitle: "Regardez votre jardin grandir \u00e0 chaque souvenir ajout\u00e9",
       gardenSeedling: "Graine",
       gardenSprout: "Pousse",
       gardenBlooming: "\u00c9closion",
       gardenFlourishing: "\u00c9panouissement",
-      gardenTree: "Arbre G\u00e9n\u00e9alogique",
+      gardenTree: "Arbre g\u00e9n\u00e9alogique",
       gardenMemories: "Souvenirs",
       gardenRecipes: "Recettes",
-      gardenStories: "Histoires",
+      gardenStories: "R\u00e9cits",
       gardenWisdom: "Sagesse",
-      milestoneTitle: "Prochaine \u00c9tape",
-      milestoneText: "{current} sur {target} souvenirs pour atteindre \u00ab{level}\u00bb",
-      voiceListening: "\u00c9coute\u2026 Parlez maintenant",
-      voiceNotSupported: "La saisie vocale n\u2019est pas support\u00e9e dans ce navigateur",
-      saved: "Souvenir sauvegard\u00e9 !",
+      milestoneTitle: "Prochaine \u00e9tape",
+      milestoneText: "{current} sur {target} souvenirs pour atteindre \u00ab\u202f{level}\u202f\u00bb",
+      voiceListening: "J\u2019\u00e9coute\u2026 Parlez maintenant",
+      voiceNotSupported: "La saisie vocale n\u2019est pas prise en charge par ce navigateur",
+      saved: "Souvenir enregistr\u00e9\u202f!",
       deleted: "Souvenir supprim\u00e9",
-      setupSaved: "Profil sauvegard\u00e9 !",
-      confirmDelete: "Supprimer ce souvenir ?",
-      shareTitle: "Notre H\u00e9ritage Familial",
-      shareText: "D\u00e9couvrez notre m\u00e9moire familial cr\u00e9\u00e9 avec Legacy",
-      dateSaved: "Sauvegard\u00e9 le",
+      setupSaved: "Profil enregistr\u00e9\u202f!",
+      confirmDelete: "Voulez-vous vraiment supprimer ce souvenir\u202f?",
+      shareTitle: "Notre h\u00e9ritage familial",
+      shareText: "D\u00e9couvrez notre livre de famille cr\u00e9\u00e9 avec Legacy",
+      dateSaved: "Enregistr\u00e9 le",
       editEntry: "Modifier",
       deleteEntry: "Supprimer",
-      shareEntry: "Partager"
+      shareEntry: "Partager",
+      copiedClipboard: "Copi\u00e9 dans le presse-papiers\u202f!"
     },
     es: {
-      heroTitle: "Preserva los Recuerdos Preciosos de tu Familia",
-      heroSubtitle: "Graba las recetas secretas de la abuela, las historias de vida del abuelo y la sabidur\u00eda que hace \u00fanica a tu familia. Crea unas memorias digitales hermosas para las generaciones futuras.",
-      heroCta: "Empezar a Grabar",
-      heroCtaSecondary: "Ver Recuerdos",
+      heroTitle: "Preserva los recuerdos preciosos de tu familia",
+      heroSubtitle: "Graba las recetas secretas de la abuela, las historias de vida del abuelo y la sabidur\u00eda que hace \u00fanica a tu familia. Crea unas memorias digitales preciosas para las pr\u00f3ximas generaciones.",
+      heroCta: "Empezar a grabar",
+      heroCtaSecondary: "Ver recuerdos",
       navHome: "Inicio",
       navRecord: "Grabar",
       navMemories: "Recuerdos",
@@ -1696,22 +2011,22 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       navGarden: "Jard\u00edn",
       statMemoriesLabel: "Recuerdos",
       statCategoriesLabel: "Categor\u00edas",
-      featureRecipes: "Recetas Familiares",
-      featureRecipesDesc: "Preserva recetas queridas transmitidas por generaciones",
-      featureStories: "Historias de Vida",
-      featureStoriesDesc: "Captura momentos inolvidables y viajes de vida",
-      featureWisdom: "Sabidur\u00eda y Consejos",
+      featureRecipes: "Recetas familiares",
+      featureRecipesDesc: "Preserva las recetas queridas que se transmiten de generaci\u00f3n en generaci\u00f3n",
+      featureStories: "Historias de vida",
+      featureStoriesDesc: "Captura momentos inolvidables y caminos de vida",
+      featureWisdom: "Sabidur\u00eda y consejos",
       featureWisdomDesc: "Guarda los consejos y lecciones de vida de tus mayores",
-      featureMemories: "Recuerdos Familiares",
+      featureMemories: "Recuerdos familiares",
       featureMemoriesDesc: "Registra tradiciones, celebraciones y momentos compartidos",
-      testimonialQuote: "\u00abGrab\u00e9 la receta de tarta de manzana de mi abuela antes de que se fuera. Ahora mis hijos la preparan cada Navidad.\u00bb",
+      testimonialQuote: "\u00abGrab\u00e9 la receta de tarta de manzana de mi abuela antes de que se fuera. Ahora mis hijos la preparan cada Navidad. Esta app nos ayud\u00f3 a mantener vivo su esp\u00edritu.\u00bb",
       testimonialAuthor: "\u2014 Mar\u00eda, Madrid",
-      setupTitle: "Empecemos",
+      setupTitle: "\u00a1Empecemos!",
       setupSubtitle: "Cu\u00e9ntanos sobre la persona cuyas historias quieres preservar",
-      uploadPhoto: "A\u00f1adir Foto",
-      nameLabel: "Nombre",
+      uploadPhoto: "A\u00f1adir foto",
+      nameLabel: "Su nombre",
       namePlaceholder: "ej. Abuela Rosa",
-      relationLabel: "Relaci\u00f3n",
+      relationLabel: "Parentesco",
       hometownLabel: "Ciudad natal (opcional)",
       hometownPlaceholder: "ej. Barcelona",
       setupSave: "Continuar",
@@ -1722,90 +2037,123 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       relAunt: "T\u00eda",
       relUncle: "T\u00edo",
       relOther: "Otro",
-      recordTitle: "Grabar un Recuerdo",
-      recordSubtitle: "Elige una categor\u00eda",
+      recordTitle: "Grabar un recuerdo",
+      recordSubtitle: "Elige una categor\u00eda para empezar",
       catRecipes: "Recetas",
-      catRecipesDesc: "Platos familiares",
-      catStories: "Historias de Vida",
-      catStoriesDesc: "Recuerdos y viajes",
-      catWisdom: "Sabidur\u00eda y Consejos",
-      catWisdomDesc: "Consejos y lecciones",
-      catMemories: "Recuerdos Familiares",
-      catMemoriesDesc: "Tradiciones y fiestas",
-      promptTitle: "\u00bfNecesitas inspiraci\u00f3n? Prueba con estas:",
+      catRecipesDesc: "Platos y bebidas familiares",
+      catStories: "Historias de vida",
+      catStoriesDesc: "Recuerdos y aventuras",
+      catWisdom: "Sabidur\u00eda y consejos",
+      catWisdomDesc: "Consejos y lecciones de vida",
+      catMemories: "Recuerdos familiares",
+      catMemoriesDesc: "Tradiciones y celebraciones",
+      promptTitle: "\u00bfNecesitas inspiraci\u00f3n? Prueba con alguna de estas preguntas:",
       promptsRecipes: [
-        "\u00bfQui\u00e9n te ense\u00f1\u00f3 esta receta?",
-        "\u00bfCu\u00e1l es el ingrediente secreto?",
-        "\u00bfCu\u00e1ndo sueles preparar este plato?",
-        "\u00bfQu\u00e9 recuerdo de infancia evoca esta receta?"
+        "\u00bfQui\u00e9n te ense\u00f1\u00f3 esta receta y qu\u00e9 recuerdas de aquel momento?",
+        "\u00bfCu\u00e1l es el ingrediente secreto que hace este plato tan especial?",
+        "\u00bfCu\u00e1ndo sueles preparar este plato \u2014 hay alguna ocasi\u00f3n especial?",
+        "\u00bfQu\u00e9 recuerdo de infancia te trae esta receta?",
+        "\u00bfHa cambiado la receta con los a\u00f1os o sigue siendo exactamente igual?",
+        "\u00bfC\u00f3mo huele la cocina cuando preparas este plato?",
+        "\u00bfHay alguna an\u00e9cdota graciosa de alguien que intent\u00f3 hacerlo y le sali\u00f3 mal?",
+        "\u00bfQu\u00e9 le dir\u00edas a alguien que quiere prepararlo por primera vez?",
+        "\u00bfDe d\u00f3nde viene esta receta originalmente?",
+        "\u00bfQu\u00e9 bebida o acompa\u00f1amiento va siempre con este plato?",
+        "\u00bfC\u00f3mo sabes cu\u00e1ndo est\u00e1 en su punto \u2014 cu\u00e1l es el truco?",
+        "\u00bfQu\u00e9 utensilio de cocina es imprescindible para esta receta?"
       ],
       promptsStories: [
         "\u00bfCu\u00e1l es tu primer recuerdo de infancia?",
-        "\u00bfC\u00f3mo conociste a tu pareja?",
+        "\u00bfC\u00f3mo conociste a tu pareja por primera vez?",
         "\u00bfC\u00f3mo fue tu primer trabajo?",
-        "\u00bfQu\u00e9 es lo m\u00e1s valiente que has hecho?"
+        "\u00bfQu\u00e9 es lo m\u00e1s valiente que has hecho en tu vida?",
+        "Cu\u00e9ntanos una vez que te re\u00edste tanto que lloraste.",
+        "\u00bfC\u00f3mo era tu escuela? \u00bfQui\u00e9n era tu profesor favorito?",
+        "\u00bfQu\u00e9 es lo m\u00e1s inesperado que te ha pasado?",
+        "Describe la casa en la que creciste \u2014 \u00bfc\u00f3mo era?",
+        "\u00bfCu\u00e1l fue el d\u00eda m\u00e1s feliz de tu vida y por qu\u00e9?",
+        "\u00bfViajaste alguna vez a un lugar que cambi\u00f3 tu forma de ver el mundo?",
+        "\u00bfC\u00f3mo era el barrio donde creciste?",
+        "H\u00e1blanos de un amigo de juventud \u2014 \u00bfsegu\u00eds en contacto?"
       ],
       promptsWisdom: [
-        "\u00bfQu\u00e9 consejo de vida dar\u00edas a tus nietos?",
-        "\u00bfCu\u00e1l es la lecci\u00f3n m\u00e1s importante que has aprendido?",
-        "\u00bfQu\u00e9 te hubiera gustado saber cuando eras joven?",
-        "\u00bfQu\u00e9 hace una buena vida, en tu opini\u00f3n?"
+        "\u00bfQu\u00e9 consejo de vida le dar\u00edas a tus nietos?",
+        "\u00bfCu\u00e1l es la lecci\u00f3n m\u00e1s importante que te ha ense\u00f1ado la vida?",
+        "\u00bfQu\u00e9 te habr\u00eda gustado saber cuando eras joven?",
+        "\u00bfQu\u00e9 es para ti una buena vida?",
+        "\u00bfCu\u00e1l es el mejor consejo que alguien te dio?",
+        "\u00bfC\u00f3mo encuentras fuerzas cuando las cosas se ponen dif\u00edciles?",
+        "\u00bfQu\u00e9 significa la familia para ti \u2014 en una frase?",
+        "\u00bfQu\u00e9 error te ha ense\u00f1ado m\u00e1s?",
+        "Si pudieras decirle algo a tu yo de 20 a\u00f1os, \u00bfqu\u00e9 ser\u00eda?",
+        "\u00bfQu\u00e9 valor esperas que nuestra familia no pierda nunca?",
+        "\u00bfQu\u00e9 ense\u00f1a hacerse mayor que ser joven no puede?",
+        "\u00bfQu\u00e9 peque\u00f1o h\u00e1bito diario ha marcado m\u00e1s diferencia en tu vida?"
       ],
       promptsMemories: [
-        "\u00bfQu\u00e9 tradici\u00f3n familiar es la que m\u00e1s valoras?",
-        "Describe tu celebraci\u00f3n festiva favorita.",
-        "\u00bfQu\u00e9 canci\u00f3n te recuerda a casa?",
-        "\u00bfQu\u00e9 objeto de la casa tiene la mejor historia?"
+        "\u00bfQu\u00e9 tradici\u00f3n familiar valoras m\u00e1s?",
+        "Describe tu celebraci\u00f3n festiva favorita en familia.",
+        "\u00bfQu\u00e9 canci\u00f3n te recuerda a casa al instante?",
+        "\u00bfQu\u00e9 objeto de la casa tiene la mejor historia?",
+        "Cu\u00e9ntanos una reuni\u00f3n familiar que todos a\u00fan recuerdan.",
+        "\u00bfC\u00f3mo eran las tardes de domingo cuando eras peque\u00f1o/a?",
+        "\u00bfHay alg\u00fan dicho o broma que solo nuestra familia entiende?",
+        "Describe el olor o sabor que te transporta de golpe a la infancia.",
+        "\u00bfA qu\u00e9 jugaba siempre tu familia junta?",
+        "H\u00e1blanos de una foto familiar que significa mucho para ti.",
+        "\u00bfCu\u00e1les fueron las vacaciones familiares m\u00e1s memorables?",
+        "\u00bfC\u00f3mo celebraban los cumplea\u00f1os en tu familia cuando eras peque\u00f1o/a?"
       ],
       entryTitleLabel: "T\u00edtulo",
       entryTitlePlaceholder: "Dale un nombre a este recuerdo",
       entryContentLabel: "Historia / Contenido",
-      entryContentPlaceholder: "Cuenta la historia\u2026 o pulsa el micr\u00f3fono para hablar.",
+      entryContentPlaceholder: "Cuenta la historia con todo el detalle que quieras\u2026 o pulsa el micr\u00f3fono para dictar.",
       entryPhotoLabel: "Foto (opcional)",
-      addPhotoText: "Pulsa para a\u00f1adir foto",
-      saveEntry: "Guardar Recuerdo",
+      addPhotoText: "Pulsa para a\u00f1adir una foto",
+      saveEntry: "Guardar recuerdo",
       cancelEntry: "Cancelar",
-      memoriesTitle: "Mis Recuerdos",
+      memoriesTitle: "Mis recuerdos",
       filterAll: "Todos",
       emptyTitle: "A\u00fan no hay recuerdos",
       emptySubtitle: "Empieza a grabar para preservar las historias de tu familia",
-      emptyBtn: "Grabar Primer Recuerdo",
-      albumTitle: "\u00c1lbum Familiar",
+      emptyBtn: "Grabar primer recuerdo",
+      albumTitle: "\u00c1lbum familiar",
       albumSubtitle: "Una colecci\u00f3n de nuestros recuerdos m\u00e1s preciados",
       albumEmpty: "A\u00f1ade recuerdos para verlos aqu\u00ed como un \u00e1lbum.",
-      printBtn: "Imprimir \u00c1lbum",
+      printBtn: "Imprimir \u00e1lbum",
       shareBtn: "Compartir",
-      gardenTitle: "Jard\u00edn de Crecimiento",
-      gardenSubtitle: "Mira c\u00f3mo crece tu jard\u00edn con cada recuerdo",
+      gardenTitle: "Jard\u00edn de crecimiento",
+      gardenSubtitle: "Mira c\u00f3mo crece tu jard\u00edn con cada recuerdo que a\u00f1ades",
       gardenSeedling: "Semilla",
       gardenSprout: "Brote",
-      gardenBlooming: "Floreci\u00f3n",
-      gardenFlourishing: "Florecimiento",
-      gardenTree: "\u00c1rbol Geneal\u00f3gico",
+      gardenBlooming: "En flor",
+      gardenFlourishing: "Floreciente",
+      gardenTree: "\u00c1rbol geneal\u00f3gico",
       gardenMemories: "Recuerdos",
       gardenRecipes: "Recetas",
       gardenStories: "Historias",
       gardenWisdom: "Sabidur\u00eda",
-      milestoneTitle: "Pr\u00f3ximo Hito",
+      milestoneTitle: "Pr\u00f3ximo hito",
       milestoneText: "{current} de {target} recuerdos para alcanzar \u00ab{level}\u00bb",
       voiceListening: "Escuchando\u2026 Habla ahora",
-      voiceNotSupported: "La entrada de voz no est\u00e1 soportada en este navegador",
+      voiceNotSupported: "La entrada de voz no es compatible con este navegador",
       saved: "\u00a1Recuerdo guardado!",
       deleted: "Recuerdo eliminado",
       setupSaved: "\u00a1Perfil guardado!",
-      confirmDelete: "\u00bfEliminar este recuerdo?",
-      shareTitle: "Nuestro Legado Familiar",
+      confirmDelete: "\u00bfSeguro que quieres eliminar este recuerdo?",
+      shareTitle: "Nuestro legado familiar",
       shareText: "Mira nuestro \u00e1lbum familiar creado con Legacy",
       dateSaved: "Guardado el",
       editEntry: "Editar",
       deleteEntry: "Eliminar",
-      shareEntry: "Compartir"
+      shareEntry: "Compartir",
+      copiedClipboard: "\u00a1Copiado al portapapeles!"
     },
     it: {
-      heroTitle: "Preserva i Ricordi Preziosi della Tua Famiglia",
-      heroSubtitle: "Registra le ricette segrete della nonna, le storie di vita del nonno e la saggezza che rende unica la tua famiglia. Crea un bellissimo memoriale digitale familiare.",
-      heroCta: "Inizia a Registrare",
-      heroCtaSecondary: "Vedi Ricordi",
+      heroTitle: "Custodisci i ricordi preziosi della tua famiglia",
+      heroSubtitle: "Registra le ricette segrete della nonna, le storie di vita del nonno e la saggezza che rende unica la tua famiglia. Crea un bellissimo libro di ricordi digitale per le generazioni future.",
+      heroCta: "Inizia a registrare",
+      heroCtaSecondary: "Sfoglia i ricordi",
       navHome: "Home",
       navRecord: "Registra",
       navMemories: "Ricordi",
@@ -1813,23 +2161,23 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       navGarden: "Giardino",
       statMemoriesLabel: "Ricordi",
       statCategoriesLabel: "Categorie",
-      featureRecipes: "Ricette di Famiglia",
-      featureRecipesDesc: "Preserva le ricette care tramandate di generazione in generazione",
-      featureStories: "Storie di Vita",
+      featureRecipes: "Ricette di famiglia",
+      featureRecipesDesc: "Conserva le ricette care tramandate di generazione in generazione",
+      featureStories: "Storie di vita",
       featureStoriesDesc: "Cattura momenti indimenticabili e percorsi di vita",
-      featureWisdom: "Saggezza e Consigli",
-      featureWisdomDesc: "Salva i consigli e le lezioni di vita dei tuoi anziani",
-      featureMemories: "Ricordi di Famiglia",
+      featureWisdom: "Saggezza e consigli",
+      featureWisdomDesc: "Custodisci i consigli e gli insegnamenti dei tuoi cari",
+      featureMemories: "Ricordi di famiglia",
       featureMemoriesDesc: "Registra tradizioni, feste e momenti condivisi",
-      testimonialQuote: "\u00abHo registrato la ricetta della torta di mele di mia nonna prima che se ne andasse. Ora i miei figli la preparano ogni Natale.\u00bb",
+      testimonialQuote: "\u00abHo registrato la ricetta della torta di mele della nonna prima che ci lasciasse. Ora i miei figli la preparano ogni Natale. Quest\u2019app ci ha aiutato a tenere vivo il suo ricordo.\u00bb",
       testimonialAuthor: "\u2014 Maria, Roma",
-      setupTitle: "Iniziamo",
-      setupSubtitle: "Parlaci della persona le cui storie vuoi preservare",
-      uploadPhoto: "Aggiungi Foto",
+      setupTitle: "Cominciamo!",
+      setupSubtitle: "Parlaci della persona di cui vuoi custodire le storie",
+      uploadPhoto: "Aggiungi foto",
       nameLabel: "Nome",
       namePlaceholder: "es. Nonna Rosa",
-      relationLabel: "Relazione",
-      hometownLabel: "Citt\u00e0 natale (opzionale)",
+      relationLabel: "Parentela",
+      hometownLabel: "Citt\u00e0 d\u2019origine (facoltativo)",
       hometownPlaceholder: "es. Firenze",
       setupSave: "Continua",
       relGrandma: "Nonna",
@@ -1839,88 +2187,121 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       relAunt: "Zia",
       relUncle: "Zio",
       relOther: "Altro",
-      recordTitle: "Registra un Ricordo",
-      recordSubtitle: "Scegli una categoria",
+      recordTitle: "Registra un ricordo",
+      recordSubtitle: "Scegli una categoria per iniziare",
       catRecipes: "Ricette",
-      catRecipesDesc: "Piatti di famiglia",
-      catStories: "Storie di Vita",
-      catStoriesDesc: "Ricordi e viaggi",
-      catWisdom: "Saggezza e Consigli",
-      catWisdomDesc: "Consigli e lezioni",
-      catMemories: "Ricordi di Famiglia",
+      catRecipesDesc: "Piatti e bevande di famiglia",
+      catStories: "Storie di vita",
+      catStoriesDesc: "Ricordi e avventure",
+      catWisdom: "Saggezza e consigli",
+      catWisdomDesc: "Consigli e lezioni di vita",
+      catMemories: "Ricordi di famiglia",
       catMemoriesDesc: "Tradizioni e feste",
-      promptTitle: "Hai bisogno di ispirazione? Prova una di queste:",
+      promptTitle: "Hai bisogno di ispirazione? Prova con una di queste domande:",
       promptsRecipes: [
-        "Chi ti ha insegnato questa ricetta?",
-        "Qual \u00e8 l\u2019ingrediente segreto?",
-        "Quando prepari di solito questo piatto?",
-        "Quale ricordo d\u2019infanzia evoca questa ricetta?"
+        "Chi ti ha insegnato questa ricetta e cosa ricordi di quel momento?",
+        "Qual \u00e8 l\u2019ingrediente segreto che rende questo piatto cos\u00ec speciale?",
+        "Quando prepari di solito questo piatto \u2014 c\u2019\u00e8 un\u2019occasione particolare?",
+        "Quale ricordo d\u2019infanzia ti riporta questa ricetta?",
+        "La ricetta \u00e8 cambiata nel tempo, oppure \u00e8 rimasta esattamente com\u2019era?",
+        "Com\u2019\u00e8 il profumo della cucina quando prepari questo piatto?",
+        "C\u2019\u00e8 un aneddoto divertente di quando qualcuno ha provato a farlo e ha sbagliato?",
+        "Che consiglio daresti a chi vuole prepararlo per la prima volta?",
+        "Da dove viene questa ricetta? Qual \u00e8 la sua storia?",
+        "Quale bevanda o contorno va sempre insieme a questo piatto?",
+        "Come fai a capire che \u00e8 pronto \u2014 qual \u00e8 il trucco?",
+        "Quale utensile \u00e8 indispensabile per questa ricetta?"
       ],
       promptsStories: [
-        "Qual \u00e8 il tuo primo ricordo d\u2019infanzia?",
-        "Come hai conosciuto il tuo partner?",
-        "Com\u2019era il tuo primo lavoro?",
-        "Qual \u00e8 la cosa pi\u00f9 coraggiosa che hai fatto?"
+        "Qual \u00e8 il tuo primissimo ricordo d\u2019infanzia?",
+        "Come hai conosciuto il tuo compagno o la tua compagna?",
+        "Com\u2019era il tuo primissimo lavoro?",
+        "Qual \u00e8 la cosa pi\u00f9 coraggiosa che hai mai fatto?",
+        "Racconta di una volta in cui hai riso fino alle lacrime.",
+        "Com\u2019era la tua scuola? Chi era il tuo insegnante preferito?",
+        "Qual \u00e8 la cosa pi\u00f9 inaspettata che ti sia mai capitata?",
+        "Descrivi la casa in cui sei cresciuto/a \u2014 com\u2019era fatta?",
+        "Qual \u00e8 stato il giorno pi\u00f9 felice della tua vita e perch\u00e9?",
+        "Hai mai visitato un posto che ha cambiato il tuo modo di vedere il mondo?",
+        "Com\u2019era il quartiere in cui sei cresciuto/a?",
+        "Parlaci di un amico della giovent\u00f9 \u2014 siete ancora in contatto?"
       ],
       promptsWisdom: [
         "Quale consiglio di vita daresti ai tuoi nipoti?",
-        "Qual \u00e8 la lezione pi\u00f9 importante che hai imparato?",
-        "Cosa avresti voluto sapere da giovane?",
-        "Cosa rende una buona vita, secondo te?"
+        "Qual \u00e8 la lezione pi\u00f9 importante che la vita ti ha insegnato?",
+        "Cosa avresti voluto sapere quando eri giovane?",
+        "Per te, cosa rende la vita davvero bella?",
+        "Qual \u00e8 il miglior consiglio che qualcuno ti abbia mai dato?",
+        "Come trovi la forza di andare avanti nei momenti difficili?",
+        "Cosa significa famiglia per te \u2014 in una frase?",
+        "Quale errore ti ha insegnato di pi\u00f9?",
+        "Se potessi dire una cosa al te stesso ventenne, cosa sarebbe?",
+        "Quale valore speri che la nostra famiglia non perda mai?",
+        "Cosa insegna invecchiare che essere giovani non pu\u00f2?",
+        "Quale piccola abitudine quotidiana ha fatto la pi\u00f9 grande differenza nella tua vita?"
       ],
       promptsMemories: [
-        "Quale tradizione familiare apprezzi di pi\u00f9?",
-        "Descrivi la tua festa preferita.",
-        "Quale canzone ti ricorda casa?",
-        "Quale oggetto in casa ha la storia migliore?"
+        "Quale tradizione di famiglia ami di pi\u00f9?",
+        "Descrivi la tua festa di famiglia preferita.",
+        "Quale canzone ti fa pensare subito a casa?",
+        "Quale oggetto in casa ha la storia pi\u00f9 bella?",
+        "Racconta di un ritrovo di famiglia di cui tutti parlano ancora.",
+        "Come si passavano le domeniche pomeriggio quando eri piccolo/a?",
+        "C\u2019\u00e8 un detto o una battuta che solo la nostra famiglia capisce?",
+        "Descrivi il profumo o il sapore che ti riporta all\u2019istante all\u2019infanzia.",
+        "A quale gioco giocava sempre la tua famiglia insieme?",
+        "Parlaci di una foto di famiglia che per te ha un grande significato.",
+        "Qual \u00e8 stata la vacanza di famiglia pi\u00f9 memorabile?",
+        "Come si festeggiavano i compleanni nella tua famiglia quando eri piccolo/a?"
       ],
       entryTitleLabel: "Titolo",
       entryTitlePlaceholder: "Dai un nome a questo ricordo",
-      entryContentLabel: "Storia / Contenuto",
-      entryContentPlaceholder: "Racconta la storia\u2026 o tocca il microfono per parlare.",
-      entryPhotoLabel: "Foto (opzionale)",
+      entryContentLabel: "Racconto / Contenuto",
+      entryContentPlaceholder: "Racconta la storia con tutti i dettagli che vuoi\u2026 oppure tocca il microfono per dettare.",
+      entryPhotoLabel: "Foto (facoltativa)",
       addPhotoText: "Tocca per aggiungere una foto",
-      saveEntry: "Salva Ricordo",
+      saveEntry: "Salva ricordo",
       cancelEntry: "Annulla",
-      memoriesTitle: "I Miei Ricordi",
+      memoriesTitle: "I miei ricordi",
       filterAll: "Tutti",
       emptyTitle: "Nessun ricordo ancora",
-      emptySubtitle: "Inizia a registrare per preservare le storie della tua famiglia",
-      emptyBtn: "Registra Primo Ricordo",
-      albumTitle: "Album di Famiglia",
-      albumSubtitle: "Una raccolta dei nostri ricordi pi\u00f9 preziosi",
-      albumEmpty: "Aggiungi ricordi per vederli qui come album.",
-      printBtn: "Stampa Album",
+      emptySubtitle: "Inizia a registrare per custodire le storie della tua famiglia",
+      emptyBtn: "Registra il primo ricordo",
+      albumTitle: "Album di famiglia",
+      albumSubtitle: "Una raccolta dei nostri ricordi pi\u00f9 cari",
+      albumEmpty: "Aggiungi dei ricordi per vederli qui come album.",
+      printBtn: "Stampa album",
       shareBtn: "Condividi",
-      gardenTitle: "Giardino di Crescita",
-      gardenSubtitle: "Guarda il tuo giardino crescere con ogni ricordo",
-      gardenSeedling: "Semino",
+      gardenTitle: "Giardino della crescita",
+      gardenSubtitle: "Guarda il tuo giardino fiorire con ogni ricordo aggiunto",
+      gardenSeedling: "Seme",
       gardenSprout: "Germoglio",
-      gardenBlooming: "Fioritura",
-      gardenFlourishing: "Rigoglio",
-      gardenTree: "Albero Genealogico",
+      gardenBlooming: "In fiore",
+      gardenFlourishing: "Rigoglioso",
+      gardenTree: "Albero genealogico",
       gardenMemories: "Ricordi",
       gardenRecipes: "Ricette",
       gardenStories: "Storie",
       gardenWisdom: "Saggezza",
-      milestoneTitle: "Prossimo Traguardo",
+      milestoneTitle: "Prossimo traguardo",
       milestoneText: "{current} di {target} ricordi per raggiungere \u00ab{level}\u00bb",
-      voiceListening: "Ascolto\u2026 Parla ora",
-      voiceNotSupported: "L\u2019input vocale non \u00e8 supportato in questo browser",
+      voiceListening: "In ascolto\u2026 Parla ora",
+      voiceNotSupported: "La dettatura vocale non \u00e8 supportata da questo browser",
       saved: "Ricordo salvato!",
       deleted: "Ricordo eliminato",
       setupSaved: "Profilo salvato!",
-      confirmDelete: "Eliminare questo ricordo?",
-      shareTitle: "Il Nostro Lascito Familiare",
-      shareText: "Scopri il nostro album familiare creato con Legacy",
+      confirmDelete: "Vuoi davvero eliminare questo ricordo?",
+      shareTitle: "Il nostro patrimonio familiare",
+      shareText: "Scopri il nostro album di famiglia creato con Legacy",
       dateSaved: "Salvato il",
       editEntry: "Modifica",
       deleteEntry: "Elimina",
-      shareEntry: "Condividi"
+      shareEntry: "Condividi",
+      copiedClipboard: "Copiato negli appunti!"
     },
     zh: {
       heroTitle: "\u4fdd\u5b58\u5bb6\u65cf\u7684\u73cd\u8d35\u8bb0\u5fc6",
-      heroSubtitle: "\u8bb0\u5f55\u5976\u5976\u7684\u79d8\u5236\u98df\u8c31\u3001\u7237\u7237\u7684\u4eba\u751f\u6545\u4e8b\u3001\u4ee5\u53ca\u8ba9\u60a8\u7684\u5bb6\u65cf\u4e0e\u4f17\u4e0d\u540c\u7684\u667a\u6167\u3002\u4e3a\u540e\u4ee3\u521b\u5efa\u4e00\u672c\u7f8e\u4e3d\u7684\u6570\u5b57\u5bb6\u65cf\u56de\u5fc6\u5f55\u3002",
+      heroSubtitle: "\u8bb0\u5f55\u5976\u5976\u7684\u79d8\u5236\u98df\u8c31\u3001\u7237\u7237\u7684\u4eba\u751f\u6545\u4e8b\u3001\u4ee5\u53ca\u8ba9\u60a8\u7684\u5bb6\u65cf\u4e0e\u4f17\u4e0d\u540c\u7684\u667a\u6167\u3002\u4e3a\u540e\u4ee3\u521b\u5efa\u4e00\u672c\u6e29\u99a8\u7684\u6570\u5b57\u5bb6\u65cf\u56de\u5fc6\u5f55\u3002",
       heroCta: "\u5f00\u59cb\u8bb0\u5f55",
       heroCtaSecondary: "\u67e5\u770b\u8bb0\u5fc6",
       navHome: "\u9996\u9875",
@@ -1937,8 +2318,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       featureWisdom: "\u667a\u6167\u4e0e\u5fe0\u544a",
       featureWisdomDesc: "\u4fdd\u5b58\u957f\u8f88\u7684\u5efa\u8bae\u548c\u4eba\u751f\u7ecf\u9a8c",
       featureMemories: "\u5bb6\u65cf\u8bb0\u5fc6",
-      featureMemoriesDesc: "\u8bb0\u5f55\u4f20\u7edf\u3001\u5e86\u5178\u548c\u5171\u540c\u7684\u65f6\u5149",
-      testimonialQuote: "\u201c\u6211\u5728\u5976\u5976\u79bb\u5f00\u4e4b\u524d\u8bb0\u5f55\u4e86\u5979\u7684\u82f9\u679c\u6d3e\u98df\u8c31\u3002\u73b0\u5728\u6211\u7684\u5b69\u5b50\u4eec\u6bcf\u5e74\u8fc7\u5e74\u90fd\u4f1a\u505a\u3002\u8fd9\u4e2a\u5e94\u7528\u5e2e\u52a9\u6211\u4eec\u4fdd\u6301\u5979\u7684\u7cbe\u795e\u6d3b\u7740\u3002\u201d",
+      featureMemoriesDesc: "\u8bb0\u5f55\u4f20\u7edf\u3001\u8282\u65e5\u548c\u5171\u540c\u7684\u65f6\u5149",
+      testimonialQuote: "\u201c\u6211\u5728\u5976\u5976\u79bb\u5f00\u6211\u4eec\u4e4b\u524d\u8bb0\u5f55\u4e86\u5979\u7684\u82f9\u679c\u6d3e\u98df\u8c31\u3002\u73b0\u5728\u6211\u7684\u5b69\u5b50\u4eec\u6bcf\u5e74\u8fc7\u5e74\u90fd\u4f1a\u505a\u3002\u8fd9\u4e2a\u5e94\u7528\u8ba9\u5979\u7684\u7cbe\u795e\u7ee7\u7eed\u6d3b\u5728\u6211\u4eec\u4e2d\u95f4\u3002\u201d",
       testimonialAuthor: "\u2014 \u7389\u5170\uff0c\u5317\u4eac",
       setupTitle: "\u8ba9\u6211\u4eec\u5f00\u59cb\u5427",
       setupSubtitle: "\u544a\u8bc9\u6211\u4eec\u60a8\u60f3\u4fdd\u5b58\u8c01\u7684\u6545\u4e8b",
@@ -1949,52 +2330,84 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       hometownLabel: "\u5bb6\u4e61\uff08\u53ef\u9009\uff09",
       hometownPlaceholder: "\u4f8b\u5982\uff1a\u5317\u4eac",
       setupSave: "\u7ee7\u7eed",
-      relGrandma: "\u5976\u5976",
-      relGrandpa: "\u7237\u7237",
+      relGrandma: "\u5976\u5976/\u59e5\u59e5",
+      relGrandpa: "\u7237\u7237/\u59e5\u7237",
       relMom: "\u5988\u5988",
       relDad: "\u7238\u7238",
-      relAunt: "\u59d1\u59d1",
-      relUncle: "\u53d4\u53d4",
+      relAunt: "\u59d1\u59d1/\u59e8\u5988",
+      relUncle: "\u53d4\u53d4/\u8205\u8205",
       relOther: "\u5176\u4ed6",
       recordTitle: "\u8bb0\u5f55\u4e00\u6bb5\u8bb0\u5fc6",
       recordSubtitle: "\u9009\u62e9\u4e00\u4e2a\u5206\u7c7b\u5f00\u59cb\u8bb0\u5f55",
       catRecipes: "\u98df\u8c31",
-      catRecipesDesc: "\u5bb6\u5e38\u83dc\u80b4",
+      catRecipesDesc: "\u5bb6\u5e38\u83dc\u80b4\u4e0e\u996e\u54c1",
       catStories: "\u4eba\u751f\u6545\u4e8b",
       catStoriesDesc: "\u56de\u5fc6\u4e0e\u65c5\u7a0b",
       catWisdom: "\u667a\u6167\u4e0e\u5fe0\u544a",
-      catWisdomDesc: "\u5efa\u8bae\u4e0e\u7ecf\u9a8c",
+      catWisdomDesc: "\u5efa\u8bae\u4e0e\u4eba\u751f\u7ecf\u9a8c",
       catMemories: "\u5bb6\u65cf\u8bb0\u5fc6",
-      catMemoriesDesc: "\u4f20\u7edf\u4e0e\u5e86\u5178",
-      promptTitle: "\u9700\u8981\u7075\u611f\uff1f\u8bd5\u8bd5\u8fd9\u4e9b\uff1a",
+      catMemoriesDesc: "\u4f20\u7edf\u4e0e\u8282\u65e5",
+      promptTitle: "\u9700\u8981\u7075\u611f\uff1f\u8bd5\u8bd5\u8fd9\u4e9b\u95ee\u9898\uff1a",
       promptsRecipes: [
-        "\u8c01\u6559\u4f60\u505a\u7684\u8fd9\u9053\u83dc\uff1f",
+        "\u8c01\u6559\u4f60\u505a\u7684\u8fd9\u9053\u83dc\uff0c\u4f60\u8fd8\u8bb0\u5f97\u5f53\u65f6\u7684\u60c5\u666f\u5417\uff1f",
         "\u8fd9\u9053\u83dc\u7684\u79d8\u5bc6\u98df\u6750\u662f\u4ec0\u4e48\uff1f",
-        "\u4f60\u901a\u5e38\u4ec0\u4e48\u65f6\u5019\u505a\u8fd9\u9053\u83dc\uff1f",
-        "\u8fd9\u9053\u83dc\u8ba9\u4f60\u60f3\u8d77\u4ec0\u4e48\u7ae5\u5e74\u8bb0\u5fc6\uff1f"
+        "\u4f60\u901a\u5e38\u4ec0\u4e48\u65f6\u5019\u505a\u8fd9\u9053\u83dc\u2014\u2014\u6709\u7279\u522b\u7684\u65e5\u5b50\u5417\uff1f",
+        "\u8fd9\u9053\u83dc\u8ba9\u4f60\u60f3\u8d77\u4ec0\u4e48\u7ae5\u5e74\u8bb0\u5fc6\uff1f",
+        "\u8fd9\u4e2a\u98df\u8c31\u8fd9\u4e9b\u5e74\u6709\u6ca1\u6709\u53d8\u5316\uff0c\u8fd8\u662f\u548c\u4ece\u524d\u4e00\u6a21\u4e00\u6837\uff1f",
+        "\u505a\u8fd9\u9053\u83dc\u7684\u65f6\u5019\u53a8\u623f\u91cc\u662f\u4ec0\u4e48\u5473\u9053\uff1f",
+        "\u6709\u6ca1\u6709\u8c01\u5c1d\u8bd5\u505a\u8fd9\u9053\u83dc\u5374\u5931\u8d25\u4e86\u7684\u6709\u8da3\u6545\u4e8b\uff1f",
+        "\u5982\u679c\u65b0\u624b\u7b2c\u4e00\u6b21\u505a\u8fd9\u9053\u83dc\uff0c\u4f60\u4f1a\u7ed9\u4ec0\u4e48\u5efa\u8bae\uff1f",
+        "\u8fd9\u9053\u83dc\u6700\u521d\u662f\u4ece\u54ea\u91cc\u4f20\u6765\u7684\uff1f\u5b83\u6709\u4ec0\u4e48\u6765\u5386\uff1f",
+        "\u901a\u5e38\u914d\u4ec0\u4e48\u996e\u54c1\u6216\u914d\u83dc\u4e00\u8d77\u5403\uff1f",
+        "\u600e\u4e48\u5224\u65ad\u8fd9\u9053\u83dc\u719f\u4e86\u2014\u2014\u6709\u4ec0\u4e48\u8bc0\u7a8d\uff1f",
+        "\u505a\u8fd9\u9053\u83dc\u5fc5\u4e0d\u53ef\u5c11\u7684\u53a8\u5177\u662f\u4ec0\u4e48\uff1f"
       ],
       promptsStories: [
         "\u4f60\u6700\u65e9\u7684\u7ae5\u5e74\u8bb0\u5fc6\u662f\u4ec0\u4e48\uff1f",
         "\u4f60\u662f\u600e\u4e48\u8ba4\u8bc6\u4f60\u7684\u4f34\u4fa3\u7684\uff1f",
         "\u4f60\u7684\u7b2c\u4e00\u4efd\u5de5\u4f5c\u662f\u600e\u6837\u7684\uff1f",
-        "\u4f60\u505a\u8fc7\u6700\u52c7\u6562\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f"
+        "\u4f60\u505a\u8fc7\u6700\u52c7\u6562\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f",
+        "\u8bb2\u8bb2\u4f60\u7b11\u5f97\u6700\u5384\u7684\u4e00\u6b21\u3002",
+        "\u4f60\u7684\u5b66\u6821\u662f\u4ec0\u4e48\u6837\u7684\uff1f\u4f60\u6700\u559c\u6b22\u7684\u8001\u5e08\u662f\u8c01\uff1f",
+        "\u4f60\u9047\u5230\u8fc7\u6700\u610f\u60f3\u4e0d\u5230\u7684\u4e8b\u662f\u4ec0\u4e48\uff1f",
+        "\u63cf\u8ff0\u4e00\u4e0b\u4f60\u5c0f\u65f6\u5019\u4f4f\u7684\u623f\u5b50\u2014\u2014\u5b83\u662f\u4ec0\u4e48\u6837\u5b50\u7684\uff1f",
+        "\u4f60\u751f\u547d\u4e2d\u6700\u5e78\u798f\u7684\u4e00\u5929\u662f\u54ea\u5929\uff0c\u4e3a\u4ec0\u4e48\uff1f",
+        "\u4f60\u6709\u6ca1\u6709\u53bb\u8fc7\u4e00\u4e2a\u6539\u53d8\u4e86\u4f60\u4e16\u754c\u89c2\u7684\u5730\u65b9\uff1f",
+        "\u4f60\u5c0f\u65f6\u5019\u7684\u90bb\u5c45\u548c\u8857\u574a\u662f\u4ec0\u4e48\u6837\u7684\uff1f",
+        "\u8bb2\u8bb2\u4f60\u5e74\u8f7b\u65f6\u7684\u4e00\u4e2a\u670b\u53cb\u2014\u2014\u4f60\u4eec\u8fd8\u8054\u7cfb\u5417\uff1f"
       ],
       promptsWisdom: [
         "\u4f60\u4f1a\u7ed9\u5b59\u5b50\u4eec\u4ec0\u4e48\u4eba\u751f\u5efa\u8bae\uff1f",
-        "\u4f60\u5b66\u5230\u7684\u6700\u91cd\u8981\u7684\u8bfe\u662f\u4ec0\u4e48\uff1f",
+        "\u4f60\u5b66\u5230\u7684\u6700\u91cd\u8981\u7684\u4eba\u751f\u8bfe\u662f\u4ec0\u4e48\uff1f",
         "\u4f60\u5e0c\u671b\u5e74\u8f7b\u65f6\u5c31\u77e5\u9053\u4ec0\u4e48\uff1f",
-        "\u4f60\u8ba4\u4e3a\u4ec0\u4e48\u662f\u7f8e\u597d\u7684\u751f\u6d3b\uff1f"
+        "\u4f60\u89c9\u5f97\u4ec0\u4e48\u662f\u7f8e\u597d\u7684\u751f\u6d3b\uff1f",
+        "\u522b\u4eba\u7ed9\u8fc7\u4f60\u6700\u597d\u7684\u5efa\u8bae\u662f\u4ec0\u4e48\uff1f",
+        "\u5f53\u751f\u6d3b\u56f0\u96be\u7684\u65f6\u5019\uff0c\u4f60\u662f\u600e\u4e48\u575a\u6301\u4e0b\u53bb\u7684\uff1f",
+        "\u5bb6\u5bf9\u4f60\u6765\u8bf4\u610f\u5473\u7740\u4ec0\u4e48\u2014\u2014\u7528\u4e00\u53e5\u8bdd\u8bf4\uff1f",
+        "\u54ea\u4e2a\u9519\u8bef\u6559\u4f1a\u4e86\u4f60\u6700\u591a\uff1f",
+        "\u5982\u679c\u80fd\u5bf9\u4e8c\u5341\u5c81\u7684\u81ea\u5df1\u8bf4\u4e00\u53e5\u8bdd\uff0c\u4f60\u4f1a\u8bf4\u4ec0\u4e48\uff1f",
+        "\u4f60\u5e0c\u671b\u6211\u4eec\u5bb6\u6c38\u8fdc\u4e0d\u8981\u4e22\u5931\u7684\u4ef7\u503c\u89c2\u662f\u4ec0\u4e48\uff1f",
+        "\u53d8\u8001\u6559\u4f1a\u4e86\u4f60\u4ec0\u4e48\uff0c\u662f\u5e74\u8f7b\u65f6\u5b66\u4e0d\u5230\u7684\uff1f",
+        "\u54ea\u4e2a\u5c0f\u5c0f\u7684\u65e5\u5e38\u4e60\u60ef\u5bf9\u4f60\u7684\u4eba\u751f\u5f71\u54cd\u6700\u5927\uff1f"
       ],
       promptsMemories: [
         "\u4f60\u6700\u73cd\u60dc\u7684\u5bb6\u65cf\u4f20\u7edf\u662f\u4ec0\u4e48\uff1f",
         "\u63cf\u8ff0\u4f60\u6700\u559c\u6b22\u7684\u8282\u65e5\u5e86\u795d\u3002",
-        "\u54ea\u9996\u6b4c\u8ba9\u4f60\u60f3\u8d77\u5bb6\uff1f",
-        "\u5bb6\u91cc\u54ea\u4e2a\u7269\u4ef6\u6709\u6700\u597d\u7684\u6545\u4e8b\uff1f"
+        "\u54ea\u9996\u6b4c\u8ba9\u4f60\u7acb\u523b\u60f3\u5230\u5bb6\uff1f",
+        "\u5bb6\u91cc\u54ea\u4e2a\u7269\u4ef6\u80cc\u540e\u6709\u6700\u597d\u7684\u6545\u4e8b\uff1f",
+        "\u8bb2\u8bb2\u4e00\u6b21\u5927\u5bb6\u81f3\u4eca\u90fd\u5728\u8c08\u8bba\u7684\u5bb6\u65cf\u805a\u4f1a\u3002",
+        "\u4f60\u5c0f\u65f6\u5019\u7684\u5468\u672b\u4e0b\u5348\u662f\u600e\u4e48\u5ea6\u8fc7\u7684\uff1f",
+        "\u6211\u4eec\u5bb6\u6709\u6ca1\u6709\u53ea\u6709\u81ea\u5df1\u4eba\u624d\u61c2\u7684\u53e3\u5934\u7985\u6216\u7b11\u8bdd\uff1f",
+        "\u63cf\u8ff0\u4e00\u4e2a\u8ba9\u4f60\u7acb\u523b\u56de\u5230\u7ae5\u5e74\u7684\u5473\u9053\u6216\u6c14\u5473\u3002",
+        "\u4f60\u4eec\u5bb6\u4eba\u603b\u662f\u4e00\u8d77\u73a9\u4ec0\u4e48\u6e38\u620f\uff1f",
+        "\u8bb2\u8bb2\u4e00\u5f20\u5bf9\u4f60\u610f\u4e49\u91cd\u5927\u7684\u5bb6\u5ead\u7167\u7247\u3002",
+        "\u6700\u96be\u5fd8\u7684\u5bb6\u5ead\u5047\u671f\u662f\u54ea\u4e00\u6b21\uff1f",
+        "\u4f60\u5c0f\u65f6\u5019\u5bb6\u91cc\u600e\u4e48\u8fc7\u751f\u65e5\uff1f"
       ],
       entryTitleLabel: "\u6807\u9898",
       entryTitlePlaceholder: "\u7ed9\u8fd9\u6bb5\u8bb0\u5fc6\u8d77\u4e2a\u540d\u5b57",
       entryContentLabel: "\u6545\u4e8b / \u5185\u5bb9",
-      entryContentPlaceholder: "\u8bf7\u8be6\u7ec6\u8bb2\u8ff0\u8fd9\u4e2a\u6545\u4e8b\u2026\u2026\u6216\u70b9\u51fb\u9ea6\u514b\u98ce\u8bed\u97f3\u8f93\u5165\u3002",
+      entryContentPlaceholder: "\u8bf7\u5c3d\u60c5\u8be6\u7ec6\u5730\u8bb2\u8ff0\u8fd9\u4e2a\u6545\u4e8b\u2026\u2026\u6216\u70b9\u51fb\u9ea6\u514b\u98ce\u8bed\u97f3\u8f93\u5165\u3002",
       entryPhotoLabel: "\u7167\u7247\uff08\u53ef\u9009\uff09",
       addPhotoText: "\u70b9\u51fb\u6dfb\u52a0\u7167\u7247",
       saveEntry: "\u4fdd\u5b58\u8bb0\u5fc6",
@@ -2010,10 +2423,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       printBtn: "\u6253\u5370\u76f8\u518c",
       shareBtn: "\u5206\u4eab",
       gardenTitle: "\u6210\u957f\u82b1\u56ed",
-      gardenSubtitle: "\u6bcf\u6dfb\u52a0\u4e00\u6bb5\u8bb0\u5fc6\uff0c\u82b1\u56ed\u5c31\u4f1a\u6210\u957f",
+      gardenSubtitle: "\u6bcf\u6dfb\u52a0\u4e00\u6bb5\u8bb0\u5fc6\uff0c\u82b1\u56ed\u5c31\u4f1a\u7ee7\u7eed\u6210\u957f",
       gardenSeedling: "\u79cd\u5b50",
       gardenSprout: "\u5ae9\u82bd",
-      gardenBlooming: "\u7efd\u653e",
+      gardenBlooming: "\u7ebd\u653e",
       gardenFlourishing: "\u7e41\u8363",
       gardenTree: "\u5bb6\u65cf\u6811",
       gardenMemories: "\u8bb0\u5fc6",
@@ -2027,13 +2440,14 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       saved: "\u8bb0\u5fc6\u5df2\u4fdd\u5b58\uff01",
       deleted: "\u8bb0\u5fc6\u5df2\u5220\u9664",
       setupSaved: "\u8d44\u6599\u5df2\u4fdd\u5b58\uff01",
-      confirmDelete: "\u5220\u9664\u8fd9\u6bb5\u8bb0\u5fc6\uff1f",
+      confirmDelete: "\u786e\u5b9a\u8981\u5220\u9664\u8fd9\u6bb5\u8bb0\u5fc6\u5417\uff1f",
       shareTitle: "\u6211\u4eec\u7684\u5bb6\u65cf\u4f20\u627f",
-      shareText: "\u770b\u770b\u6211\u4eec\u7528Legacy\u521b\u5efa\u7684\u5bb6\u65cf\u56de\u5fc6\u5f55",
+      shareText: "\u6765\u770b\u770b\u6211\u4eec\u7528 Legacy \u521b\u5efa\u7684\u5bb6\u65cf\u56de\u5fc6\u5f55",
       dateSaved: "\u4fdd\u5b58\u4e8e",
       editEntry: "\u7f16\u8f91",
       deleteEntry: "\u5220\u9664",
-      shareEntry: "\u5206\u4eab"
+      shareEntry: "\u5206\u4eab",
+      copiedClipboard: "\u5df2\u590d\u5236\u5230\u526a\u8d34\u677f\uff01"
     }
   };
 
@@ -2049,12 +2463,12 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     entries: [],
     editingId: null,
     profilePhoto: null,
-    entryPhoto: null
+    entryPhoto: null,
+    previousEntryCount: 0
   };
 
   var CATEGORIES = ["recipes", "stories", "wisdom", "memories"];
   var CAT_ICONS = { recipes: "\ud83c\udf72", stories: "\ud83d\udcd6", wisdom: "\ud83d\udca1", memories: "\ud83d\udcf8" };
-  var CAT_EMOJIS = { recipes: "\ud83c\udf72", stories: "\ud83d\udcd6", wisdom: "\ud83d\udca1", memories: "\ud83d\udcf8" };
   var REL_EMOJIS = ["grandma", "grandpa", "mom", "dad", "aunt", "uncle", "other"];
   var REL_ICONS = { grandma: "\ud83d\udc75", grandpa: "\ud83d\udc74", mom: "\ud83d\udc69", dad: "\ud83d\udc68", aunt: "\ud83d\udc69\u200d\ud83e\uddb0", uncle: "\ud83d\udc68\u200d\ud83e\uddb0", other: "\ud83d\udc64" };
 
@@ -2072,21 +2486,103 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   var currentMicTarget = null;
 
   /* ==========================================================
+     CONFETTI SYSTEM
+     ========================================================== */
+  function launchConfetti() {
+    var canvas = document.getElementById("confettiCanvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    var particles = [];
+    var colors = ["#8B1A1A", "#C8A951", "#E8D490", "#A63030", "#6B8E23", "#FFD700", "#FF6B6B"];
+    var i;
+    for (i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * -1,
+        w: Math.random() * 10 + 4,
+        h: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2,
+        drift: (Math.random() - 0.5) * 2
+      });
+    }
+
+    var frame = 0;
+    var maxFrames = 150;
+
+    function animate() {
+      if (frame >= maxFrames) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var alpha = 1 - (frame / maxFrames) * 0.5;
+      for (i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.y += p.speed;
+        p.x += p.drift;
+        p.angle += p.spin;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      frame++;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  /* ==========================================================
      INITIALIZATION
      ========================================================== */
   function init() {
     loadState();
+    state.previousEntryCount = state.entries.length;
     buildLangDropdown();
     applyLanguage();
     renderCurrentView();
     initSpeechRecognition();
+
+    // Close lang dropdown on outside click
     document.addEventListener("click", function(e) {
       var dd = document.getElementById("langDropdown");
       var btn = document.getElementById("langBtn");
       if (dd && !dd.contains(e.target) && !btn.contains(e.target)) {
         dd.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
       }
     });
+
+    // Keyboard support for logo
+    document.querySelector(".app-logo").addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        navigateTo("home");
+      }
+    });
+
+    // Keyboard support for photo uploads
+    var photoUploads = document.querySelectorAll("[role='button'][tabindex='0']");
+    var pu;
+    for (pu = 0; pu < photoUploads.length; pu++) {
+      (function(el) {
+        el.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      })(photoUploads[pu]);
+    }
   }
 
   function loadState() {
@@ -2098,7 +2594,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
         state.profile = parsed.profile || null;
         state.entries = parsed.entries || [];
       }
-    } catch (e) { /* ignore */ }
+    } catch (e) { /* ignore corrupted state */ }
   }
 
   function saveState() {
@@ -2108,7 +2604,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
         profile: state.profile,
         entries: state.entries
       }));
-    } catch (e) { /* ignore */ }
+    } catch (e) { /* storage full or unavailable */ }
   }
 
   /* ==========================================================
@@ -2116,7 +2612,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
      ========================================================== */
   function t(key) {
     var lang = T[state.lang] || T.en;
-    return lang[key] || T.en[key] || key;
+    return lang[key] !== undefined ? lang[key] : (T.en[key] !== undefined ? T.en[key] : key);
   }
 
   function getLangObj() {
@@ -2200,8 +2696,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < opts.length; i++) {
       if (opts[i].getAttribute("data-lang") === state.lang) {
         opts[i].classList.add("active");
+        opts[i].setAttribute("aria-selected", "true");
       } else {
         opts[i].classList.remove("active");
+        opts[i].setAttribute("aria-selected", "false");
       }
     }
 
@@ -2217,7 +2715,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var i;
     for (i = 0; i < LANGUAGES.length; i++) {
       var l = LANGUAGES[i];
-      html += '<div class="lang-option' + (l.code === state.lang ? ' active' : '') + '" data-lang="' + l.code + '" onclick="window._setLang(\'' + l.code + '\')">';
+      html += '<div class="lang-option' + (l.code === state.lang ? ' active' : '') + '" role="option" aria-selected="' + (l.code === state.lang) + '" data-lang="' + l.code + '" onclick="window._setLang(\'' + l.code + '\')" tabindex="0" onkeydown="if(event.key===\'Enter\')window._setLang(\'' + l.code + '\')">';
       html += '<span>' + l.flag + '</span>';
       html += '<span>' + l.name + '</span>';
       html += '</div>';
@@ -2231,6 +2729,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     applyLanguage();
     renderCurrentView();
     document.getElementById("langDropdown").classList.remove("open");
+    document.getElementById("langBtn").setAttribute("aria-expanded", "false");
   };
 
   /* ==========================================================
@@ -2252,8 +2751,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < navItems.length; i++) {
       if (navItems[i].getAttribute("data-view") === view) {
         navItems[i].classList.add("active");
+        navItems[i].setAttribute("aria-current", "page");
       } else {
         navItems[i].classList.remove("active");
+        navItems[i].removeAttribute("aria-current");
       }
     }
 
@@ -2276,7 +2777,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
      LANGUAGE DROPDOWN
      ========================================================== */
   window.toggleLangDropdown = function() {
-    document.getElementById("langDropdown").classList.toggle("open");
+    var dd = document.getElementById("langDropdown");
+    var btn = document.getElementById("langBtn");
+    var isOpen = dd.classList.toggle("open");
+    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
   };
 
   /* ==========================================================
@@ -2308,7 +2812,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var html = "";
     var i;
     for (i = 0; i < features.length; i++) {
-      html += '<div class="card feature-card">';
+      html += '<div class="card feature-card" style="animation-delay:' + (i * 0.08) + 's;">';
       html += '<div class="feature-icon">' + features[i].icon + '</div>';
       html += '<h3>' + features[i].title + '</h3>';
       html += '<p>' + features[i].desc + '</p>';
@@ -2331,8 +2835,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < REL_EMOJIS.length; i++) {
       var rel = REL_EMOJIS[i];
       var selected = state.selectedRelation === rel ? " selected" : "";
-      html += '<div class="rel-btn' + selected + '" onclick="window._selectRelation(\'' + rel + '\')">';
-      html += '<span class="rel-emoji">' + REL_ICONS[rel] + '</span>';
+      var ariaChecked = state.selectedRelation === rel ? "true" : "false";
+      html += '<div class="rel-btn' + selected + '" role="radio" aria-checked="' + ariaChecked + '" tabindex="0" onclick="window._selectRelation(\'' + rel + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();window._selectRelation(\'' + rel + '\')}">';
+      html += '<span class="rel-emoji" aria-hidden="true">' + REL_ICONS[rel] + '</span>';
       html += '<span class="rel-label">' + t("rel" + rel.charAt(0).toUpperCase() + rel.slice(1)) + '</span>';
       html += '</div>';
     }
@@ -2347,7 +2852,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       buildRelationGrid();
       if (state.profile.photo) {
         var upload = document.getElementById("profilePhotoUpload");
-        upload.innerHTML = '<img src="' + state.profile.photo + '" alt="Profile"><input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhoto(this)">';
+        upload.innerHTML = '<img src="' + state.profile.photo + '" alt="Profile photo"><input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhoto(this)">';
       }
     }
   }
@@ -2363,7 +2868,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       reader.onload = function(e) {
         state.profilePhoto = e.target.result;
         var upload = document.getElementById("profilePhotoUpload");
-        upload.innerHTML = '<img src="' + e.target.result + '" alt="Profile"><input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhoto(this)">';
+        upload.innerHTML = '<img src="' + e.target.result + '" alt="Profile photo"><input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhoto(this)">';
       };
       reader.readAsDataURL(input.files[0]);
     }
@@ -2373,6 +2878,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var name = document.getElementById("setupName").value.trim();
     if (!name) {
       showToast(t("nameLabel") + "!");
+      document.getElementById("setupName").focus();
       return;
     }
     state.profile = {
@@ -2402,8 +2908,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < cats.length; i++) {
       var c = cats[i];
       var sel = state.selectedCategory === c.key ? " selected" : "";
-      html += '<div class="card cat-card' + sel + '" onclick="window._selectCategory(\'' + c.key + '\')">';
-      html += '<div class="cat-icon">' + c.icon + '</div>';
+      var ariaChecked = state.selectedCategory === c.key ? "true" : "false";
+      html += '<div class="card cat-card' + sel + '" role="radio" aria-checked="' + ariaChecked + '" tabindex="0" onclick="window._selectCategory(\'' + c.key + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();window._selectCategory(\'' + c.key + '\')}">';
+      html += '<div class="cat-icon" aria-hidden="true">' + c.icon + '</div>';
       html += '<h3>' + t("cat" + c.key.charAt(0).toUpperCase() + c.key.slice(1)) + '</h3>';
       html += '<p>' + t("cat" + c.key.charAt(0).toUpperCase() + c.key.slice(1) + "Desc") + '</p>';
       html += '</div>';
@@ -2427,13 +2934,14 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   };
 
   function showRecordForm() {
-    document.getElementById("recordFormContainer").classList.remove("hidden");
+    var container = document.getElementById("recordFormContainer");
+    container.classList.remove("hidden");
     buildPrompts();
     // Reset entry photo preview if no editing
     if (!state.editingId) {
       state.entryPhoto = null;
       var photoUpload = document.getElementById("entryPhotoUpload");
-      photoUpload.innerHTML = '<span class="upload-icon" style="font-size:1.5rem;">&#128247;</span><span class="upload-text" id="addPhotoText">' + t("addPhotoText") + '</span><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
+      photoUpload.innerHTML = '<span class="upload-icon" style="font-size:1.5rem;" aria-hidden="true">&#128247;</span><span class="upload-text" id="addPhotoText">' + t("addPhotoText") + '</span><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
     }
   }
 
@@ -2447,7 +2955,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var i;
     if (Array.isArray(prompts)) {
       for (i = 0; i < prompts.length; i++) {
-        html += '<span class="prompt-chip" onclick="window._usePrompt(this)">' + prompts[i] + '</span>';
+        html += '<span class="prompt-chip" role="listitem" tabindex="0" onclick="window._usePrompt(this)" onkeydown="if(event.key===\'Enter\')window._usePrompt(this)">' + prompts[i] + '</span>';
       }
     }
     container.innerHTML = html;
@@ -2470,7 +2978,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       reader.onload = function(e) {
         state.entryPhoto = e.target.result;
         var upload = document.getElementById("entryPhotoUpload");
-        upload.innerHTML = '<img src="' + e.target.result + '" alt="Photo"><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
+        upload.innerHTML = '<img src="' + e.target.result + '" alt="Entry photo"><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
       };
       reader.readAsDataURL(input.files[0]);
     }
@@ -2480,8 +2988,19 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var title = document.getElementById("entryTitle").value.trim();
     var content = document.getElementById("entryContent").value.trim();
 
-    if (!title || !content) {
+    if (!title && !content) {
       showToast(t("entryTitleLabel") + " & " + t("entryContentLabel") + "!");
+      document.getElementById("entryTitle").focus();
+      return;
+    }
+    if (!title) {
+      showToast(t("entryTitleLabel") + "!");
+      document.getElementById("entryTitle").focus();
+      return;
+    }
+    if (!content) {
+      showToast(t("entryContentLabel") + "!");
+      document.getElementById("entryContent").focus();
       return;
     }
 
@@ -2499,6 +3018,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var i;
       for (i = 0; i < state.entries.length; i++) {
         if (state.entries[i].id === state.editingId) {
+          entry.photo = state.entryPhoto || state.entries[i].photo;
           entry.date = state.entries[i].date; // preserve original date
           state.entries[i] = entry;
           break;
@@ -2512,18 +3032,34 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     saveState();
     showToast(t("saved"));
 
+    // Check milestones for confetti
+    checkMilestone();
+
     // Reset form
     document.getElementById("entryTitle").value = "";
     document.getElementById("entryContent").value = "";
     state.entryPhoto = null;
     state.selectedCategory = null;
     var photoUpload = document.getElementById("entryPhotoUpload");
-    photoUpload.innerHTML = '<span class="upload-icon" style="font-size:1.5rem;">&#128247;</span><span class="upload-text" id="addPhotoText">' + t("addPhotoText") + '</span><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
+    photoUpload.innerHTML = '<span class="upload-icon" style="font-size:1.5rem;" aria-hidden="true">&#128247;</span><span class="upload-text" id="addPhotoText">' + t("addPhotoText") + '</span><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
     document.getElementById("recordFormContainer").classList.add("hidden");
 
     buildCategoryGrid();
     navigateTo("memories");
   };
+
+  function checkMilestone() {
+    var total = state.entries.length;
+    var prev = state.previousEntryCount;
+    state.previousEntryCount = total;
+    var i;
+    for (i = 0; i < MILESTONES.length; i++) {
+      if (total >= MILESTONES[i].count && prev < MILESTONES[i].count && MILESTONES[i].count > 0) {
+        launchConfetti();
+        return;
+      }
+    }
+  }
 
   window.cancelRecord = function() {
     state.selectedCategory = null;
@@ -2540,7 +3076,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
      ========================================================== */
   function renderMemories() {
     buildFilterBar();
-    renderMemoryList("all");
+    renderMemoryList(currentFilter);
   }
 
   var currentFilter = "all";
@@ -2553,9 +3089,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < cats.length; i++) {
       var c = cats[i];
       var active = currentFilter === c ? " active" : "";
+      var ariaSel = currentFilter === c ? ' aria-selected="true"' : ' aria-selected="false"';
       var label = c === "all" ? t("filterAll") : t("cat" + c.charAt(0).toUpperCase() + c.slice(1));
       var icon = c === "all" ? "" : (CAT_ICONS[c] + " ");
-      html += '<span class="filter-chip' + active + '" onclick="window._filterMemories(\'' + c + '\')">' + icon + label + '</span>';
+      html += '<button class="filter-chip' + active + '" role="tab"' + ariaSel + ' onclick="window._filterMemories(\'' + c + '\')">' + icon + label + '</button>';
     }
     bar.innerHTML = html;
   }
@@ -2588,20 +3125,20 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var e = entries[i];
       var icon = CAT_ICONS[e.category] || "\ud83d\udcdd";
       var date = formatDate(e.date);
-      html += '<div class="card memory-card">';
-      html += '<div class="memory-card-icon">' + icon + '</div>';
+      html += '<div class="card memory-card" role="listitem" style="animation-delay:' + (i * 0.05) + 's;">';
+      html += '<div class="memory-card-icon" aria-hidden="true">' + icon + '</div>';
       html += '<div class="memory-card-body">';
       html += '<div class="memory-card-title">' + escapeHtml(e.title) + '</div>';
       html += '<div class="memory-card-text">' + escapeHtml(e.content) + '</div>';
       html += '<div class="memory-card-meta">' + t("dateSaved") + ' ' + date + '</div>';
       html += '<div class="memory-card-actions">';
-      html += '<button onclick="window._editEntry(\'' + e.id + '\')">' + t("editEntry") + '</button>';
-      html += '<button onclick="window._shareEntry(\'' + e.id + '\')">' + t("shareEntry") + '</button>';
-      html += '<button class="delete-btn" onclick="window._deleteEntry(\'' + e.id + '\')">' + t("deleteEntry") + '</button>';
+      html += '<button onclick="window._editEntry(\'' + e.id + '\')" aria-label="' + t("editEntry") + ' ' + escapeHtml(e.title) + '">' + t("editEntry") + '</button>';
+      html += '<button onclick="window._shareEntry(\'' + e.id + '\')" aria-label="' + t("shareEntry") + ' ' + escapeHtml(e.title) + '">' + t("shareEntry") + '</button>';
+      html += '<button class="delete-btn" onclick="window._deleteEntry(\'' + e.id + '\')" aria-label="' + t("deleteEntry") + ' ' + escapeHtml(e.title) + '">' + t("deleteEntry") + '</button>';
       html += '</div>';
       html += '</div>';
       if (e.photo) {
-        html += '<img class="memory-card-photo" src="' + e.photo + '" alt="Photo">';
+        html += '<img class="memory-card-photo" src="' + e.photo + '" alt="' + escapeHtml(e.title) + '">';
       }
       html += '</div>';
     }
@@ -2621,7 +3158,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
         if (entry.photo) {
           state.entryPhoto = entry.photo;
           var upload = document.getElementById("entryPhotoUpload");
-          upload.innerHTML = '<img src="' + entry.photo + '" alt="Photo"><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
+          upload.innerHTML = '<img src="' + entry.photo + '" alt="Entry photo"><input type="file" id="entryPhotoInput" accept="image/*" onchange="handleEntryPhoto(this)">';
         }
         break;
       }
@@ -2631,6 +3168,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   window._deleteEntry = function(id) {
     if (!confirm(t("confirmDelete"))) return;
     state.entries = state.entries.filter(function(e) { return e.id !== id; });
+    state.previousEntryCount = state.entries.length;
     saveState();
     showToast(t("deleted"));
     renderMemories();
@@ -2655,7 +3193,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     var entries = state.entries;
 
     if (entries.length === 0) {
-      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">&#128214;</div><p>' + t("albumEmpty") + '</p></div>';
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon" aria-hidden="true">&#128214;</div><p>' + t("albumEmpty") + '</p></div>';
       return;
     }
 
@@ -2681,12 +3219,12 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var catName = t("cat" + cat.charAt(0).toUpperCase() + cat.slice(1));
       var catIcon = CAT_ICONS[cat];
       html += '<div class="album-chapter">';
-      html += '<div class="album-chapter-title"><span>' + catIcon + '</span> ' + catName + '</div>';
+      html += '<div class="album-chapter-title"><span aria-hidden="true">' + catIcon + '</span> ' + catName + '</div>';
 
       var j;
       for (j = 0; j < items.length; j++) {
         var e = items[j];
-        html += '<div class="album-entry">';
+        html += '<div class="album-entry" style="animation-delay:' + (j * 0.1) + 's;">';
         html += '<div class="album-entry-title">' + escapeHtml(e.title) + '</div>';
         html += '<div class="album-entry-content">' + escapeHtml(e.content) + '</div>';
         if (e.photo) {
@@ -2740,7 +3278,7 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       }
     }
 
-    // Plant visuals
+    // Plant visuals with smooth transition
     var stemHeight = Math.min(180, 20 + total * 12);
     var flowerIdx = 0;
     if (total >= 50) flowerIdx = 5;
@@ -2749,8 +3287,11 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     else if (total >= 3) flowerIdx = 2;
     else if (total >= 1) flowerIdx = 1;
 
-    document.getElementById("gardenStem").style.height = stemHeight + "px";
-    document.getElementById("gardenFlower").innerHTML = GARDEN_FLOWERS[flowerIdx];
+    var stemEl = document.getElementById("gardenStem");
+    var flowerEl = document.getElementById("gardenFlower");
+
+    stemEl.style.height = stemHeight + "px";
+    flowerEl.innerHTML = GARDEN_FLOWERS[flowerIdx];
 
     // Stats
     var catCounts = { recipes: 0, stories: 0, wisdom: 0, memories: 0 };
@@ -2760,10 +3301,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     }
 
     var statsHtml = '';
-    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon">' + CAT_ICONS.recipes + '</div><div class="stat-val">' + catCounts.recipes + '</div><div class="stat-lbl">' + t("gardenRecipes") + '</div></div>';
-    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon">' + CAT_ICONS.stories + '</div><div class="stat-val">' + catCounts.stories + '</div><div class="stat-lbl">' + t("gardenStories") + '</div></div>';
-    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon">' + CAT_ICONS.wisdom + '</div><div class="stat-val">' + catCounts.wisdom + '</div><div class="stat-lbl">' + t("gardenWisdom") + '</div></div>';
-    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon">' + CAT_ICONS.memories + '</div><div class="stat-val">' + catCounts.memories + '</div><div class="stat-lbl">' + t("gardenMemories") + '</div></div>';
+    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon" aria-hidden="true">' + CAT_ICONS.recipes + '</div><div class="stat-val">' + catCounts.recipes + '</div><div class="stat-lbl">' + t("gardenRecipes") + '</div></div>';
+    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon" aria-hidden="true">' + CAT_ICONS.stories + '</div><div class="stat-val">' + catCounts.stories + '</div><div class="stat-lbl">' + t("gardenStories") + '</div></div>';
+    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon" aria-hidden="true">' + CAT_ICONS.wisdom + '</div><div class="stat-val">' + catCounts.wisdom + '</div><div class="stat-lbl">' + t("gardenWisdom") + '</div></div>';
+    statsHtml += '<div class="card garden-stat-card"><div class="stat-icon" aria-hidden="true">' + CAT_ICONS.memories + '</div><div class="stat-val">' + catCounts.memories + '</div><div class="stat-lbl">' + t("gardenMemories") + '</div></div>';
     document.getElementById("gardenStats").innerHTML = statsHtml;
 
     // Milestone progress
@@ -2776,6 +3317,10 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       progress = 100;
     }
     document.getElementById("gardenProgressBar").style.width = progress + "%";
+    var progressWrap = document.getElementById("gardenProgressWrap");
+    if (progressWrap) {
+      progressWrap.setAttribute("aria-valuenow", progress);
+    }
 
     var levelName = t(nextLevel.key);
     var milText = t("milestoneText")
@@ -2810,7 +3355,6 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 
       // For textarea, append; for input, set
       if (el.tagName === "TEXTAREA") {
-        // Find the base text (what was there before we started)
         var base = el.getAttribute("data-voice-base") || "";
         el.value = base + transcript;
       } else {
@@ -2818,8 +3362,11 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       }
     };
 
-    recognition.onerror = function() {
-      stopAllMics();
+    recognition.onerror = function(event) {
+      // Gracefully handle errors
+      if (event.error !== "aborted" && event.error !== "no-speech") {
+        stopAllMics();
+      }
     };
 
     recognition.onend = function() {
@@ -2833,7 +3380,8 @@ p  { font-size: 1rem; color: var(--text-secondary); }
     for (i = 0; i < micBtns.length; i++) {
       micBtns[i].classList.remove("recording");
     }
-    document.getElementById("micStatus").textContent = "";
+    var micStatus = document.getElementById("micStatus");
+    if (micStatus) micStatus.textContent = "";
     currentMicTarget = null;
   }
 
@@ -2845,14 +3393,14 @@ p  { font-size: 1rem; color: var(--text-secondary); }
 
     // If already recording for this target, stop
     if (currentMicTarget === targetId) {
-      recognition.stop();
+      try { recognition.stop(); } catch(e) {}
       stopAllMics();
       return;
     }
 
     // Stop any ongoing recognition
     if (currentMicTarget) {
-      recognition.stop();
+      try { recognition.stop(); } catch(e) {}
       stopAllMics();
     }
 
@@ -2872,12 +3420,19 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       if (micBtn) micBtn.classList.add("recording");
     }
 
-    document.getElementById("micStatus").textContent = t("voiceListening");
+    var micStatus = document.getElementById("micStatus");
+    if (micStatus) micStatus.textContent = t("voiceListening");
 
     try {
       recognition.start();
     } catch (e) {
-      // may already be started
+      // May already be started — stop and restart
+      try {
+        recognition.stop();
+        setTimeout(function() {
+          try { recognition.start(); } catch(e2) { stopAllMics(); }
+        }, 200);
+      } catch(e2) { stopAllMics(); }
     }
   };
 
@@ -2896,21 +3451,29 @@ p  { font-size: 1rem; color: var(--text-secondary); }
       var fullText = title + "\n\n" + text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(fullText).then(function() {
-          showToast("Copied to clipboard!");
+          showToast(t("copiedClipboard"));
+        }).catch(function() {
+          fallbackCopy(fullText);
         });
       } else {
-        // Older fallback
-        var ta = document.createElement("textarea");
-        ta.value = fullText;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); showToast("Copied to clipboard!"); }
-        catch (e) { /* ignore */ }
-        document.body.removeChild(ta);
+        fallbackCopy(fullText);
       }
     }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(t("copiedClipboard"));
+    } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
   }
 
   /* ==========================================================
@@ -2947,8 +3510,9 @@ p  { font-size: 1rem; color: var(--text-secondary); }
   function formatDate(isoStr) {
     try {
       var d = new Date(isoStr);
-      var lang = state.lang === "zh" ? "zh-CN" : state.lang;
-      return d.toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" });
+      if (isNaN(d.getTime())) return isoStr ? isoStr.slice(0, 10) : "";
+      var langCode = state.lang === "zh" ? "zh-CN" : state.lang;
+      return d.toLocaleDateString(langCode, { year: "numeric", month: "long", day: "numeric" });
     } catch (e) {
       return isoStr ? isoStr.slice(0, 10) : "";
     }
