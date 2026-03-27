@@ -2055,6 +2055,10 @@ p { font-size: 1rem; color: var(--text-secondary); }
         <button class="btn btn-primary" onclick="printAlbum()" id="printBtn"></button>
         <button class="btn btn-secondary" onclick="shareAlbum()" id="shareBtn"></button>
       </div>
+      <div class="album-actions" id="recipeBookActions" style="display:none;flex-direction:column;align-items:center;gap:0.5rem;">
+        <button class="btn btn-gold" onclick="exportRecipeBook()" id="exportRecipeBookBtn"></button>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;" id="exportTemplateHint"></span>
+      </div>
     </div>
   </div>
 
@@ -2342,7 +2346,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Leave Family",
       confirmLeave: "Are you sure you want to leave this family?",
       leftFamily: "You left the family",
-      sharedAlbumLink: "View Family Album"
+      sharedAlbumLink: "View Family Album",
+      exportRecipeBook: "Export Recipe Book",
+      exportRecipeBookBtn: "\ud83d\udcd6 Export Recipe Book",
+      exportNoRecipes: "No recipes found. Add some recipes first!",
+      exportCoverTitle: "Family Recipes",
+      exportCoverSubtitle: "A collection of treasured family recipes, passed down with love",
+      exportTOC: "Table of Contents",
+      exportTaughtBy: "Taught by",
+      exportIngredients: "Ingredients",
+      exportInstructions: "Instructions",
+      exportTips: "Tips",
+      exportFamilyStory: "Family Story",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Print / Save as PDF",
+      exportShareBtn: "\ud83d\udce4 Share",
+      exportBackCover: "Made with Legacy",
+      exportBackCoverSub: "Preserving family stories, one recipe at a time",
+      exportTemplateClassic: "Classic Template",
+      exportMoreTemplates: "\u2b50 More templates coming soon"
     },
     nl: {
       heroTitle: "Bewaar de dierbare herinneringen van uw familie",
@@ -2485,7 +2506,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Familie verlaten",
       confirmLeave: "Weet u zeker dat u deze familie wilt verlaten?",
       leftFamily: "U hebt de familie verlaten",
-      sharedAlbumLink: "Familiealbum bekijken"
+      sharedAlbumLink: "Familiealbum bekijken",
+      exportRecipeBook: "Kookboek exporteren",
+      exportRecipeBookBtn: "\ud83d\udcd6 Kookboek exporteren",
+      exportNoRecipes: "Geen recepten gevonden. Voeg eerst recepten toe!",
+      exportCoverTitle: "Familierecepten",
+      exportCoverSubtitle: "Een verzameling van dierbare familierecepten, met liefde doorgegeven",
+      exportTOC: "Inhoudsopgave",
+      exportTaughtBy: "Geleerd van",
+      exportIngredients: "Ingredi\u00ebnten",
+      exportInstructions: "Bereidingswijze",
+      exportTips: "Tips",
+      exportFamilyStory: "Familieverhaal",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Afdrukken / Opslaan als PDF",
+      exportShareBtn: "\ud83d\udce4 Delen",
+      exportBackCover: "Gemaakt met Legacy",
+      exportBackCoverSub: "Familieverhalen bewaren, recept voor recept",
+      exportTemplateClassic: "Klassiek sjabloon",
+      exportMoreTemplates: "\u2b50 Meer sjablonen binnenkort"
     },
     de: {
       heroTitle: "Bewahren Sie die kostbaren Erinnerungen Ihrer Familie",
@@ -2628,7 +2666,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Familie verlassen",
       confirmLeave: "M\u00f6chten Sie diese Familie wirklich verlassen?",
       leftFamily: "Sie haben die Familie verlassen",
-      sharedAlbumLink: "Familienalbum ansehen"
+      sharedAlbumLink: "Familienalbum ansehen",
+      exportRecipeBook: "Kochbuch exportieren",
+      exportRecipeBookBtn: "\ud83d\udcd6 Kochbuch exportieren",
+      exportNoRecipes: "Keine Rezepte gefunden. F\u00fcgen Sie zuerst Rezepte hinzu!",
+      exportCoverTitle: "Familienrezepte",
+      exportCoverSubtitle: "Eine Sammlung gesch\u00e4tzter Familienrezepte, mit Liebe weitergegeben",
+      exportTOC: "Inhaltsverzeichnis",
+      exportTaughtBy: "Gelernt von",
+      exportIngredients: "Zutaten",
+      exportInstructions: "Zubereitung",
+      exportTips: "Tipps",
+      exportFamilyStory: "Familiengeschichte",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Drucken / Als PDF speichern",
+      exportShareBtn: "\ud83d\udce4 Teilen",
+      exportBackCover: "Erstellt mit Legacy",
+      exportBackCoverSub: "Familiengeschichten bewahren, Rezept f\u00fcr Rezept",
+      exportTemplateClassic: "Klassische Vorlage",
+      exportMoreTemplates: "\u2b50 Weitere Vorlagen in K\u00fcrze"
     },
     fr: {
       heroTitle: "Pr\u00e9servez les souvenirs pr\u00e9cieux de votre famille",
@@ -2771,7 +2826,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Quitter la famille",
       confirmLeave: "Voulez-vous vraiment quitter cette famille\u202f?",
       leftFamily: "Vous avez quitt\u00e9 la famille",
-      sharedAlbumLink: "Voir l\u2019album familial"
+      sharedAlbumLink: "Voir l\u2019album familial",
+      exportRecipeBook: "Exporter le livre de recettes",
+      exportRecipeBookBtn: "\ud83d\udcd6 Exporter le livre de recettes",
+      exportNoRecipes: "Aucune recette trouv\u00e9e. Ajoutez d\u2019abord des recettes\u202f!",
+      exportCoverTitle: "Recettes de famille",
+      exportCoverSubtitle: "Une collection de recettes familiales pr\u00e9cieuses, transmises avec amour",
+      exportTOC: "Table des mati\u00e8res",
+      exportTaughtBy: "Appris de",
+      exportIngredients: "Ingr\u00e9dients",
+      exportInstructions: "Instructions",
+      exportTips: "Astuces",
+      exportFamilyStory: "Histoire de famille",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Imprimer / Enregistrer en PDF",
+      exportShareBtn: "\ud83d\udce4 Partager",
+      exportBackCover: "Cr\u00e9\u00e9 avec Legacy",
+      exportBackCoverSub: "Pr\u00e9server les histoires de famille, une recette \u00e0 la fois",
+      exportTemplateClassic: "Mod\u00e8le classique",
+      exportMoreTemplates: "\u2b50 Plus de mod\u00e8les bient\u00f4t"
     },
     es: {
       heroTitle: "Preserva los recuerdos preciosos de tu familia",
@@ -2914,7 +2986,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Abandonar familia",
       confirmLeave: "\u00bfSeguro que quieres abandonar esta familia?",
       leftFamily: "Has abandonado la familia",
-      sharedAlbumLink: "Ver \u00e1lbum familiar"
+      sharedAlbumLink: "Ver \u00e1lbum familiar",
+      exportRecipeBook: "Exportar libro de recetas",
+      exportRecipeBookBtn: "\ud83d\udcd6 Exportar libro de recetas",
+      exportNoRecipes: "\u00a1No se encontraron recetas. A\u00f1ade algunas recetas primero!",
+      exportCoverTitle: "Recetas familiares",
+      exportCoverSubtitle: "Una colecci\u00f3n de preciadas recetas familiares, transmitidas con amor",
+      exportTOC: "\u00cdndice",
+      exportTaughtBy: "Ense\u00f1ada por",
+      exportIngredients: "Ingredientes",
+      exportInstructions: "Instrucciones",
+      exportTips: "Consejos",
+      exportFamilyStory: "Historia familiar",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Imprimir / Guardar como PDF",
+      exportShareBtn: "\ud83d\udce4 Compartir",
+      exportBackCover: "Creado con Legacy",
+      exportBackCoverSub: "Preservando historias familiares, una receta a la vez",
+      exportTemplateClassic: "Plantilla cl\u00e1sica",
+      exportMoreTemplates: "\u2b50 M\u00e1s plantillas pr\u00f3ximamente"
     },
     it: {
       heroTitle: "Custodisci i ricordi preziosi della tua famiglia",
@@ -3057,7 +3146,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "Lascia la famiglia",
       confirmLeave: "Vuoi davvero lasciare questa famiglia?",
       leftFamily: "Hai lasciato la famiglia",
-      sharedAlbumLink: "Vedi album di famiglia"
+      sharedAlbumLink: "Vedi album di famiglia",
+      exportRecipeBook: "Esporta libro di ricette",
+      exportRecipeBookBtn: "\ud83d\udcd6 Esporta libro di ricette",
+      exportNoRecipes: "Nessuna ricetta trovata. Aggiungi prima delle ricette!",
+      exportCoverTitle: "Ricette di famiglia",
+      exportCoverSubtitle: "Una raccolta di preziose ricette familiari, tramandate con amore",
+      exportTOC: "Indice",
+      exportTaughtBy: "Insegnata da",
+      exportIngredients: "Ingredienti",
+      exportInstructions: "Istruzioni",
+      exportTips: "Consigli",
+      exportFamilyStory: "Storia di famiglia",
+      exportPrintBtn: "\ud83d\udda8\ufe0f Stampa / Salva come PDF",
+      exportShareBtn: "\ud83d\udce4 Condividi",
+      exportBackCover: "Creato con Legacy",
+      exportBackCoverSub: "Custodire le storie di famiglia, una ricetta alla volta",
+      exportTemplateClassic: "Modello classico",
+      exportMoreTemplates: "\u2b50 Altri modelli in arrivo"
     },
     zh: {
       heroTitle: "\u4fdd\u5b58\u5bb6\u65cf\u7684\u73cd\u8d35\u8bb0\u5fc6",
@@ -3200,7 +3306,24 @@ p { font-size: 1rem; color: var(--text-secondary); }
       leaveFamily: "\u79bb\u5f00\u5bb6\u65cf",
       confirmLeave: "\u786e\u5b9a\u8981\u79bb\u5f00\u8fd9\u4e2a\u5bb6\u65cf\u5417\uff1f",
       leftFamily: "\u60a8\u5df2\u79bb\u5f00\u5bb6\u65cf",
-      sharedAlbumLink: "\u67e5\u770b\u5bb6\u65cf\u76f8\u518c"
+      sharedAlbumLink: "\u67e5\u770b\u5bb6\u65cf\u76f8\u518c",
+      exportRecipeBook: "\u5bfc\u51fa\u7cbe\u7f8e\u83dc\u8c31",
+      exportRecipeBookBtn: "\ud83d\udcd6 \u5bfc\u51fa\u7cbe\u7f8e\u83dc\u8c31",
+      exportNoRecipes: "\u6ca1\u6709\u627e\u5230\u98df\u8c31\u3002\u8bf7\u5148\u6dfb\u52a0\u4e00\u4e9b\u98df\u8c31\uff01",
+      exportCoverTitle: "\u5bb6\u4f20\u83dc\u8c31",
+      exportCoverSubtitle: "\u4e00\u672c\u7528\u7231\u4f20\u627f\u7684\u73cd\u8d35\u5bb6\u65cf\u98df\u8c31\u96c6",
+      exportTOC: "\u76ee\u5f55",
+      exportTaughtBy: "\u6559\u6388\u8005",
+      exportIngredients: "\u98df\u6750",
+      exportInstructions: "\u6b65\u9aa4",
+      exportTips: "\u5c0f\u8d34\u58eb",
+      exportFamilyStory: "\u5bb6\u65cf\u6545\u4e8b",
+      exportPrintBtn: "\ud83d\udda8\ufe0f \u6253\u5370 / \u4fdd\u5b58\u4e3aPDF",
+      exportShareBtn: "\ud83d\udce4 \u5206\u4eab",
+      exportBackCover: "\u7531 Legacy \u5236\u4f5c",
+      exportBackCoverSub: "\u4e00\u9053\u83dc\u4e00\u6bb5\u60c5\uff0c\u4f20\u627f\u5bb6\u65cf\u6545\u4e8b",
+      exportTemplateClassic: "\u7ecf\u5178\u6a21\u677f",
+      exportMoreTemplates: "\u2b50 \u66f4\u591a\u6a21\u677f\u5373\u5c06\u63a8\u51fa"
     }
   };
 
@@ -3511,6 +3634,8 @@ p { font-size: 1rem; color: var(--text-secondary); }
     document.getElementById("shareBtn").textContent = t("shareBtn");
     document.getElementById("albumToggleMy").textContent = t("myAlbum");
     document.getElementById("albumToggleFamily").textContent = t("familyAlbum");
+    document.getElementById("exportRecipeBookBtn").textContent = t("exportRecipeBookBtn");
+    document.getElementById("exportTemplateHint").textContent = t("exportTemplateClassic") + " \u2022 " + t("exportMoreTemplates");
 
     // Garden
     document.getElementById("gardenTitle").textContent = t("gardenTitle");
@@ -4108,6 +4233,17 @@ p { font-size: 1rem; color: var(--text-secondary); }
     }
 
     container.innerHTML = profileHtml + html;
+
+    // Show/hide recipe book export button
+    var recipeCount = state.entries.filter(function(e) { return e.category === "recipes"; }).length;
+    var recipeActions = document.getElementById("recipeBookActions");
+    if (recipeActions) {
+      if (recipeCount > 0) {
+        recipeActions.style.display = "flex";
+      } else {
+        recipeActions.style.display = "none";
+      }
+    }
   }
 
   window.printAlbum = function() {
@@ -4116,6 +4252,182 @@ p { font-size: 1rem; color: var(--text-secondary); }
 
   window.shareAlbum = function() {
     shareContent(t("shareTitle"), t("shareText"));
+  };
+
+  /* ==========================================================
+     EXPORT RECIPE BOOK
+     ========================================================== */
+  window.exportRecipeBook = function() {
+    var recipes = state.entries.filter(function(e) { return e.category === "recipes"; });
+    if (recipes.length === 0) {
+      showToast(t("exportNoRecipes"));
+      return;
+    }
+
+    var familyName = "";
+    var family = getFamilyData();
+    if (family && family.familyName) {
+      familyName = family.familyName;
+    } else if (state.profile && state.profile.name) {
+      familyName = state.profile.name;
+    } else {
+      familyName = "Legacy";
+    }
+
+    var profileName = (state.profile && state.profile.name) ? escapeHtml(state.profile.name) : "";
+
+    // Build table of contents
+    var tocHtml = "";
+    for (var ri = 0; ri < recipes.length; ri++) {
+      tocHtml += '<div class="toc-item"><span class="toc-num">' + (ri + 1) + '</span><span class="toc-title">' + escapeHtml(recipes[ri].title) + '</span></div>';
+    }
+
+    // Build recipe pages
+    var recipePagesHtml = "";
+    for (var pi = 0; pi < recipes.length; pi++) {
+      var r = recipes[pi];
+      var content = escapeHtml(r.content).replace(/\n/g, "<br>");
+      recipePagesHtml += '<div class="recipe-page">';
+      recipePagesHtml += '<div class="recipe-number">' + t("catRecipes") + ' #' + (pi + 1) + '</div>';
+      recipePagesHtml += '<h2 class="recipe-title">' + escapeHtml(r.title) + '</h2>';
+      if (profileName) {
+        recipePagesHtml += '<div class="recipe-attribution">' + t("exportTaughtBy") + ' ' + profileName + '</div>';
+      }
+      recipePagesHtml += '<div class="recipe-divider"></div>';
+      if (r.photo) {
+        recipePagesHtml += '<div class="recipe-photo-wrap"><img class="recipe-photo" src="' + r.photo + '" alt="' + escapeHtml(r.title) + '"></div>';
+      }
+      recipePagesHtml += '<div class="recipe-content">' + content + '</div>';
+      recipePagesHtml += '<div class="recipe-meta">' + t("dateSaved") + ' ' + formatDate(r.date) + '</div>';
+      recipePagesHtml += '</div>';
+    }
+
+    var html = '<!DOCTYPE html><html lang="' + state.lang + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">';
+    html += '<title>' + escapeHtml(familyName) + ' - ' + t("exportCoverTitle") + '</title>';
+    html += '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">';
+    html += '<style>';
+    html += '*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }';
+    html += 'body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #FAF8F5; color: #3A2518; line-height: 1.7; }';
+    html += '.toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(250,248,245,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,149,107,0.2); padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; z-index: 100; flex-wrap: wrap; }';
+    html += '.toolbar-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.4rem; border: none; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-family: inherit; }';
+    html += '.toolbar-btn-print { background: linear-gradient(135deg, #7C2D12, #9A3412); color: #fff; box-shadow: 0 4px 16px rgba(124,45,18,0.3); }';
+    html += '.toolbar-btn-print:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(124,45,18,0.35); }';
+    html += '.toolbar-btn-share { background: rgba(201,149,107,0.15); color: #7C2D12; border: 1px solid rgba(201,149,107,0.3); }';
+    html += '.toolbar-btn-share:hover { background: rgba(201,149,107,0.25); transform: translateY(-1px); }';
+    html += '.toolbar-template { font-size: 0.78rem; color: #9A7D68; }';
+    html += '.book { max-width: 800px; margin: 0 auto; padding-top: 70px; }';
+
+    // Cover page
+    html += '.cover { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 2rem; position: relative; overflow: hidden; background: linear-gradient(180deg, #FAF8F5 0%, #F5EDE0 100%); }';
+    html += '.cover::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #7C2D12, #C9956B, #7C2D12); }';
+    html += '.cover::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #7C2D12, #C9956B, #7C2D12); }';
+    html += '.cover-border { position: absolute; top: 24px; left: 24px; right: 24px; bottom: 24px; border: 2px solid rgba(201,149,107,0.35); pointer-events: none; }';
+    html += '.cover-border::before { content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid rgba(201,149,107,0.2); }';
+    html += '.cover-ornament { font-size: 3rem; margin-bottom: 1.5rem; }';
+    html += '.cover-family { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; font-weight: 500; color: #C9956B; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1rem; }';
+    html += '.cover-title { font-family: "Cormorant Garamond", serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; color: #7C2D12; line-height: 1.15; margin-bottom: 0.5rem; }';
+    html += '.cover-title-zh { font-family: "Cormorant Garamond", serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; color: #C9956B; font-style: italic; }';
+    html += '.cover-subtitle { font-size: 1rem; color: #9A7D68; max-width: 500px; margin-top: 1.5rem; line-height: 1.8; font-style: italic; }';
+    html += '.cover-count { margin-top: 2rem; font-size: 0.85rem; color: #BCA28E; letter-spacing: 0.1em; }';
+    html += '.cover-ornament-bottom { position: absolute; bottom: 50px; font-size: 1.5rem; color: #C9956B; }';
+
+    // Chinese-inspired decorative border pattern
+    html += '.chinese-border { width: 180px; height: 2px; background: linear-gradient(90deg, transparent 0%, #C9956B 20%, #7C2D12 50%, #C9956B 80%, transparent 100%); margin: 1rem auto; position: relative; }';
+    html += '.chinese-border::before { content: "\\2726"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FAF8F5; padding: 0 0.8rem; font-size: 0.8rem; color: #C9956B; }';
+
+    // TOC
+    html += '.toc-page { padding: 3rem 2.5rem; min-height: 60vh; page-break-after: always; }';
+    html += '.toc-heading { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 700; color: #7C2D12; text-align: center; margin-bottom: 2.5rem; }';
+    html += '.toc-item { display: flex; align-items: baseline; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px dotted rgba(201,149,107,0.3); }';
+    html += '.toc-num { font-family: "Cormorant Garamond", serif; font-size: 1.3rem; font-weight: 700; color: #C9956B; min-width: 2rem; text-align: center; }';
+    html += '.toc-title { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-weight: 500; color: #3A2518; }';
+
+    // Recipe page
+    html += '.recipe-page { padding: 3rem 2.5rem; page-break-after: always; position: relative; min-height: 50vh; }';
+    html += '.recipe-page::before { content: ""; position: absolute; top: 0; left: 2.5rem; right: 2.5rem; height: 3px; background: linear-gradient(90deg, transparent, #C9956B, #7C2D12, #C9956B, transparent); }';
+    html += '.recipe-number { font-family: "Cormorant Garamond", serif; font-size: 0.85rem; color: #C9956B; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; margin-top: 1.5rem; }';
+    html += '.recipe-title { font-family: "Cormorant Garamond", serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: #7C2D12; margin-bottom: 0.3rem; line-height: 1.2; }';
+    html += '.recipe-attribution { font-style: italic; color: #9A7D68; font-size: 0.95rem; margin-bottom: 1rem; }';
+    html += '.recipe-divider { width: 60px; height: 2px; background: linear-gradient(90deg, #7C2D12, #C9956B); margin: 1rem 0 1.5rem; }';
+    html += '.recipe-photo-wrap { margin: 1.5rem 0; text-align: center; }';
+    html += '.recipe-photo { max-width: 100%; max-height: 400px; border-radius: 8px; box-shadow: 0 8px 30px rgba(124,45,18,0.12); border: 3px solid rgba(201,149,107,0.25); object-fit: cover; }';
+    html += '.recipe-content { font-size: 1rem; line-height: 1.9; color: #3A2518; white-space: pre-wrap; margin-bottom: 1.5rem; }';
+    html += '.recipe-meta { font-size: 0.8rem; color: #BCA28E; border-top: 1px solid rgba(201,149,107,0.2); padding-top: 1rem; margin-top: 1.5rem; font-style: italic; }';
+
+    // Back cover
+    html += '.back-cover { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 2rem; position: relative; background: linear-gradient(180deg, #F5EDE0 0%, #FAF8F5 100%); }';
+    html += '.back-cover::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #7C2D12, #C9956B, #7C2D12); }';
+    html += '.back-logo { width: 60px; height: 60px; background: linear-gradient(135deg, #7C2D12, #9A3412); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; font-weight: 800; font-family: "Cormorant Garamond", serif; margin-bottom: 1rem; box-shadow: 0 4px 16px rgba(124,45,18,0.25); }';
+    html += '.back-title { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 700; color: #7C2D12; margin-bottom: 0.3rem; }';
+    html += '.back-subtitle { font-size: 0.9rem; color: #9A7D68; font-style: italic; }';
+
+    // Print styles
+    html += '@media print { .toolbar { display: none !important; } .book { padding-top: 0; } body { background: #fff; } .cover, .back-cover { background: #fff; } @page { size: A4; margin: 1.5cm 2cm; } }';
+    html += '</style></head><body>';
+
+    // Toolbar
+    html += '<div class="toolbar">';
+    html += '<button class="toolbar-btn toolbar-btn-print" onclick="window.print()">' + t("exportPrintBtn") + '</button>';
+    html += '<button class="toolbar-btn toolbar-btn-share" onclick="shareRecipeBook()">' + t("exportShareBtn") + '</button>';
+    html += '<span class="toolbar-template">' + t("exportTemplateClassic") + ' &bull; ' + t("exportMoreTemplates") + '</span>';
+    html += '</div>';
+
+    // Book content
+    html += '<div class="book">';
+
+    // Cover
+    html += '<div class="cover">';
+    html += '<div class="cover-border"></div>';
+    html += '<div class="cover-ornament">\ud83c\udf72</div>';
+    html += '<div class="cover-family">' + escapeHtml(familyName) + '</div>';
+    html += '<div class="chinese-border"></div>';
+    html += '<h1 class="cover-title">' + t("exportCoverTitle") + '</h1>';
+    html += '<div class="cover-title-zh">Family Recipes</div>';
+    html += '<div class="chinese-border"></div>';
+    html += '<p class="cover-subtitle">' + t("exportCoverSubtitle") + '</p>';
+    html += '<div class="cover-count">' + recipes.length + ' ' + t("catRecipes") + '</div>';
+    html += '<div class="cover-ornament-bottom">\u2726</div>';
+    html += '</div>';
+
+    // TOC
+    html += '<div class="toc-page">';
+    html += '<h2 class="toc-heading">' + t("exportTOC") + '</h2>';
+    html += tocHtml;
+    html += '</div>';
+
+    // Recipe pages
+    html += recipePagesHtml;
+
+    // Back cover
+    html += '<div class="back-cover">';
+    html += '<div class="back-logo">L</div>';
+    html += '<div class="back-title">' + t("exportBackCover") + '</div>';
+    html += '<p class="back-subtitle">' + t("exportBackCoverSub") + '</p>';
+    html += '</div>';
+
+    html += '</div>';
+
+    // Share script
+    html += '<script>';
+    html += 'function shareRecipeBook() {';
+    html += '  if (navigator.share) {';
+    html += '    navigator.share({ title: document.title, text: "' + escapeHtml(t("exportCoverTitle")) + '", url: window.location.href }).catch(function(){});';
+    html += '  } else {';
+    html += '    window.print();';
+    html += '  }';
+    html += '}';
+    html += '<\/script>';
+
+    html += '</body></html>';
+
+    // Open in new window
+    var newWin = window.open("", "_blank");
+    if (newWin) {
+      newWin.document.write(html);
+      newWin.document.close();
+    } else {
+      showToast("Popup blocked. Please allow popups for this site.");
+    }
   };
 
   /* ==========================================================
